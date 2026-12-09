@@ -57,6 +57,7 @@ def main():
     p.add_argument('--minimum-improvement', type=float, default=0.02, help='PSNR dB threshold for optional early stopping')
     p.add_argument('--save-validation-checkpoints', action='store_true', help='Retain candidates for a prespecified validation-only selection rule')
     p.add_argument('--clamp-recognition-input', action='store_true', help='Match the classifier training/inference RGB domain [0,1]; explicit experimental variant')
+    p.add_argument('--single-video-smoke', action='store_true', help='Explicit within-source temporal holdout; software pilot only, not independent validation')
     p.add_argument('--output', default='runs/restoration')
     p.add_argument('--validate-every', type=int, default=1000)
     p.add_argument('--no-recognition-loss', action='store_true', help='Joint-stage ablation only')
@@ -73,7 +74,12 @@ def main():
     if args.early_stop_patience < 0 or not math.isfinite(args.minimum_improvement) or args.minimum_improvement < 0 or (args.learning_rate is not None and (not math.isfinite(args.learning_rate) or args.learning_rate <= 0)):
         p.error('Invalid optimization or early-stopping settings')
     seed_everything(args.seed)
-    ensure_split_disjoint(args.manifest, args.val_manifest)
+    if args.single_video_smoke:
+        from .utils import ensure_single_video_smoke_split
+        ensure_single_video_smoke_split(args.manifest, args.val_manifest)
+        print('SINGLE-VIDEO SMOKE: shared source; temporal holdout is NOT independent validation.', flush=True)
+    else:
+        ensure_split_disjoint(args.manifest, args.val_manifest)
     device = torch.device(args.device)
     ckpt = None
     if args.resume or args.init_checkpoint:

@@ -1,0 +1,7 @@
+{
+  "plan_commit": "93c6ad3b56ff4ea30472749069d0b753e213bdb7",
+  "initial_code_commit": "46b6d814ecb5d534d45e8a7d21dd583c72e30d06",
+  "pull_request": "https://github.com/shenzexin/KG-TSRDeblur/pull/5",
+  "plan_sha256": "cba81104108aa964705402f4b25f5316e15aacb444db02919a9da0f3ab61094c",
+  "scope": "Exploratory extension on previously inspected test subset; new model choices use validation only"
+}

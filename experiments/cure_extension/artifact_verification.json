@@ -1,0 +1,88 @@
+{
+  "weights": {
+    "restorer.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "restorer_r0.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "restorer_guided_zero.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "restorer_r0_retrained.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "restorer_recognition.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "restorer_recognition_control.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "restorer_spatial.pt": {
+      "sha256_verified": true,
+      "parameters": 848036,
+      "load_and_forward_passed": true
+    },
+    "restorer_seed43.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "restorer_seed44.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "recognition_ce_unselected_endpoint.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "recognition_control_unselected_endpoint.pt": {
+      "sha256_verified": true,
+      "parameters": 848613,
+      "load_and_forward_passed": true
+    },
+    "classifier.pt": {
+      "sha256_verified": true,
+      "parameters": 1532206,
+      "load_and_forward_passed": true
+    },
+    "classifier_seed43.pt": {
+      "sha256_verified": true,
+      "parameters": 1532206,
+      "load_and_forward_passed": true
+    },
+    "classifier_seed44.pt": {
+      "sha256_verified": true,
+      "parameters": 1532206,
+      "load_and_forward_passed": true
+    },
+    "detector.pt": {
+      "sha256_verified": true,
+      "parameters": 3141162,
+      "load_and_forward_passed": true
+    }
+  },
+  "class_order_verified": true,
+  "guided_zero_same_tensors": true,
+  "video": {
+    "decoded_frames": 300,
+    "fps": 10.0,
+    "width": 1280,
+    "height": 526
+  },
+  "timing_hashes_verified": true
+}

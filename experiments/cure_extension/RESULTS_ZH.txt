@@ -1,0 +1,437 @@
+CURE-TSD 扩展实验实测报告（2026-12-10）
+
+范围：已查看过的测试子集上的扩展探索实验；新模型选模仅用验证集。
+紧凑恢复模型；39训练源/8验证源/25测试源；3093/796/2040个GT ROI。
+三帧线性光平均曝光代理，10fps；非自然模糊或高帧率曝光真值。
+分类器14类、20轮、3种子；恢复重复3种子，每个3000步，共享静态预训练初始化。
+频域删支消融沿用共享预训练参数再微调，并非各架构等预算从头预训练。
+识别损失与零识别损失：相同初始化/1500步/种子42，验证Top1再PSNR选模。
+检测器YOLOv8n，14类，10轮，模糊帧训练，验证mAP选模；KF只读取模糊帧检测观测。
+
+一、GT ROI恢复及识别（主分类器种子42；Top1/F1以百分比列出）
+各流程包含初始化候选；回退时，该测试行是初始化性能，不能解释为训练该模块后的收益。
+本轮回退初始化的流程：recognition_ce
+未选中的CE/对照训练终点另存为*_unselected_endpoint.pt，不冒充验证选中的测试权重。
+
+real
+blurred: PSNR=18.3457, SSIM=0.713428, Top1=74.889%, MacroF1(all14)=40.725%
+sharp_reference: 参考帧, Top1=86.667%, MacroF1(all14)=47.695%
+static_initial: PSNR=18.1567, SSIM=0.696623, Top1=74.000%, MacroF1(all14)=39.354%
+r0_seed42: PSNR=18.9660, SSIM=0.722587, Top1=74.667%, MacroF1(all14)=40.228%
+r0_seed43: PSNR=19.2714, SSIM=0.730375, Top1=74.222%, MacroF1(all14)=40.232%
+r0_seed44: PSNR=18.9775, SSIM=0.724537, Top1=73.778%, MacroF1(all14)=39.808%
+spatial_only: PSNR=18.8158, SSIM=0.716839, Top1=73.556%, MacroF1(all14)=38.467%
+recognition_ce: PSNR=18.9660, SSIM=0.722587, Top1=74.667%, MacroF1(all14)=40.228%
+recognition_control: PSNR=19.3598, SSIM=0.731722, Top1=73.333%, MacroF1(all14)=39.816%
+guided: PSNR=18.9927, SSIM=0.719905, Top1=74.444%, MacroF1(all14)=39.547%
+guided_same_weight_zero: PSNR=18.9748, SSIM=0.719686, Top1=74.000%, MacroF1(all14)=39.303%
+guidance_retrained_zero: PSNR=18.9660, SSIM=0.722587, Top1=74.667%, MacroF1(all14)=40.228%
+guided_gap2: PSNR=18.9905, SSIM=0.719870, Top1=74.444%, MacroF1(all14)=39.547%
+guided_gap5: PSNR=18.9897, SSIM=0.719848, Top1=74.444%, MacroF1(all14)=39.547%
+guided_no_velocity: PSNR=18.9927, SSIM=0.719905, Top1=74.444%, MacroF1(all14)=39.547%
+guided_no_uncertainty: PSNR=18.9927, SSIM=0.719903, Top1=74.444%, MacroF1(all14)=39.547%
+guided_fixed_reliability: PSNR=18.9938, SSIM=0.719869, Top1=74.444%, MacroF1(all14)=39.502%
+restormer_gopro_transfer: PSNR=18.2476, SSIM=0.708470, Top1=74.889%, MacroF1(all14)=40.849%
+
+unreal
+blurred: PSNR=24.6427, SSIM=0.795337, Top1=91.572%, MacroF1(all14)=89.607%
+sharp_reference: 参考帧, Top1=96.478%, MacroF1(all14)=95.683%
+static_initial: PSNR=23.7179, SSIM=0.752896, Top1=90.692%, MacroF1(all14)=88.567%
+r0_seed42: PSNR=25.4388, SSIM=0.810524, Top1=91.824%, MacroF1(all14)=89.959%
+r0_seed43: PSNR=25.6434, SSIM=0.819771, Top1=92.704%, MacroF1(all14)=91.158%
+r0_seed44: PSNR=25.2971, SSIM=0.809331, Top1=92.264%, MacroF1(all14)=90.752%
+spatial_only: PSNR=25.2487, SSIM=0.807078, Top1=91.258%, MacroF1(all14)=89.192%
+recognition_ce: PSNR=25.4388, SSIM=0.810524, Top1=91.824%, MacroF1(all14)=89.959%
+recognition_control: PSNR=25.7634, SSIM=0.821196, Top1=92.579%, MacroF1(all14)=90.756%
+guided: PSNR=25.4059, SSIM=0.810321, Top1=91.887%, MacroF1(all14)=90.019%
+guided_same_weight_zero: PSNR=25.3656, SSIM=0.809090, Top1=92.138%, MacroF1(all14)=90.381%
+guidance_retrained_zero: PSNR=25.4388, SSIM=0.810524, Top1=91.824%, MacroF1(all14)=89.959%
+guided_gap2: PSNR=25.4044, SSIM=0.810278, Top1=91.887%, MacroF1(all14)=90.019%
+guided_gap5: PSNR=25.4035, SSIM=0.810240, Top1=91.950%, MacroF1(all14)=90.100%
+guided_no_velocity: PSNR=25.4060, SSIM=0.810320, Top1=91.887%, MacroF1(all14)=90.019%
+guided_no_uncertainty: PSNR=25.4058, SSIM=0.810321, Top1=91.887%, MacroF1(all14)=90.019%
+guided_fixed_reliability: PSNR=25.3581, SSIM=0.809632, Top1=91.761%, MacroF1(all14)=89.846%
+restormer_gopro_transfer: PSNR=24.4772, SSIM=0.789541, Top1=91.447%, MacroF1(all14)=89.386%
+
+分类器种子敏感性（同一恢复器r0_seed42，测试Top1）
+real classifier42: input=74.889%, restored=74.667%, reference=86.667%
+real classifier43: input=71.111%, restored=71.333%, reference=82.444%
+real classifier44: input=69.333%, restored=71.778%, reference=85.333%
+unreal classifier42: input=91.572%, restored=91.824%, reference=96.478%
+unreal classifier43: input=91.950%, restored=92.830%, reference=96.981%
+unreal classifier44: input=91.069%, restored=91.950%, reference=96.730%
+
+二、成对消融差值与源视频bootstrap 95%区间（左侧方法减对照）
+guidance_same_weight
+  real psnr_db: 0.01786, CI=[0.00056,0.05129]
+  real ssim: 0.00022, CI=[0.00006,0.00058]
+  real top1_fraction_classifier42: 0.44444, CI=[0.00000,0.84388]
+  unreal psnr_db: 0.04029, CI=[0.02760,0.05308]
+  unreal ssim: 0.00123, CI=[0.00081,0.00168]
+  unreal top1_fraction_classifier42: -0.25157, CI=[-0.64433,0.17658]
+guidance_retrained_control
+  real psnr_db: 0.02672, CI=[-0.07977,0.10888]
+  real ssim: -0.00268, CI=[-0.00474,-0.00138]
+  real top1_fraction_classifier42: -0.22222, CI=[-1.39535,1.86576]
+  unreal psnr_db: -0.03287, CI=[-0.06979,0.00570]
+  unreal ssim: -0.00020, CI=[-0.00078,0.00037]
+  unreal top1_fraction_classifier42: 0.06289, CI=[-0.44731,0.44531]
+recognition_loss
+  real psnr_db: -0.39382, CI=[-0.70172,0.01997]
+  real ssim: -0.00914, CI=[-0.01566,-0.00415]
+  real top1_fraction_classifier42: 1.33333, CI=[-0.58695,3.63692]
+  unreal psnr_db: -0.32464, CI=[-0.37513,-0.27251]
+  unreal ssim: -0.01067, CI=[-0.01210,-0.00936]
+  unreal top1_fraction_classifier42: -0.75472, CI=[-1.61620,0.25622]
+spectral_finetuning
+  real psnr_db: 0.15020, CI=[0.09701,0.18384]
+  real ssim: 0.00575, CI=[0.00396,0.00831]
+  real top1_fraction_classifier42: 1.11111, CI=[-0.49207,2.00586]
+  unreal psnr_db: 0.19007, CI=[0.14785,0.23801]
+  unreal ssim: 0.00345, CI=[0.00264,0.00430]
+  unreal top1_fraction_classifier42: 0.56604, CI=[0.05892,1.25326]
+velocity_sensitivity
+  real psnr_db: 0.00001, CI=[-0.00002,0.00004]
+  real ssim: 0.00000, CI=[-0.00000,0.00000]
+  real top1_fraction_classifier42: 0.00000, CI=[0.00000,0.00000]
+  unreal psnr_db: -0.00004, CI=[-0.00007,-0.00001]
+  unreal ssim: 0.00000, CI=[-0.00000,0.00000]
+  unreal top1_fraction_classifier42: 0.00000, CI=[0.00000,0.00000]
+uncertainty_sensitivity
+  real psnr_db: 0.00004, CI=[-0.00002,0.00018]
+  real ssim: 0.00000, CI=[-0.00000,0.00001]
+  real top1_fraction_classifier42: 0.00000, CI=[0.00000,0.00000]
+  unreal psnr_db: 0.00009, CI=[-0.00005,0.00026]
+  unreal ssim: -0.00000, CI=[-0.00000,0.00000]
+  unreal top1_fraction_classifier42: 0.00000, CI=[0.00000,0.00000]
+reliability_sensitivity
+  real psnr_db: -0.00110, CI=[-0.02129,0.00764]
+  real ssim: 0.00004, CI=[-0.00016,0.00015]
+  real top1_fraction_classifier42: 0.00000, CI=[0.00000,0.00000]
+  unreal psnr_db: 0.04784, CI=[0.02951,0.07291]
+  unreal ssim: 0.00069, CI=[0.00043,0.00098]
+  unreal top1_fraction_classifier42: 0.12579, CI=[0.00000,0.38590]
+
+三、恢复微调种子42/43/44均值与样本标准差（并非全流程预训练种子独立重复）
+{
+  "real": {
+    "psnr_db": {
+      "values": [
+        18.965993200937906,
+        19.271406972673205,
+        18.97749206331041
+      ],
+      "mean": 19.071630745640505,
+      "sample_std": 0.17310679254301506
+    },
+    "ssim": {
+      "values": [
+        0.7225868263509538,
+        0.7303749312957127,
+        0.7245367229647106
+      ],
+      "mean": 0.7258328268704591,
+      "sample_std": 0.004052599000458446
+    },
+    "top1": {
+      "values": [
+        0.7466666666666667,
+        0.7422222222222222,
+        0.7377777777777778
+      ],
+      "mean": 0.7422222222222222,
+      "sample_std": 0.004444444444444473
+    }
+  },
+  "unreal": {
+    "psnr_db": {
+      "values": [
+        25.438788802068938,
+        25.64339475991591,
+        25.29713950247135
+      ],
+      "mean": 25.459774354818734,
+      "sample_std": 0.17407892145564496
+    },
+    "ssim": {
+      "values": [
+        0.8105243492988671,
+        0.8197705947003274,
+        0.8093311228842105
+      ],
+      "mean": 0.8132086889611351,
+      "sample_std": 0.0057140093206691075
+    },
+    "top1": {
+      "values": [
+        0.9182389937106918,
+        0.9270440251572327,
+        0.9226415094339623
+      ],
+      "mean": 0.9226415094339623,
+      "sample_std": 0.004402515723270439
+    }
+  }
+}
+
+四、先验覆盖率与观测缺口
+{
+  "0": {
+    "train": {
+      "samples": 3093,
+      "nonzero": 1945,
+      "above_005": 1916,
+      "mean": 0.36153043011101377,
+      "max": 0.981959815809802
+    },
+    "val": {
+      "samples": 796,
+      "nonzero": 185,
+      "above_005": 171,
+      "mean": 0.0889360852087234,
+      "max": 0.9287341367255013
+    },
+    "test": {
+      "samples": 2040,
+      "nonzero": 669,
+      "above_005": 632,
+      "mean": 0.15342637685809699,
+      "max": 0.9812768112938093
+    }
+  },
+  "2": {
+    "train": {
+      "samples": 3093,
+      "nonzero": 1927,
+      "above_005": 1895,
+      "mean": 0.3304218850024522,
+      "max": 0.9819598121128139
+    },
+    "val": {
+      "samples": 796,
+      "nonzero": 179,
+      "above_005": 167,
+      "mean": 0.0799691220204172,
+      "max": 0.9287349360286962
+    },
+    "test": {
+      "samples": 2040,
+      "nonzero": 653,
+      "above_005": 616,
+      "mean": 0.14033472812155884,
+      "max": 0.9810000235890998
+    }
+  },
+  "5": {
+    "train": {
+      "samples": 3093,
+      "nonzero": 1867,
+      "above_005": 1841,
+      "mean": 0.3210168414351261,
+      "max": 0.9819598222202863
+    },
+    "val": {
+      "samples": 796,
+      "nonzero": 163,
+      "above_005": 153,
+      "mean": 0.07406077426334111,
+      "max": 0.9287305987487193
+    },
+    "test": {
+      "samples": 2040,
+      "nonzero": 600,
+      "above_005": 571,
+      "mean": 0.13244886201446865,
+      "max": 0.9810000218245646
+    }
+  }
+}
+
+五、固定候选框完整计分（每10帧评估一次，跟踪器逐帧更新；不丢弃误检/漏检）
+unrestored real: AP50=6.372%, AP50:95=3.336%, P=46.667%, R=15.021%, F1=22.727%, GT=233, TP=35, FP=40, FN=198
+unrestored unreal: AP50=25.878%, AP50:95=16.973%, P=74.344%, R=31.288%, F1=44.041%, GT=815, TP=255, FP=88, FN=560
+r0_seed42 real: AP50=6.428%, AP50:95=3.229%, P=47.887%, R=14.592%, F1=22.368%, GT=233, TP=34, FP=37, FN=199
+r0_seed42 unreal: AP50=26.822%, AP50:95=17.533%, P=76.923%, R=31.902%, F1=45.100%, GT=815, TP=260, FP=78, FN=555
+guided real: AP50=6.047%, AP50:95=3.019%, P=47.143%, R=14.163%, F1=21.782%, GT=233, TP=33, FP=37, FN=200
+guided unreal: AP50=26.868%, AP50:95=17.415%, P=77.910%, R=32.025%, F1=45.391%, GT=815, TP=261, FP=74, FN=554
+guided_same_weight_zero real: AP50=6.062%, AP50:95=3.077%, P=45.833%, R=14.163%, F1=21.639%, GT=233, TP=33, FP=39, FN=200
+guided_same_weight_zero unreal: AP50=26.729%, AP50:95=17.346%, P=77.778%, R=31.779%, F1=45.122%, GT=815, TP=259, FP=74, FN=556
+guidance_retrained_zero real: AP50=6.428%, AP50:95=3.229%, P=47.887%, R=14.592%, F1=22.368%, GT=233, TP=34, FP=37, FN=199
+guidance_retrained_zero unreal: AP50=26.822%, AP50:95=17.533%, P=76.923%, R=31.902%, F1=45.100%, GT=815, TP=260, FP=78, FN=555
+recognition_ce real: AP50=6.428%, AP50:95=3.229%, P=47.887%, R=14.592%, F1=22.368%, GT=233, TP=34, FP=37, FN=199
+recognition_ce unreal: AP50=26.822%, AP50:95=17.533%, P=76.923%, R=31.902%, F1=45.100%, GT=815, TP=260, FP=78, FN=555
+recognition_control real: AP50=6.376%, AP50:95=3.190%, P=47.945%, R=15.021%, F1=22.876%, GT=233, TP=35, FP=38, FN=198
+recognition_control unreal: AP50=27.021%, AP50:95=17.736%, P=76.093%, R=32.025%, F1=45.078%, GT=815, TP=261, FP=82, FN=554
+native_detector_top8 real: AP50=6.226%, AP50:95=3.193%, P=52.459%, R=13.734%, F1=21.769%, GT=233, TP=32, FP=29, FN=201
+native_detector_top8 unreal: AP50=14.985%, AP50:95=9.166%, P=57.680%, R=22.577%, F1=32.451%, GT=815, TP=184, FP=135, FN=631
+
+完整计分F1差值的成对源视频bootstrap（数值为比例）
+{
+  "real": {
+    "r0_seed42": {
+      "delta": -0.0035885167464114742,
+      "cluster_95_ci": [
+        -0.02873462185962187,
+        0.02132293565686727
+      ]
+    },
+    "guided": {
+      "delta": -0.009450945094509444,
+      "cluster_95_ci": [
+        -0.03639376847315651,
+        0.01731494040721887
+      ]
+    },
+    "guided_same_weight_zero": {
+      "delta": -0.010879284649776444,
+      "cluster_95_ci": [
+        -0.03707744620238424,
+        0.017009028186284438
+      ]
+    },
+    "guidance_retrained_zero": {
+      "delta": -0.0035885167464114742,
+      "cluster_95_ci": [
+        -0.02873462185962187,
+        0.02132293565686727
+      ]
+    },
+    "recognition_ce": {
+      "delta": -0.0035885167464114742,
+      "cluster_95_ci": [
+        -0.02873462185962187,
+        0.02132293565686727
+      ]
+    },
+    "recognition_control": {
+      "delta": 0.00148544266191325,
+      "cluster_95_ci": [
+        -0.02586339877161378,
+        0.0236876026272578
+      ]
+    },
+    "native_detector_top8": {
+      "delta": -0.0095856524427953,
+      "cluster_95_ci": [
+        -0.09334466713624041,
+        0.05663630995040421
+      ]
+    },
+    "guided_vs_retrained_zero": {
+      "delta": -0.00586242834809797,
+      "cluster_95_ci": [
+        -0.019747641522622924,
+        0.00273867156277388
+      ]
+    },
+    "guided_vs_same_weight_zero": {
+      "delta": 0.0014283395552669997,
+      "cluster_95_ci": [
+        0.0,
+        0.0018734584501471092
+      ]
+    },
+    "ce_vs_control": {
+      "delta": -0.005073959408324724,
+      "cluster_95_ci": [
+        -0.011535557045565928,
+        0.0
+      ]
+    }
+  },
+  "unreal": {
+    "r0_seed42": {
+      "delta": 0.01058289031991333,
+      "cluster_95_ci": [
+        0.0017302419098632407,
+        0.021347761797671245
+      ]
+    },
+    "guided": {
+      "delta": 0.013498535706240156,
+      "cluster_95_ci": [
+        0.0032643939911962197,
+        0.026381757619898884
+      ]
+    },
+    "guided_same_weight_zero": {
+      "delta": 0.010805004423101228,
+      "cluster_95_ci": [
+        0.0014125157046894488,
+        0.023903211462445846
+      ]
+    },
+    "guidance_retrained_zero": {
+      "delta": 0.01058289031991333,
+      "cluster_95_ci": [
+        0.0017302419098632407,
+        0.021347761797671245
+      ]
+    },
+    "recognition_ce": {
+      "delta": 0.01058289031991333,
+      "cluster_95_ci": [
+        0.0017302419098632407,
+        0.021347761797671245
+      ]
+    },
+    "recognition_control": {
+      "delta": 0.010362694300518116,
+      "cluster_95_ci": [
+        -0.0005246374105084591,
+        0.025551747415615438
+      ]
+    },
+    "native_detector_top8": {
+      "delta": -0.1158995165903629,
+      "cluster_95_ci": [
+        -0.17344536100437158,
+        -0.057629851879487694
+      ]
+    },
+    "guided_vs_retrained_zero": {
+      "delta": 0.002915645386326826,
+      "cluster_95_ci": [
+        -0.000536637547347002,
+        0.007313843608397994
+      ]
+    },
+    "guided_vs_same_weight_zero": {
+      "delta": 0.002693531283138928,
+      "cluster_95_ci": [
+        -0.0007605607399606722,
+        0.007044042896989241
+      ]
+    },
+    "ce_vs_control": {
+      "delta": 0.0002201960193952135,
+      "cluster_95_ci": [
+        -0.007804189019311912,
+        0.007106291867161735
+      ]
+    }
+  }
+}
+
+计分约定：101个召回采样点、GT存在类别平均、检测阈值0.25、最多8个跟踪候选；分类分数为检测置信度乘分类概率。没有声称完全等同COCO官方面积/忽略/maxDet协议。
+native_detector_top8与跟踪恢复管线候选框不同，只作检测器参照；恢复效果应在同候选框方法之间比较。
+
+六、外部参照与结论边界
+Restormer使用作者官方GoPro预训练权重，无CURE微调；训练数据/模型容量不同，只是零样本迁移参考，不能据此声称公平超越SOTA。
+官方来源：https://github.com/swz30/Restormer/releases/tag/v1.0；固定代码提交与SHA见external/restormer/provenance.json。
+MacroF1(all14)对无定义类别记零；CSV另列有GT支持类别的MacroF1。
+速度/不确定性/固定可靠性额外对照属于同检查点推理敏感性，不等同独立重训组件消融。
+Bootstrap反映测试源抽样，不代表训练种子或未见场景的全部不确定性；区间未经多重比较校正，不能作为确认性显著性声明。
+当前数据、紧凑架构、类别映射与论文原始实验不等同；正结果、零收益、负结果均保留，不宣称论文全结论已复现。
+
+交付：weights中包含指导、r0、识别损失、对照、频域删支、重复种子、14类分类器及检测器权重。
+默认restorer.pt是验证选中的guided方法，非按测试结果选择的全局最佳模型。
+所有选模候选分数见evaluation/selection.json；原始逐ROI预测、漏检/误检、训练状态与日志保留。
+
+七、交付核验与演示计时
+15个权重逐一核验SHA256、有限张量、加载与前向推理；14类顺序与检测器一致。
+指导/同权重零指导的模型张量完全相同，仅推理策略不同；视频完整解码300帧、10fps。
+演示源01_18，640x486，GPU NVIDIA GeForce RTX 4060 Laptop GPU。
+暖机后290帧，同步管线均值16.219ms，P95 22.827ms；不含解码、画框、编码和日志。
+该片段平均仅0.0552个ROI/帧，不能据此声称代表性多目标实时性能。
+模型复杂度、合成退化、测试子集和原稿均不同；当前证据不足以支撑原稿全部结论。

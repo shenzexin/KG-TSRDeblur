@@ -1,0 +1,39 @@
+{
+  "scope": "GT traffic-sign ROI restoration; synthetic exposure proxy; no detector or learned motion guidance",
+  "coordinates": "top-left, verified by overlay",
+  "formation": "Crop same center-frame GT box from t-1,t,t+1 with 10% expansion; letterbox each to 128; average in linear light; target center frame",
+  "stride": 5,
+  "minimum_box_side": 8,
+  "validation_sources": {
+    "1": [
+      2,
+      10,
+      17,
+      30,
+      42
+    ],
+    "2": [
+      3,
+      8,
+      15,
+      23,
+      35
+    ]
+  },
+  "budget_steps": 3000,
+  "validation_every": 500,
+  "selection": "highest validation PSNR, test evaluated only after selection",
+  "initialization": "existing static-data reconstruction.pt, not the single-video pilot",
+  "limitations": [
+    "10fps integration is a coarse exposure proxy with possible ghosting",
+    "No certified blur-free reference",
+    "GT ROI, not end-to-end detection",
+    "Reliability zero; motion/KF benefit not established",
+    "Single seed exploratory run"
+  ],
+  "integrity_exclusions": [
+    "02_40"
+  ],
+  "decode_policy": "separate-process single-thread FFmpeg full-decode audit; exclude any stderr warning or non-300 frame count",
+  "restart_note": "First run stopped before test evaluation when integrity audit identified a corrupt training source; restart from static initialization."
+}

@@ -1,0 +1,134 @@
+{
+  "r0_seed43": {
+    "criterion": "psnr",
+    "candidates": [
+      {
+        "checkpoint": "outputs\\KG-TSRDeblur\\weights\\reconstruction.pt",
+        "psnr": 24.034999625766698,
+        "top1": 0.8982412060301508
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\restoration43\\best_psnr.pt",
+        "psnr": 25.3685358517134,
+        "top1": 0.9158291457286433
+      }
+    ],
+    "selected": "outputs\\CURE-TSD-check\\extension\\restoration43\\best_psnr.pt"
+  },
+  "r0_seed44": {
+    "criterion": "psnr",
+    "candidates": [
+      {
+        "checkpoint": "outputs\\KG-TSRDeblur\\weights\\reconstruction.pt",
+        "psnr": 24.034999625766698,
+        "top1": 0.8982412060301508
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\restoration44\\best_psnr.pt",
+        "psnr": 25.31166346827943,
+        "top1": 0.8844221105527639
+      }
+    ],
+    "selected": "outputs\\CURE-TSD-check\\extension\\restoration44\\best_psnr.pt"
+  },
+  "spatial_only": {
+    "criterion": "psnr",
+    "candidates": [
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\spatial_initial.pt",
+        "psnr": 23.521055035854705,
+        "top1": 0.8555276381909548
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\spatial42\\best_psnr.pt",
+        "psnr": 25.639585189483874,
+        "top1": 0.914572864321608
+      }
+    ],
+    "selected": "outputs\\CURE-TSD-check\\extension\\spatial42\\best_psnr.pt"
+  },
+  "recognition_ce": {
+    "criterion": "top1_then_psnr",
+    "candidates": [
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\multivideo\\clean_experiment\\restorer.pt",
+        "psnr": 25.698074358791562,
+        "top1": 0.9170854271356784
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\recognition_ce\\validation_000500.pt",
+        "psnr": 25.257769939288423,
+        "top1": 0.9020100502512562
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\recognition_ce\\validation_001000.pt",
+        "psnr": 25.166652825609525,
+        "top1": 0.8957286432160804
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\recognition_ce\\validation_001500.pt",
+        "psnr": 25.039723676652766,
+        "top1": 0.9095477386934674
+      }
+    ],
+    "selected": "outputs\\CURE-TSD-check\\multivideo\\clean_experiment\\restorer.pt"
+  },
+  "recognition_control": {
+    "criterion": "top1_then_psnr",
+    "candidates": [
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\multivideo\\clean_experiment\\restorer.pt",
+        "psnr": 25.698074358791562,
+        "top1": 0.9170854271356784
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\recognition_control\\validation_000500.pt",
+        "psnr": 25.390739349863637,
+        "top1": 0.9082914572864321
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\recognition_control\\validation_001000.pt",
+        "psnr": 25.026451508603504,
+        "top1": 0.9183417085427136
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\recognition_control\\validation_001500.pt",
+        "psnr": 25.130105015021474,
+        "top1": 0.9195979899497487
+      }
+    ],
+    "selected": "outputs\\CURE-TSD-check\\extension\\recognition_control\\validation_001500.pt"
+  },
+  "guided": {
+    "criterion": "psnr",
+    "candidates": [
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\guidable_initial.pt",
+        "psnr": 24.045028789558604,
+        "top1": 0.8994974874371859
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt",
+        "psnr": 25.266325752938812,
+        "top1": 0.9158291457286433
+      }
+    ],
+    "selected": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt"
+  },
+  "guidance_retrained_zero": {
+    "criterion": "psnr",
+    "candidates": [
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\guidable_initial.pt",
+        "psnr": 24.034999625766698,
+        "top1": 0.8982412060301508
+      },
+      {
+        "checkpoint": "outputs\\CURE-TSD-check\\extension\\guidance_control42\\best_psnr.pt",
+        "psnr": 25.698074358791562,
+        "top1": 0.9170854271356784
+      }
+    ],
+    "selected": "outputs\\CURE-TSD-check\\extension\\guidance_control42\\best_psnr.pt"
+  }
+}

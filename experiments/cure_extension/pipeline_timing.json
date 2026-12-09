@@ -1,0 +1,27 @@
+{
+  "source_id": "01_18",
+  "selection": "first available test source by lexical ID, not chosen by score",
+  "frames": 300,
+  "fps": 10,
+  "resolution": [
+    640,
+    486
+  ],
+  "measured_frames": 290,
+  "warmup": 10,
+  "mean_ms": 16.218620344719465,
+  "p50_ms": 12.752500002534362,
+  "p95_ms": 22.827084999153165,
+  "fps_model": 61.65752565541648,
+  "mean_rois": 0.05517241379310345,
+  "scope": "synchronized detector+tracking+ROI preparation+restorer+classifier+compositing; excludes file decoding, annotation drawing, encoding and logging",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.7.1+cu126",
+  "threads": 2,
+  "limitation": "640x486 synthetic-exposure subset demo, not manuscript latency or natural-blur evidence",
+  "weights_sha256": {
+    "classifier.pt": "8236ceaecbb9793feb4548352323dcc74e2fc18279e5ba9ea975d87b688bd5cd",
+    "detector.pt": "0d123cb4e03c716467fe1ee3f439f49127797e8131a49f15671e52d199572f56",
+    "restorer.pt": "d9d6ad80202de419a8ae71cb47f1633668e065bb64c8a5841a160c78956305c3"
+  }
+}
