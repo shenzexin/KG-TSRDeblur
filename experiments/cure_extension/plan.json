@@ -1,0 +1,96 @@
+{
+  "scope": "Exploratory expansion of previously inspected CURE-TSD test subset",
+  "split": "unchanged clean_data: train39 val8 test25 sources",
+  "classifier": {
+    "classes": 14,
+    "epochs": 20,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selection": "sharp validation Top1, earliest tie"
+  },
+  "restoration_repeat": {
+    "steps": 3000,
+    "seeds": [
+      43,
+      44
+    ],
+    "seed42": "reuse clean_experiment",
+    "selection": "validation PSNR, including initialization"
+  },
+  "spectral_ablation": {
+    "steps": 3000,
+    "seed": 42,
+    "initialization": "same shared static parameters; remove spectral/fusion modules; fine-tuning ablation, not equal from-scratch pretraining"
+  },
+  "recognition_pair": {
+    "steps": 1500,
+    "lr": 5e-05,
+    "seed": 42,
+    "initial": "frozen clean_experiment/restorer.pt",
+    "arms": [
+      "CE lambda0.1 clamped",
+      "CE lambda0 control"
+    ],
+    "selection": "validation Top1 then PSNR, including initialization",
+    "checkpoint_interval": 500
+  },
+  "detector": {
+    "model": "COCO-pretrained YOLOv8n",
+    "classes": 14,
+    "epochs": 10,
+    "imgsz": 640,
+    "batch": 8,
+    "seed": 42,
+    "selection": "validation mAP; never test selection"
+  },
+  "guidance": {
+    "observations": "14-class detector on degraded full frames only; causal tracker updated every frame; reset per source",
+    "roi": "same GT ROI pairs; GT used for matching only, not motion estimation",
+    "arms": [
+      "learned guidance",
+      "retrained reliability-zero control",
+      "same guided checkpoint reliability-zero"
+    ],
+    "steps": 3000,
+    "seed": 42,
+    "selection": "validation PSNR including initialization"
+  },
+  "limitations": [
+    "10fps synthetic exposure proxy",
+    "GT ROI restoration/recognition, not end-to-end detection claim",
+    "Inspected test subset remains exploratory",
+    "Compact local architecture, not manuscript checkpoint"
+  ],
+  "external_reference": {
+    "method": "official Restormer GoPro v1.0 checkpoint, pinned architecture commit in provenance.json",
+    "fine_tuning": false,
+    "selection": "none; frozen official model",
+    "scope": "zero-shot transfer reference with different training data, not a matched-training superiority comparison"
+  },
+  "pipeline_evaluation": {
+    "frames": "every10th frame of test sources; tracker still updates every frame",
+    "candidates": "same top8 detector/Kalman boxes, include false detections and all GT misses",
+    "score": "detector confidence times frozen classifier softmax probability",
+    "methods": [
+      "unrestored ROI",
+      "r0 restoration",
+      "guided restoration",
+      "guided same-checkpoint zero",
+      "recognition CE",
+      "matched recognition-loss-zero control"
+    ],
+    "metrics": "explicit 101-point AP50 and AP50:95, micro P/R/F1 at score0.25; no COCO area/ignore convention claim"
+  },
+  "inference_diagnostics": {
+    "arms": [
+      "guided same checkpoint, velocity descriptor components4:8 zero",
+      "guided same checkpoint, uncertainty components8:16 zero",
+      "guided same checkpoint, nonzero availability reliability set to1"
+    ],
+    "selection": "not candidates; same frozen guided checkpoint",
+    "limitation": "inference sensitivity only, not separately retrained component ablations"
+  }
+}
