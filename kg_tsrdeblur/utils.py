@@ -81,3 +81,23 @@ def ensure_split_disjoint(train_manifest, val_manifest):
     vs, vp = identifiers(val_manifest)
     if ts & vs or tp & vp:
         raise ValueError('Train/validation leakage: shared sequence, source, group, hash or image path')
+
+
+def ensure_single_video_smoke_split(train_manifest, val_manifest):
+    """Narrow opt-in for a single-source smoke test; retain true source identity."""
+    paths=[Path(train_manifest).resolve(),Path(val_manifest).resolve()]
+    rows=[[json.loads(line) for line in p.read_text(encoding='utf-8').splitlines() if line.strip()] for p in paths]
+    if not all(rows):
+        raise ValueError('Both temporal partitions must be nonempty')
+    ids={r.get('source_id') for part in rows for r in part}
+    if None in ids or len(ids)!=1 or any(r.get('experiment_scope')!='single_video_smoke' for part in rows for r in part):
+        raise ValueError('Single-video smoke requires one preserved source ID and explicit scope')
+    supports=[]
+    image_paths=[]
+    for p,part in zip(paths,rows):
+        supports.append({int(i) for r in part for i in r['exposure_frames']})
+        image_paths.append({str((p.parent/r[k]).resolve()).casefold() for r in part for k in ['blur','sharp']})
+    if supports[0]&supports[1] or image_paths[0]&image_paths[1]:
+        raise ValueError('Temporal exposure support or image paths overlap')
+    if max(supports[0])+10>=min(supports[1]):
+        raise ValueError('Reserve a temporal buffer of more than ten frames')

@@ -12,6 +12,7 @@ dependencies = ["torch>=2.4,<3", "torchvision>=0.19,<1", "numpy>=1.26,<3", "scip
 [project.optional-dependencies]
 video = ["ultralytics>=8.2,<9", "opencv-python>=4.9,<5"]
 dev = ["pytest>=8,<10"]
+comparison = ["einops==0.8.1"]
 
 [tool.setuptools.packages.find]
 include = ["kg_tsrdeblur*"]

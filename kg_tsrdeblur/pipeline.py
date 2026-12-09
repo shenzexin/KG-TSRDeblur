@@ -1,6 +1,7 @@
 """Causal region pipeline, with a detector-independent API and optional YOLO video CLI."""
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 import numpy as np
@@ -80,6 +81,7 @@ def main():
     p.add_argument('--detector', required=True, help='Traffic-sign fine-tuned YOLOv8n checkpoint (not generic COCO weights)')
     p.add_argument('--restorer', required=True)
     p.add_argument('--classifier', required=True)
+    p.add_argument('--classes', help='Expected class-name JSON list; verifies detector order and classifier size')
     p.add_argument('--output', default='runs/video.mp4')
     p.add_argument('--tracker-config')
     p.add_argument('--sequence-id', help='Trial ID used by the observation-gap evaluator')
@@ -96,11 +98,19 @@ def main():
         p.error('--withheld-frames requires --sequence-id')
     gaps = withheld_frames(a.withheld_frames, a.sequence_id) if a.withheld_frames else set()
     import cv2
+    cache = Path(a.output).resolve().parent/'cache'
+    os.environ.setdefault('YOLO_CONFIG_DIR', str(cache/'ultralytics-settings'))
+    os.environ.setdefault('MPLCONFIGDIR', str(cache/'matplotlib'))
     from ultralytics import YOLO
     cfg = TrackerConfig(**json.loads(Path(a.tracker_config).read_text())) if a.tracker_config else None
     pipe = PerceptionPipeline(load_restorer(a.restorer, a.device)[0], load_classifier(a.classifier, a.device),
                               cfg, fixed_reliability=a.fixed_reliability, zero_reliability=a.zero_reliability)
     detector = YOLO(a.detector)
+    names = [detector.names[i] for i in range(len(detector.names))]
+    if pipe.classifier.net.classifier[-1].out_features != len(names):
+        p.error('Detector and classifier class counts differ')
+    if a.classes and json.loads(Path(a.classes).read_text()) != names:
+        p.error('Detector class order differs from --classes')
     cap = cv2.VideoCapture(a.input)
     if not cap.isOpened():
         raise ValueError(f'Cannot open video {a.input}')

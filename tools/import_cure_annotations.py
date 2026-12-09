@@ -21,7 +21,9 @@ def convert(text,sequence_id,height,origin):
     for line in text.splitlines():
         if not line.strip():
             continue
-        fields=line.replace(',',' ').split()
+        if line.strip().lower().startswith('framenumber_signtype_'):
+            continue
+        fields=line.replace(',',' ').replace('_',' ').split()
         if len(fields)!=10:
             raise ValueError('Expected frame,class and eight quadrilateral coordinates')
         frame,category=map(int,fields[:2])

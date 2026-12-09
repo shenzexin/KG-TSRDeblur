@@ -51,3 +51,20 @@ def test_independent_instances_do_not_share_state():
     a, b = MultiObjectTracker(), MultiObjectTracker()
     a.step(detection(), (200, 100))
     assert not b.tracks
+
+def test_future_observations_do_not_change_emitted_prefix_priors():
+    def replay(observations):
+        tracker=MultiObjectTracker()
+        out=[]
+        for obs in observations:
+            candidates=tracker.step(obs,(200,100),.1)
+            out.append([(c['track_id'],c['descriptor'].copy(),c['reliability']) for c in candidates])
+        return out
+    prefix=[detection(i) for i in range(6)]
+    a=replay(prefix+[detection(30),detection(40)])
+    b=replay(prefix+[[],[]])
+    for left,right in zip(a[:6],b[:6]):
+        assert len(left)==len(right)
+        for x,y in zip(left,right):
+            assert x[0]==y[0] and x[2]==y[2]
+            assert np.array_equal(x[1],y[1])

@@ -1,0 +1,15 @@
+{
+  "packages": {
+    "torch": "2.7.1+cu126",
+    "torchvision": "0.22.1+cu126",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.14.0.94",
+    "ultralytics": "8.4.231",
+    "einops": "0.8.1",
+    "pytest": "9.2.0"
+  },
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}
