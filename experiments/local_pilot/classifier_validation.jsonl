@@ -1,0 +1,5 @@
+{"epoch": 1, "sharp_val_top1": 0.8297546012269938}
+{"epoch": 2, "sharp_val_top1": 0.9363496932515337}
+{"epoch": 3, "sharp_val_top1": 0.9619120654396728}
+{"epoch": 4, "sharp_val_top1": 0.9739263803680982}
+{"epoch": 5, "sharp_val_top1": 0.9800613496932515}

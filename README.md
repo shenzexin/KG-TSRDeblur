@@ -6,6 +6,16 @@ Architecture, training and tracking settings are configurable. See [IMPLEMENTATI
 
 [Implementation details](docs/IMPLEMENTATION.md) · [Data format](docs/DATA.md) · [Validation record](docs/VALIDATION.md)
 
+## Executed static-image experiments
+
+Executed training now supplies detector, classifier and restoration inference checkpoints in `weights/`, class mappings, paired predictions, confidence intervals and repeatable commands. On 1,883 fixed static test ROIs, the reconstruction variant achieves 31.9815 dB / 0.923046 SSIM / 97.3978% Top-1; blurred input is 26.1824 dB / 0.806936 / 95.0080%. The validation-selected recognition variant has the same test Top-1 and lower restoration scores. See [the complete static experiment](docs/EXTENDED_STATIC.md) and [the archived short pilot](docs/LOCAL_PILOT.md).
+
+This is a compact 0.85M, ground-truth-box, synthetic-blur experiment with zero motion reliability. It **does not reproduce the manuscript tables, validate temporal guidance, or establish superiority over independently trained baselines**. All test metrics in a row come from one checkpoint; the validation choice was not changed after inspecting test results.
+
+`tools/reproduce.py` runs data checks, staged training, baseline/restored testing, image inference and profiling. `tools/prepare_yolo_pairs.py` converts a local YOLO-format collection with a training-only class selection. `tools/predict_image.py` runs all three trained models on a full image. `tools/aggregate_runs.py` implements dataset-then-seed aggregation and rejects incomplete run grids. `evaluate --zero-reliability` supplies a same-checkpoint motion control.
+
+See [video-data access and confirmatory evaluation](docs/VIDEO_DATA.md) before using the preparation tools or making temporal-performance claims.
+
 ## Included
 
 - Eight-state constant-velocity Kalman filter, IoU/Hungarian association, innovation gating, three-hit confirmation and five-frame propagation.

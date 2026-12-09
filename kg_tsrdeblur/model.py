@@ -204,7 +204,7 @@ class KGTSRDeblur(nn.Module):
         b, _, h, w = image.shape
         if descriptor is None:
             descriptor = image.new_zeros(b, 16)
-        if reliability is None or self.config.image_only:
+        if reliability is None or self.config.image_only or getattr(self, 'inference_zero_reliability', False):
             reliability = image.new_zeros(b)
         if descriptor.shape != (b, 16) or reliability.numel() != b:
             raise ValueError("Expected descriptor [B,16] and reliability [B]")

@@ -1,0 +1,45 @@
+{
+  "parameters": 848613,
+  "batch_size": 1,
+  "mean_batch_ms": 14.725766667349186,
+  "amortized_roi_ms": 14.725766667349186,
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.7.1+cu126",
+  "threads": 2,
+  "warmup": 1,
+  "iterations": 3,
+  "peak_allocated_bytes": 33121792,
+  "operations": {
+    "convolution_macs": 1448169472,
+    "linear_macs": 268441088,
+    "attention_macs": 67108864,
+    "fft_real_input_elements": 262144,
+    "counted_macs": 1783719424,
+    "scope": "Batch count; multiply-add=one MAC. FFT pair, normalization, activations, softmax and elementwise operations excluded."
+  },
+  "model_config": {
+    "width": 32,
+    "encoder_depths": [
+      2,
+      2
+    ],
+    "decoder_depths": [
+      2,
+      2
+    ],
+    "transformer_blocks": 4,
+    "heads": 4,
+    "window": 8,
+    "motion_dim": 32,
+    "refinement_channels": 16,
+    "image_only": false,
+    "spatial_only": false,
+    "conv_bottleneck": false,
+    "bottleneck_width": null,
+    "motion_hidden_width": null
+  },
+  "scope": "per-ROI restoration benchmark",
+  "trained_checkpoint": true,
+  "note": "Three timed iterations only; exploratory device check, not manuscript latency evidence."
+}

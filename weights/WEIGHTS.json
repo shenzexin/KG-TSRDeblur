@@ -1,0 +1,37 @@
+{
+  "scope": "Static-image synthetic-blur experiments; not manuscript checkpoints or temporal evidence",
+  "classes_sha256": "a72a2c4b92e9c627ae72181f68d03a899616bc111eecedea37b401fb306fcf90",
+  "weights": {
+    "classifier": {
+      "path": "classifier.pt",
+      "sha256": "c2189d97eb31a129ecca67152031fa99b47622a7fcabe050791b47032af9fbaa",
+      "source": "classifier\\best.pt"
+    },
+    "restorer": {
+      "path": "restorer.pt",
+      "sha256": "b9eff65e054b1b5b810b9de4e2a214a4e767388b48cc7f51fc5c25aef913a094",
+      "source": "validation_001000.pt",
+      "source_sha256": "28a40c4fd78dc161a3b417ca7fdc2b51da8e1ab7eb0105b857df0ab4f0eb74c3",
+      "selection": "validation Top-1 then PSNR"
+    },
+    "detector": {
+      "path": "detector.pt",
+      "sha256": "18a2f915db73ad63f08687afff1568d5eb854c3b5d2ea1eafd714a6e544d555f",
+      "completed_epochs": 2,
+      "initialization": "Ultralytics YOLOv8n COCO",
+      "third_party_license": "Ultralytics AGPL-3.0/commercial terms"
+    },
+    "pilot_restorer": {
+      "path": "pilot_restorer.pt",
+      "sha256": "c26d5d3e9b7c8d12dcd6aac90dfffd729aefbc1ce9f04360adc389668bebf2c1",
+      "source": "joint\\best_psnr.pt"
+    },
+    "reconstruction": {
+      "path": "reconstruction.pt",
+      "sha256": "9f003bc7a384221c23b4833ae83693c2f392d6adf8a969d870d0b935a33e614a",
+      "source": "best_psnr.pt",
+      "source_sha256": "6c38ea7c8d3859fca0d0ec956b7070c02e1dff7e56e2d5c34aebf14ac5fb7cc2",
+      "selection": "validation PSNR"
+    }
+  }
+}

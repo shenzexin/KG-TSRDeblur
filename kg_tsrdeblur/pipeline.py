@@ -13,13 +13,14 @@ from .classifier import load_classifier
 
 
 class PerceptionPipeline:
-    def __init__(self, restorer, classifier=None, tracker_config=None, max_rois=8, fixed_reliability=False):
+    def __init__(self, restorer, classifier=None, tracker_config=None, max_rois=8, fixed_reliability=False, zero_reliability=False):
         self.restorer, self.classifier = restorer.eval(), classifier
         if classifier is not None:
             classifier.eval()
         self.device = next(restorer.parameters()).device
         self.tracker = MultiObjectTracker(tracker_config)
         self.max_rois, self.fixed_reliability = max_rois, fixed_reliability
+        self.zero_reliability = zero_reliability or getattr(restorer, 'inference_zero_reliability', False)
 
     @torch.no_grad()
     def step(self, frame, detections, dt=1/30):
@@ -34,6 +35,8 @@ class PerceptionPipeline:
             images.append(image_tensor(roi))
             descriptors.append(c['descriptor'])
             r = float(c['confirmed']) if self.fixed_reliability else c['reliability']
+            if self.zero_reliability:
+                r = 0.0
             reliabilities.append(r)
             c['effective_reliability'] = r
             crops.append((bounds, padding))
@@ -82,6 +85,7 @@ def main():
     p.add_argument('--sequence-id', help='Trial ID used by the observation-gap evaluator')
     p.add_argument('--withheld-frames', help='JSONL with sequence_id, frame_index and gap_length')
     p.add_argument('--fixed-reliability', action='store_true')
+    p.add_argument('--zero-reliability', action='store_true', help='Disable motion conditioning for single-frame-trained checkpoints')
     p.add_argument('--timing-report', help='JSON timing summary excluding video decoding, encoding and file writes')
     p.add_argument('--timing-warmup', type=int, default=10)
     p.add_argument('--device', default='cuda:0' if torch.cuda.is_available() else 'cpu')
@@ -95,7 +99,7 @@ def main():
     from ultralytics import YOLO
     cfg = TrackerConfig(**json.loads(Path(a.tracker_config).read_text())) if a.tracker_config else None
     pipe = PerceptionPipeline(load_restorer(a.restorer, a.device)[0], load_classifier(a.classifier, a.device),
-                              cfg, fixed_reliability=a.fixed_reliability)
+                              cfg, fixed_reliability=a.fixed_reliability, zero_reliability=a.zero_reliability)
     detector = YOLO(a.detector)
     cap = cv2.VideoCapture(a.input)
     if not cap.isOpened():

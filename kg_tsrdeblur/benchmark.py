@@ -2,6 +2,8 @@
 import argparse
 import json
 import time
+import statistics
+import math
 from dataclasses import asdict
 from pathlib import Path
 import torch
@@ -81,6 +83,9 @@ def main():
         peak_allocated_bytes=torch.cuda.max_memory_allocated(x.device) if cuda else None,
         operations=count_operations(model, x, d, r),
         model_config=asdict(model.config), scope='per-ROI restoration benchmark', trained_checkpoint=bool(a.checkpoint))
+    result.update(median_batch_ms=statistics.median(times),
+                  p95_batch_ms=sorted(times)[math.ceil(.95*len(times))-1],
+                  std_batch_ms=statistics.pstdev(times), batch_times_ms=times)
     path = Path(a.output)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2), encoding='utf-8')
