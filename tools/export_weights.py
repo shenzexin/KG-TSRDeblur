@@ -22,7 +22,7 @@ def main():
         for key in ['optimizer','scheduler','scaler']:
             checkpoint.pop(key,None)
         checkpoint['args']={k:v for k,v in checkpoint.get('args',{}).items()
-                            if k in {'epochs','steps','batch_size','seed','stage','classes','amp','learning_rate','early_stop_patience','minimum_improvement'}}
+                            if k in {'epochs','steps','batch_size','seed','stage','classes','amp','learning_rate','early_stop_patience','minimum_improvement','clamp_recognition_input'}}
         checkpoint['provenance']='local static TT100K-format images; synthetic line blur; '+a.scope
         if name=='restorer':
             checkpoint['inference_policy']={'zero_reliability':True,'reason':'Motion branch not trained on static ROIs'}

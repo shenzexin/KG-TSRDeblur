@@ -460,7 +460,7 @@
     "ssim": 0.8082759612048489,
     "image_policy": "RGB [0,1], clipped output; full padded ROI",
     "ssim_policy": "11x11 Gaussian sigma=1.5, valid support",
-    "checkpoint": "weights/restorer.pt",
+    "checkpoint": "weights/pilot_restorer.pt",
     "blurred_baseline": false,
     "zero_reliability": false,
     "top1": 0.951141795007966,

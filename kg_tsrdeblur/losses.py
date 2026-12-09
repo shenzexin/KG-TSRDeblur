@@ -21,7 +21,8 @@ def ssim_per_image(x, y, window=11, sigma=1.5):
     return score.mean(dim=(1, 2, 3))
 
 
-def restoration_loss(pred, target, classifier=None, labels=None, lambda_s=0.1, lambda_f=0.01, lambda_c=0.0):
+def restoration_loss(pred, target, classifier=None, labels=None, lambda_s=0.1, lambda_f=0.01, lambda_c=0.0,
+                     clamp_recognition=False):
     pixel = F.l1_loss(pred, target)
     structure = 1-ssim_per_image(pred, target).mean()
     frequency = (torch.fft.fft2(pred.float(), norm="ortho") - torch.fft.fft2(target.float(), norm="ortho")).abs().mean()
@@ -30,7 +31,8 @@ def restoration_loss(pred, target, classifier=None, labels=None, lambda_s=0.1, l
         if classifier is None or labels is None or (labels < 0).any():
             raise ValueError("Recognition supervision requires a frozen classifier and valid labels")
         # Do not use no_grad: classifier must transmit gradients to restored image.
-        recognition = F.cross_entropy(classifier(pred), labels)
+        recognition_image = pred.clamp(0, 1) if clamp_recognition else pred
+        recognition = F.cross_entropy(classifier(recognition_image), labels)
     total = pixel + lambda_s*structure + lambda_f*frequency + lambda_c*recognition
     return total, dict(pixel=pixel, structure=structure, frequency=frequency, recognition=recognition)
 

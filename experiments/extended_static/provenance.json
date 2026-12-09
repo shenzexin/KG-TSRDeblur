@@ -1,0 +1,26 @@
+{
+  "source_base_commit": "45b125984b47117fb40330bf71244e605a77c9d9",
+  "selection_policy_commit": "c006e1a53f09b0c673055009ddf999a32e032845",
+  "amendment_commit": "52eae82eae8d544d3beb064b95c70424c7ec0d90",
+  "seed": 42,
+  "manifest_sha256": {
+    "train": "4554fe5f4331a7f0e2c5c54f4fab41c2b78fb22804ecf4e75a0960b4da1c8e2a",
+    "val": "7bb600b8942393db508ff343ca0ca2e0e976fac015db13a2f86d231e514bd01f",
+    "test": "a4c3fc650a164446a23fcdf3cc56265b4c3e6496655623fc00262ab859fce5d1"
+  },
+  "data_protocol": "../local_pilot/data_protocol.json",
+  "training_iterations": {
+    "classifier_epochs": 5,
+    "initial_reconstruction": 1000,
+    "reconstruction_extension": 5000,
+    "convergence_extension": 15000,
+    "raw_recognition": 1000,
+    "clamped_recognition": 1000
+  },
+  "classifier_training_batch": 16,
+  "initial_reconstruction_batch": 16,
+  "later_training_batch": 8,
+  "final_evaluation_batch": 8,
+  "note": "Initial archived pilot evaluation used batch16; final batch8 baseline differs by one classification due to numerical batching. Use this final consistent batch8 comparison.",
+  "scope": "Ground-truth-box static ROI corruption experiment, zero motion reliability; single seed; exploratory inspected test split."
+}

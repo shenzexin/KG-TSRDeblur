@@ -1,6 +1,7 @@
 """Paired ROI metrics, optional recognition metrics; never inserts manuscript scores."""
 import argparse
 import json
+import hashlib
 from pathlib import Path
 import torch
 from torch.utils.data import DataLoader
@@ -25,6 +26,7 @@ def main():
     p.add_argument('--checkpoint')
     p.add_argument('--blurred-baseline', action='store_true')
     p.add_argument('--zero-reliability', action='store_true', help='Same checkpoint, disable motion guidance')
+    p.add_argument('--role', choices=['validation','test','unspecified'], default='unspecified')
     p.add_argument('--classifier')
     p.add_argument('--classes', type=int, default=20)
     p.add_argument('--batch-size', type=int, default=16)
@@ -55,7 +57,11 @@ def main():
                     raise ValueError('Classifier class count or evaluation labels mismatch')
                 predicted = logits.argmax(1).cpu()
                 cm += torch.bincount(labels*a.classes+predicted, minlength=a.classes*a.classes).reshape(a.classes, a.classes)
-    result = dict(samples=n, psnr_db=psnr/n, ssim=ssim/n, image_policy='RGB [0,1], clipped output; full padded ROI',
+    result = dict(samples=n, psnr_db=psnr/n, ssim=ssim/n, role=a.role,
+                  batch_size=a.batch_size, device=a.device, torch=str(torch.__version__),
+                  manifest_file=Path(a.manifest).name,
+                  manifest_sha256=hashlib.sha256(Path(a.manifest).read_bytes()).hexdigest(),
+                  image_policy='RGB [0,1], clipped output; full padded ROI',
                   ssim_policy='11x11 Gaussian sigma=1.5, valid support', checkpoint=a.checkpoint,
                   blurred_baseline=a.blurred_baseline, zero_reliability=a.zero_reliability)
     if classifier:

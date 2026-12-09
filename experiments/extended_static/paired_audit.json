@@ -1,0 +1,24 @@
+{
+  "samples": 1883,
+  "source_groups": 848,
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 42,
+  "metrics": {
+    "top1_fraction": {
+      "delta": 0.02389803505045141,
+      "percentile_95_ci": [
+        0.016180976546079785,
+        0.03207314404762105
+      ]
+    },
+    "psnr_db": {
+      "delta": 5.437880676601773,
+      "percentile_95_ci": [
+        5.190944636884349,
+        5.663810171098085
+      ]
+    }
+  },
+  "scope": "Exploratory paired audit of a frozen model; source-image cluster resampling.",
+  "limitations": "Assumes source groups are independent; no training-seed interval or temporal evidence."
+}

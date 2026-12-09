@@ -56,6 +56,7 @@ def main():
     p.add_argument('--early-stop-patience', type=int, default=0, help='Validation checks without meaningful PSNR improvement; zero disables')
     p.add_argument('--minimum-improvement', type=float, default=0.02, help='PSNR dB threshold for optional early stopping')
     p.add_argument('--save-validation-checkpoints', action='store_true', help='Retain candidates for a prespecified validation-only selection rule')
+    p.add_argument('--clamp-recognition-input', action='store_true', help='Match the classifier training/inference RGB domain [0,1]; explicit experimental variant')
     p.add_argument('--output', default='runs/restoration')
     p.add_argument('--validate-every', type=int, default=1000)
     p.add_argument('--no-recognition-loss', action='store_true', help='Joint-stage ablation only')
@@ -100,6 +101,8 @@ def main():
             p.error('Resume requires same stage and total steps')
         if args.amp != ckpt['args'].get('amp', False):
             p.error('Resume requires the same mixed-precision setting')
+        if args.clamp_recognition_input != ckpt['args'].get('clamp_recognition_input', False):
+            p.error('Resume requires the same classifier-input domain setting')
         if args.learning_rate is not None and args.learning_rate != ckpt['args'].get('learning_rate'):
             p.error('Resume restores the saved optimizer rate; use --init-checkpoint for a new schedule')
         opt.load_state_dict(ckpt['optimizer'])
@@ -124,7 +127,8 @@ def main():
         with torch.autocast(device_type=device.type, enabled=args.amp):
             pred = model(batch['blur'], batch['descriptor'], batch['reliability'])
         # Structural and spectral losses are evaluated in float32.
-        loss, terms = restoration_loss(pred.float(), batch['sharp'], classifier, batch['label'], lambda_c=lc)
+        loss, terms = restoration_loss(pred.float(), batch['sharp'], classifier, batch['label'], lambda_c=lc,
+                                       clamp_recognition=args.clamp_recognition_input)
         if not torch.isfinite(loss):
             raise FloatingPointError(f'Non-finite loss at step {step}')
         opt.zero_grad(set_to_none=True)

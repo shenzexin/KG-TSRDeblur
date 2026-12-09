@@ -10,4 +10,10 @@ runs/
 *.mp4
 *.avi
 .env
+*.log
+.runtime/
+detector_records/
+/preview_test.png
+/validation_progress.png
+/REPRODUCTION_ZH.txt
 

@@ -8,11 +8,13 @@ The supplied TT100K-format collection has 6,793/1,949/996 source images in its e
 
 Each 128×128 padded RGB ROI uses its source JPEG as a reference proxy. Synthetic line blur has integer length 3–25 pixels and angle in [0,180), with seed 42 and per-source deterministic randomization. These JPEGs are not verified blur-free captures. This is a single-image corruption protocol; motion reliability is zero. No ground-truth boxes enter a claimed temporal motion estimator.
 
+The local paired ROIs are cropped from **ground-truth YOLO annotation boxes**, not detector predictions. This conditional ROI experiment must not be reported as complete-pipeline recall or as robustness to detector localization errors.
+
 ## Training
 
 - Model: `configs/paper_reference.json`, 848,613 parameters; not the manuscript's 9.1M configuration.
 - Classifier: MobileNetV3-Small, trained from scratch for five epochs, batch 16. Best sharp validation Top-1: 98.006%.
-- Restorer: 1,000 initialization steps followed by 500 frozen-classifier supervision steps, batch 16, seed 42. Checkpoints within each stage are selected by validation PSNR. The released `restorer.pt` is the joint-stage checkpoint.
+- Restorer: 1,000 initialization steps followed by 500 frozen-classifier supervision steps, batch 16, seed 42. Checkpoints within each stage are selected by validation PSNR. `weights/pilot_restorer.pt` retains this joint-stage checkpoint. The current default restorer is from [the later static experiment](EXTENDED_STATIC.md).
 - Detector: YOLOv8n initialized from Ultralytics COCO weights; two completed epochs, batch 8, Adam. A third epoch was stopped for GPU-memory management. Its second-epoch validation mAP50 is 0.33579 and recall is 0.40528 on the selected-class preparation. This is an undertrained integration checkpoint, not a competitive detector. Detector preparation retains source images containing selected classes; it is not a complete official detection benchmark.
 - Hardware: RTX 4060 Laptop GPU, 8GB; PyTorch 2.7.1+cu126, torchvision 0.22.1+cu126. See `environment-validated.txt` for the actual environment.
 
@@ -25,10 +27,10 @@ Each 128×128 padded RGB ROI uses its source JPEG as a reference proxy. Syntheti
 
 These are one-seed results on 1,883 ROIs. Top-1 improves by only 0.1593 percentage points, while PSNR decreases. No statistical significance, general improvement, natural-blur robustness, or temporal benefit is established. These values must not replace the manuscript's original reported scores. ROI classification does not measure complete-pipeline recall.
 
-## Run the released weights
+## Run the archived pilot weight
 
 ```bash
-python tools/predict_image.py --input /path/to/frame.jpg --detector weights/detector.pt --weights weights --device cuda --output runs/prediction
+python -m kg_tsrdeblur.infer --input /path/to/roi.png --checkpoint weights/pilot_restorer.pt --device cuda --output runs/pilot_example.png
 ```
 
 The exported restorer carries `inference_policy.zero_reliability=true`. The loader and video pipeline honor this policy so an untrained motion adapter is not enabled after track confirmation. Original training checkpoints are retained locally for resumption; the public inference files omit optimizer state and local filesystem paths. The three files are local training products, not author manuscript checkpoints.

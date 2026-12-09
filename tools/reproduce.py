@@ -21,6 +21,7 @@ def main():
     p.add_argument('--batch-size', type=int, default=4)
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--device', default='cpu')
+    p.add_argument('--amp', action='store_true', help='CUDA mixed precision for restoration stages')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     root = Path(__file__).resolve().parents[1]
@@ -61,13 +62,15 @@ def main():
     run('train_classifier', *common, '--classes', a.classes, '--epochs', a.epochs or (3 if a.demo else 100),
         '--batch-size', a.batch_size, '--output', out/'classifier')
     run('train', *common, '--config', a.config, '--stage', 'init',
+        *(['--amp'] if a.amp else []),
         '--steps', a.init_steps or (30 if a.demo else 100000), '--batch-size', a.batch_size,
         '--validate-every', 10 if a.demo else 1000, '--output', out/'init')
     run('train', *common, '--stage', 'joint', '--init-checkpoint', out/'init/best_psnr.pt',
+        *(['--amp'] if a.amp else []),
         '--classifier', out/'classifier/best.pt', '--steps', a.joint_steps or (20 if a.demo else 50000),
         '--batch-size', a.batch_size, '--validate-every', 10 if a.demo else 1000, '--output', out/'joint')
     evaluate = ['--manifest', data/'test.jsonl', '--classifier', out/'classifier/best.pt',
-                '--classes', a.classes, '--device', a.device, '--batch-size', a.batch_size]
+                '--classes', a.classes, '--device', a.device, '--batch-size', a.batch_size, '--role', 'test']
     run('evaluate', *evaluate, '--blurred-baseline', '--output', out/'baseline.json')
     run('evaluate', *evaluate, '--checkpoint', out/'joint/best_psnr.pt', '--output', out/'restored.json')
     row = json.loads((data/'test.jsonl').read_text(encoding='utf-8').splitlines()[0])

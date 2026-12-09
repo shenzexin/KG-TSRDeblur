@@ -29,12 +29,13 @@ def main():
                                     (axes[1],2,'SSIM',baseline['ssim'])]:
         axis.plot([r[0] for r in rows],[r[column] for r in rows],marker='o',color='#126782',label='Validation checkpoint')
         axis.axhline(base,color='#b35c32',linestyle='--',label='Blurred input')
-        axis.set(xlabel='Cumulative reconstruction updates',ylabel=label)
+        axis.set(xlabel='Cumulative reconstruction iterations',ylabel=label)
         axis.grid(alpha=.2)
         axis.legend(fontsize=8)
     fig.suptitle('Local static-image protocol: validation only, fixed data and corruption')
     a.output.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(a.output,dpi=160)
+    plt.close(fig)
 
 
 if __name__=='__main__':

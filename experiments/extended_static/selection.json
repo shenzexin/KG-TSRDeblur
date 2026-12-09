@@ -1,0 +1,87 @@
+{
+  "selection": "validation Top-1, then validation PSNR, then earlier step",
+  "validation_manifest_sha256": "7bb600b8942393db508ff343ca0ca2e0e976fac015db13a2f86d231e514bd01f",
+  "candidates": [
+    {
+      "kind": "reconstruction",
+      "checkpoint": "validation_convergence/best_psnr.pt",
+      "step": 0,
+      "top1": 0.9688139059304703,
+      "psnr": 31.617252322549955,
+      "ssim": 0.9181086976835333
+    },
+    {
+      "kind": "recognition_refinement",
+      "step": 250,
+      "top1": 0.9667689161554193,
+      "psnr": 31.01275791176014,
+      "ssim": 0.9094680893884358,
+      "checkpoint": "recognition_extension/validation_000250.pt"
+    },
+    {
+      "kind": "recognition_refinement",
+      "step": 500,
+      "top1": 0.9624233128834356,
+      "psnr": 30.729225790573775,
+      "ssim": 0.907212253972309,
+      "checkpoint": "recognition_extension/validation_000500.pt"
+    },
+    {
+      "kind": "recognition_refinement",
+      "step": 750,
+      "top1": 0.9716257668711656,
+      "psnr": 31.214321861969182,
+      "ssim": 0.9121792877134858,
+      "checkpoint": "recognition_extension/validation_000750.pt"
+    },
+    {
+      "kind": "recognition_refinement",
+      "step": 1000,
+      "top1": 0.9716257668711656,
+      "psnr": 31.274455392287553,
+      "ssim": 0.9134655411989411,
+      "checkpoint": "recognition_extension/validation_001000.pt"
+    },
+    {
+      "kind": "clamped_recognition_refinement",
+      "step": 250,
+      "top1": 0.9657464212678937,
+      "psnr": 30.93248813527737,
+      "ssim": 0.9089357751766353,
+      "checkpoint": "recognition_clamped/validation_000250.pt"
+    },
+    {
+      "kind": "clamped_recognition_refinement",
+      "step": 500,
+      "top1": 0.9621676891615542,
+      "psnr": 30.94327863837556,
+      "ssim": 0.9092358210579262,
+      "checkpoint": "recognition_clamped/validation_000500.pt"
+    },
+    {
+      "kind": "clamped_recognition_refinement",
+      "step": 750,
+      "top1": 0.9698364008179959,
+      "psnr": 31.2503890562155,
+      "ssim": 0.9127229960418186,
+      "checkpoint": "recognition_clamped/validation_000750.pt"
+    },
+    {
+      "kind": "clamped_recognition_refinement",
+      "step": 1000,
+      "top1": 0.9695807770961146,
+      "psnr": 31.29564744758216,
+      "ssim": 0.9140317198688999,
+      "checkpoint": "recognition_clamped/validation_001000.pt"
+    }
+  ],
+  "selected": {
+    "kind": "recognition_refinement",
+    "step": 1000,
+    "top1": 0.9716257668711656,
+    "psnr": 31.274455392287553,
+    "ssim": 0.9134655411989411,
+    "checkpoint": "recognition_extension/validation_001000.pt"
+  },
+  "selected_checkpoint_sha256": "28a40c4fd78dc161a3b417ca7fdc2b51da8e1ab7eb0105b857df0ab4f0eb74c3"
+}

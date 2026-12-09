@@ -39,4 +39,3 @@
     "selection": "Retain all raw and clamped candidates plus reconstruction. Keep the original validation Top-1 then PSNR rule; exact ties prefer earlier step, then the earlier experiment. Report the amendment and negative results."
   }
 }
-

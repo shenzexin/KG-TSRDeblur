@@ -1,6 +1,7 @@
 """Run trained detector -> restoration -> classification on a full image."""
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -14,6 +15,9 @@ def main():
     p.add_argument('--device',default='cpu')
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
+    cache=Path(__file__).resolve().parents[1]/'runs'
+    os.environ.setdefault('YOLO_CONFIG_DIR',str(cache/'ultralytics-settings'))
+    os.environ.setdefault('MPLCONFIGDIR',str(cache/'matplotlib-cache'))
     import numpy as np
     from PIL import Image,ImageDraw
     from ultralytics import YOLO
