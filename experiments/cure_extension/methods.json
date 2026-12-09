@@ -1,0 +1,63 @@
+{
+  "r0_seed42": {
+    "checkpoint": "outputs\\CURE-TSD-check\\multivideo\\clean_experiment\\restorer.pt",
+    "manifest": "outputs\\CURE-TSD-check\\multivideo\\clean_data\\test.jsonl"
+  },
+  "r0_seed43": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\restoration43\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\multivideo\\clean_data\\test.jsonl"
+  },
+  "r0_seed44": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\restoration44\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\multivideo\\clean_data\\test.jsonl"
+  },
+  "spatial_only": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\spatial42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\multivideo\\clean_data\\test.jsonl"
+  },
+  "recognition_ce": {
+    "checkpoint": "outputs\\CURE-TSD-check\\multivideo\\clean_experiment\\restorer.pt",
+    "manifest": "outputs\\CURE-TSD-check\\multivideo\\clean_data\\test.jsonl"
+  },
+  "recognition_control": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\recognition_control\\validation_001500.pt",
+    "manifest": "outputs\\CURE-TSD-check\\multivideo\\clean_data\\test.jsonl"
+  },
+  "guided": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\extension\\guidance\\gap0\\test.jsonl"
+  },
+  "guided_same_weight_zero": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\extension\\guidance\\gap0\\test.jsonl",
+    "force_zero": true
+  },
+  "guidance_retrained_zero": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\guidance_control42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\extension\\guidance\\zero\\test.jsonl",
+    "force_zero": true
+  },
+  "guided_gap2": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\extension\\guidance\\gap2\\test.jsonl"
+  },
+  "guided_gap5": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\extension\\guidance\\gap5\\test.jsonl"
+  },
+  "guided_no_velocity": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\extension\\guidance\\gap0\\test.jsonl",
+    "descriptor_mode": "zero_velocity"
+  },
+  "guided_no_uncertainty": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\extension\\guidance\\gap0\\test.jsonl",
+    "descriptor_mode": "zero_uncertainty"
+  },
+  "guided_fixed_reliability": {
+    "checkpoint": "outputs\\CURE-TSD-check\\extension\\guided42\\best_psnr.pt",
+    "manifest": "outputs\\CURE-TSD-check\\extension\\guidance\\gap0\\test.jsonl",
+    "reliability_mode": "available_one"
+  }
+}

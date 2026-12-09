@@ -16,6 +16,25 @@ This is a compact 0.85M, ground-truth-box, synthetic-blur experiment with zero m
 
 See [video-data access and confirmatory evaluation](docs/VIDEO_DATA.md) before using the preparation tools or making temporal-performance claims.
 
+## Executed CURE-TSD video extension
+
+The extension uses 39/8/25 training/validation/test source videos and 3,093/796/2,040 GT sign ROIs. It includes three restoration fine-tuning seeds, three 14-class classifier seeds, a trained detector, causal Kalman guidance, matched zero-guidance and recognition-loss controls, observation gaps and an official Restormer GoPro transfer reference. The 10 fps input is a three-frame synthetic exposure proxy; center-frame references are not certified blur-free.
+
+| Test domain | Input PSNR | R0 PSNR, mean ± sample SD across 3 fine-tuning seeds | Input Top-1 | R0 Top-1, mean ± sample SD |
+| --- | ---: | ---: | ---: | ---: |
+| Real-source video ROIs | 18.3457 dB | 19.0716 ± 0.1731 dB | 74.889% | 74.222 ± 0.444% |
+| Virtual-source video ROIs | 24.6427 dB | 25.4598 ± 0.1741 dB | 91.572% | 92.264 ± 0.440% |
+
+The classifier42 head was fixed as primary before testing; restoration seeds share a static pretrained initialization. Guidance does not show a consistent advantage over its separately retrained zero-guidance control. Recognition-loss candidates failed validation selection, which retained the initialization. Candidate-level F1 at score 0.25 changes from 22.727% to 21.782% on real-source video and from 44.041% to 45.391% on virtual-source video with guidance. Low detector recall and real-domain degradation remain unresolved. This **exploratory, previously inspected test subset does not reproduce the manuscript conclusions**.
+
+See [protocol and commands](docs/CURE_EXTENSION.md), [measured results](experiments/cure_extension/RESULTS_ZH.txt), [machine-readable results](experiments/cure_extension/roi_results.csv), and [weight provenance](weights/cure_tsd/WEIGHTS.json). The separate `weights/cure_tsd/` directory contains the 14-class detector/classifiers, validation-selected restoration variants and unselected recognition-training endpoints; the original root weights retain their 20-class mapping.
+
+```powershell
+./PREDICT_CURE_VIDEO.ps1 -InputVideo D:/CURE-TSD/01_18_00_00_00.mp4 -Output runs/cure_video.mp4
+```
+
+That command accepts a source video; the reported synthetic benchmark requires the degradation/preparation protocol in the extension instructions. An official GoPro model is a different-training transfer reference, not a matched-training SOTA comparison. Raw CURE-TSD videos are obtained separately under the dataset authors' terms.
+
 ## Included
 
 - Eight-state constant-velocity Kalman filter, IoU/Hungarian association, innovation gating, three-hit confirmation and five-frame propagation.
@@ -29,7 +48,7 @@ See [video-data access and confirmatory evaluation](docs/VIDEO_DATA.md) before u
 
 ## Datasets
 
-**Manuscript driving-video dataset.** The experiments use 120 captured sequences with 36,000 annotated frames. The train, validation, and test splits contain 84, 12, and 24 source sequences, respectively. Figure 2 uses 18-frame windows from this dataset. See [the dataset split table](docs/DATA.md#manuscript-driving-video-dataset).
+**Manuscript-reported driving-video dataset.** The manuscript describes 120 captured sequences with 36,000 annotated frames, split into 84/12/24 training/validation/test sources. These private sequences were not available for the executed public experiments. Figure 2 reports 18-frame windows from that dataset. See [the dataset split table](docs/DATA.md#manuscript-driving-video-dataset).
 
 **TT100K-derived sequences.** Each selected source image generates a 12-frame sequence with aligned targets. The TT100K pipeline recall experiment uses these sequences. See [generation and inputs](docs/DATA.md#tt100k-derived-12-frame-sequences).
 

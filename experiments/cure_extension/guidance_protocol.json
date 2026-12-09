@@ -1,0 +1,24 @@
+{
+  "detector_sha256": "4d10282dce39143811082d241467283399806c1b4ff99e0a3ce56af13685eb09",
+  "observation_source": "degraded frames only",
+  "tracker_reset": "each source",
+  "max_candidates": 8,
+  "match_iou": 0.5,
+  "gaps": [
+    0,
+    2,
+    5
+  ],
+  "gap_rule": "drop observations when index modulo30 in [10,10+gap)",
+  "gt_use": "label and fixed ROI matching only; no GT motion or track IDs",
+  "scope": "GT ROI restoration guidance, not end-to-end detection",
+  "detector_inference_batch": 16,
+  "detector_dtype": "float32",
+  "detector_confidence": 0.25,
+  "detector_class_agnostic_nms_iou": 0.5,
+  "full_frame_size": [
+    640,
+    486
+  ],
+  "tracker_fps": 10
+}

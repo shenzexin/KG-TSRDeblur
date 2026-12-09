@@ -1,0 +1,134 @@
+[
+  {
+    "blur": "../data/test/01_18/005_00_blur.png",
+    "sharp": "../data/test/01_18/005_00_sharp.png",
+    "label": 6,
+    "reliability": 0,
+    "source_id": "01_18",
+    "group_id": "01_18",
+    "sequence_id": "01_18_00_00_00",
+    "frame_index": 5,
+    "exposure_frames": [
+      4,
+      5,
+      6
+    ],
+    "box": [
+      1505.0,
+      248.0,
+      1558.0,
+      293.0
+    ],
+    "domain": "real"
+  },
+  {
+    "blur": "../data/test/01_19/190_00_blur.png",
+    "sharp": "../data/test/01_19/190_00_sharp.png",
+    "label": 12,
+    "reliability": 0,
+    "source_id": "01_19",
+    "group_id": "01_19",
+    "sequence_id": "01_19_00_00_00",
+    "frame_index": 190,
+    "exposure_frames": [
+      189,
+      190,
+      191
+    ],
+    "box": [
+      947.0,
+      260.0,
+      959.0,
+      275.0
+    ],
+    "domain": "real"
+  },
+  {
+    "blur": "../data/test/01_21/005_00_blur.png",
+    "sharp": "../data/test/01_21/005_00_sharp.png",
+    "label": 0,
+    "reliability": 0,
+    "source_id": "01_21",
+    "group_id": "01_21",
+    "sequence_id": "01_21_00_00_00",
+    "frame_index": 5,
+    "exposure_frames": [
+      4,
+      5,
+      6
+    ],
+    "box": [
+      951.0,
+      216.0,
+      1003.0,
+      264.0
+    ],
+    "domain": "real"
+  },
+  {
+    "blur": "../data/test/02_02/005_00_blur.png",
+    "sharp": "../data/test/02_02/005_00_sharp.png",
+    "label": 13,
+    "reliability": 0,
+    "source_id": "02_02",
+    "group_id": "02_02",
+    "sequence_id": "02_02_00_00_00",
+    "frame_index": 5,
+    "exposure_frames": [
+      4,
+      5,
+      6
+    ],
+    "box": [
+      963.0,
+      599.0,
+      973.0,
+      608.0
+    ],
+    "domain": "unreal"
+  },
+  {
+    "blur": "../data/test/02_04/005_00_blur.png",
+    "sharp": "../data/test/02_04/005_00_sharp.png",
+    "label": 4,
+    "reliability": 0,
+    "source_id": "02_04",
+    "group_id": "02_04",
+    "sequence_id": "02_04_00_00_00",
+    "frame_index": 5,
+    "exposure_frames": [
+      4,
+      5,
+      6
+    ],
+    "box": [
+      937.0,
+      597.0,
+      951.0,
+      610.0
+    ],
+    "domain": "unreal"
+  },
+  {
+    "blur": "../data/test/02_06/005_00_blur.png",
+    "sharp": "../data/test/02_06/005_00_sharp.png",
+    "label": 2,
+    "reliability": 0,
+    "source_id": "02_06",
+    "group_id": "02_06",
+    "sequence_id": "02_06_00_00_00",
+    "frame_index": 5,
+    "exposure_frames": [
+      4,
+      5,
+      6
+    ],
+    "box": [
+      1093.0,
+      565.0,
+      1128.0,
+      600.0
+    ],
+    "domain": "unreal"
+  }
+]

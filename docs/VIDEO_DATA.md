@@ -1,11 +1,11 @@
 # Video data and confirmatory evaluation
 
-The local pilot uses static images. It cannot validate temporal reliability, observation-gap robustness, or a Kalman-guidance contribution. No real-video performance is claimed by the added preparation utilities.
+The initial local pilot used static images. The later [CURE-TSD extension](CURE_EXTENSION.md) executes video-derived synthetic exposure, detector/classifier training, causal guidance and matched controls. These exploratory results do not establish natural-blur performance or reproduce the manuscript tables.
 
 ## Candidate datasets and access
 
 - [CURE-TSD official repository](https://github.com/olivesgatech/CURE-TSD): continuous annotated videos and source-video-level train/test assignments. Its 14 labels differ from the local 20-class TT100K-format mapping. Lens blur and Gaussian blur in its existing challenge definitions are not motion blur.
-- [IEEE DataPort CURE-TSD entry](https://ieee-dataport.org/open-access/cure-tsd-challenging-unreal-and-real-environment-traffic-sign-detection): the public entry lists a 233.61GB dataset and requires login for data-file access. Retrieve a documented subset after authenticating, with its matching annotations and challenge-free counterparts; the complete archive is unnecessary for an initial integration check. Dataset access was not available to the execution environment during the pilot.
+- [IEEE DataPort CURE-TSD entry](https://ieee-dataport.org/open-access/cure-tsd-challenging-unreal-and-real-environment-traffic-sign-detection): retrieve a documented subset with matching annotations and challenge-free counterparts. The executed extension uses the downloaded subset recorded by source hashes and split inventory; raw videos are not redistributed here.
 - [MTSVD official dataset catalogue](https://insaan.iiit.ac.in/datasets/): a candidate for genuine temporal recognition and tracking evidence. Confirm the current release, annotation scope and access terms before use. Do not assume paired sharp references are available.
 
 ## Preparation utilities

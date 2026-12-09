@@ -1,0 +1,103 @@
+{
+  "scope": "CURE-TSD extension, compact model, synthetic exposure; exploratory inspected test subset",
+  "files": {
+    "restorer.pt": {
+      "method": "guided",
+      "selected_step": 500,
+      "zero_reliability": false,
+      "validation_retained_initialization": false,
+      "sha256": "d9d6ad80202de419a8ae71cb47f1633668e065bb64c8a5841a160c78956305c3"
+    },
+    "restorer_r0.pt": {
+      "method": "r0_seed42",
+      "selected_step": 500,
+      "zero_reliability": true,
+      "validation_retained_initialization": false,
+      "sha256": "67d5ef1b482b2fcaffb880ddf81cd9cf053d05cf4e104bdfbba9ff092c97b0d6"
+    },
+    "restorer_guided_zero.pt": {
+      "method": "guided_same_weight_zero",
+      "selected_step": 500,
+      "zero_reliability": true,
+      "validation_retained_initialization": false,
+      "sha256": "abcdc72ff687ec54f233db1268f51276dca2ad93e26692ed2dba7c0159ae03f3"
+    },
+    "restorer_r0_retrained.pt": {
+      "method": "guidance_retrained_zero",
+      "selected_step": 500,
+      "zero_reliability": true,
+      "validation_retained_initialization": false,
+      "sha256": "631d65d029599183a1c5de9454baf9615358c48d0ff2614f3838c0d0f4e0dc82"
+    },
+    "restorer_recognition.pt": {
+      "method": "recognition_ce",
+      "selected_step": 500,
+      "zero_reliability": true,
+      "validation_retained_initialization": true,
+      "sha256": "18297edfb66a8934a37a0e2d302270497cfdaa3d9a7b1574de21706c62f28610"
+    },
+    "restorer_recognition_control.pt": {
+      "method": "recognition_control",
+      "selected_step": 1500,
+      "zero_reliability": true,
+      "validation_retained_initialization": false,
+      "sha256": "d515b451e4f5d95031dc4c62b7ce20b92c3a71e49b56eb5f37e91ef02a9be78c"
+    },
+    "restorer_spatial.pt": {
+      "method": "spatial_only",
+      "selected_step": 500,
+      "zero_reliability": true,
+      "validation_retained_initialization": false,
+      "sha256": "35933190af4e3eb7e07426bfb6ee56b2fdbab8e4745c098ea92f4f2c6d0ecf7a"
+    },
+    "restorer_seed43.pt": {
+      "method": "r0_seed43",
+      "selected_step": 1000,
+      "zero_reliability": true,
+      "validation_retained_initialization": false,
+      "sha256": "36656360bf4834df5ea7826e1771b84fc5d12202f1c99bc69cbc06472c69e21b"
+    },
+    "restorer_seed44.pt": {
+      "method": "r0_seed44",
+      "selected_step": 500,
+      "zero_reliability": true,
+      "validation_retained_initialization": false,
+      "sha256": "8720151cfaecc56d7eb0f4d61074cac0c671a6ed9b76f1ffa69247d8f3bf4fba"
+    },
+    "recognition_ce_unselected_endpoint.pt": {
+      "method": "recognition_ce",
+      "completed_step": 1500,
+      "selection_status": "unselected fixed-budget endpoint; no test row claimed",
+      "sha256": "cf72525b4aadcfd1fa2dbf9067d095fcf00ae497fad0b4e2b3581ee2811ee099"
+    },
+    "recognition_control_unselected_endpoint.pt": {
+      "method": "recognition_control",
+      "completed_step": 1500,
+      "selection_status": "unselected fixed-budget endpoint; no test row claimed",
+      "sha256": "52c95d219030a80ac0d3dc963f4181c84550c4b93234dff94cbf194b28515136"
+    },
+    "classifier.pt": {
+      "seed": 42,
+      "epoch": 18,
+      "sharp_val_top1": 0.9711055276381909,
+      "sha256": "8236ceaecbb9793feb4548352323dcc74e2fc18279e5ba9ea975d87b688bd5cd"
+    },
+    "classifier_seed43.pt": {
+      "seed": 43,
+      "epoch": 15,
+      "sharp_val_top1": 0.8768844221105527,
+      "sha256": "8abfdeb1ea07e45bbe272dd95ca4d5ed8c8a083fcfc891a27b71ecc88ff65a1e"
+    },
+    "classifier_seed44.pt": {
+      "seed": 44,
+      "epoch": 16,
+      "sharp_val_top1": 0.9623115577889447,
+      "sha256": "a45840a9ffbbea6cb527e28f58d92c7d718f1697554c797b9035817a09652246"
+    },
+    "detector.pt": {
+      "completed_epochs": 10,
+      "selection": "validation mAP",
+      "sha256": "0d123cb4e03c716467fe1ee3f439f49127797e8131a49f15671e52d199572f56"
+    }
+  }
+}

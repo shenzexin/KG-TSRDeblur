@@ -1,0 +1,4337 @@
+{
+  "source_counts": {
+    "01_18": {
+      "frames": 30,
+      "candidates": 1,
+      "gt": 6
+    },
+    "01_19": {
+      "frames": 30,
+      "candidates": 1,
+      "gt": 6
+    },
+    "01_21": {
+      "frames": 30,
+      "candidates": 27,
+      "gt": 96
+    },
+    "01_24": {
+      "frames": 30,
+      "candidates": 6,
+      "gt": 26
+    },
+    "01_26": {
+      "frames": 30,
+      "candidates": 16,
+      "gt": 24
+    },
+    "01_31": {
+      "frames": 30,
+      "candidates": 1,
+      "gt": 10
+    },
+    "01_38": {
+      "frames": 30,
+      "candidates": 2,
+      "gt": 10
+    },
+    "01_39": {
+      "frames": 30,
+      "candidates": 12,
+      "gt": 27
+    },
+    "01_41": {
+      "frames": 30,
+      "candidates": 14,
+      "gt": 26
+    },
+    "01_47": {
+      "frames": 30,
+      "candidates": 1,
+      "gt": 2
+    },
+    "02_02": {
+      "frames": 30,
+      "candidates": 35,
+      "gt": 56
+    },
+    "02_04": {
+      "frames": 30,
+      "candidates": 28,
+      "gt": 73
+    },
+    "02_06": {
+      "frames": 30,
+      "candidates": 33,
+      "gt": 45
+    },
+    "02_09": {
+      "frames": 30,
+      "candidates": 39,
+      "gt": 71
+    },
+    "02_12": {
+      "frames": 30,
+      "candidates": 10,
+      "gt": 27
+    },
+    "02_13": {
+      "frames": 30,
+      "candidates": 30,
+      "gt": 62
+    },
+    "02_16": {
+      "frames": 30,
+      "candidates": 44,
+      "gt": 72
+    },
+    "02_17": {
+      "frames": 30,
+      "candidates": 19,
+      "gt": 60
+    },
+    "02_18": {
+      "frames": 30,
+      "candidates": 27,
+      "gt": 63
+    },
+    "02_20": {
+      "frames": 30,
+      "candidates": 20,
+      "gt": 32
+    },
+    "02_22": {
+      "frames": 30,
+      "candidates": 22,
+      "gt": 77
+    },
+    "02_28": {
+      "frames": 30,
+      "candidates": 16,
+      "gt": 49
+    },
+    "02_31": {
+      "frames": 30,
+      "candidates": 7,
+      "gt": 19
+    },
+    "02_32": {
+      "frames": 30,
+      "candidates": 28,
+      "gt": 50
+    },
+    "02_36": {
+      "frames": 30,
+      "candidates": 26,
+      "gt": 59
+    }
+  },
+  "methods": {
+    "unrestored": {
+      "all": {
+        "ap50": 0.2183026534151893,
+        "ap50_95": 0.13986100083286074,
+        "precision_at_025": 0.69377990430622,
+        "recall_at_025": 0.2767175572519084,
+        "f1_at_025": 0.3956343792633015,
+        "tp": 290,
+        "fp": 128,
+        "fn": 758,
+        "gt": 1048,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 70,
+            "tp": 17,
+            "fp": 5,
+            "fn": 53,
+            "ap50": 0.23680169874572596
+          },
+          {
+            "label": 1,
+            "gt": 60,
+            "tp": 16,
+            "fp": 4,
+            "fn": 44,
+            "ap50": 0.22849763237193288
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 10,
+            "fn": 31,
+            "ap50": 0.24683929931454682
+          },
+          {
+            "label": 3,
+            "gt": 88,
+            "tp": 25,
+            "fp": 1,
+            "fn": 63,
+            "ap50": 0.3002121640735502
+          },
+          {
+            "label": 4,
+            "gt": 96,
+            "tp": 32,
+            "fp": 3,
+            "fn": 64,
+            "ap50": 0.343964126142344
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5832051146326427
+          },
+          {
+            "label": 6,
+            "gt": 48,
+            "tp": 3,
+            "fp": 3,
+            "fn": 45,
+            "ap50": 0.034653465346534656
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 14,
+            "fp": 7,
+            "fn": 59,
+            "ap50": 0.18833406449888687
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 7,
+            "fp": 3,
+            "fn": 56,
+            "ap50": 0.09872701555869873
+          },
+          {
+            "label": 9,
+            "gt": 73,
+            "tp": 5,
+            "fp": 10,
+            "fn": 68,
+            "ap50": 0.03953158473742111
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 10,
+            "fp": 9,
+            "fn": 34,
+            "ap50": 0.1996940078623247
+          },
+          {
+            "label": 11,
+            "gt": 26,
+            "tp": 2,
+            "fp": 15,
+            "fn": 24,
+            "ap50": 0.0176017601760176
+          },
+          {
+            "label": 12,
+            "gt": 76,
+            "tp": 25,
+            "fp": 12,
+            "fn": 51,
+            "ap50": 0.30070301147761835
+          },
+          {
+            "label": 13,
+            "gt": 175,
+            "tp": 50,
+            "fp": 30,
+            "fn": 125,
+            "ap50": 0.23747220287440593
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "real": {
+        "ap50": 0.06371667359972712,
+        "ap50_95": 0.0333612310506413,
+        "precision_at_025": 0.4666666666666667,
+        "recall_at_025": 0.15021459227467812,
+        "f1_at_025": 0.22727272727272727,
+        "tp": 35,
+        "fp": 40,
+        "fn": 198,
+        "gt": 233,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 48,
+            "tp": 8,
+            "fp": 3,
+            "fn": 40,
+            "ap50": 0.15643564356435644
+          },
+          {
+            "label": 1,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 2,
+            "gt": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 3,
+            "gt": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "ap50": 0.0
+          },
+          {
+            "label": 4,
+            "gt": 34,
+            "tp": 6,
+            "fp": 0,
+            "fn": 28,
+            "ap50": 0.1782178217821782
+          },
+          {
+            "label": 5,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 6,
+            "gt": 16,
+            "tp": 0,
+            "fp": 2,
+            "fn": 16,
+            "ap50": 0.0
+          },
+          {
+            "label": 7,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 8,
+            "gt": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 9,
+            "gt": 31,
+            "tp": 3,
+            "fp": 3,
+            "fn": 28,
+            "ap50": 0.09009900990099011
+          },
+          {
+            "label": 10,
+            "gt": 0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 11,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 17,
+            "tp": 0,
+            "fp": 2,
+            "fn": 17,
+            "ap50": 0.0
+          },
+          {
+            "label": 13,
+            "gt": 77,
+            "tp": 18,
+            "fp": 18,
+            "fn": 59,
+            "ap50": 0.14869758715001935
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.2587838032475733,
+        "ap50_95": 0.16973363501183938,
+        "precision_at_025": 0.7434402332361516,
+        "recall_at_025": 0.3128834355828221,
+        "f1_at_025": 0.44041450777202074,
+        "tp": 255,
+        "fp": 88,
+        "fn": 560,
+        "gt": 815,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 22,
+            "tp": 9,
+            "fp": 2,
+            "fn": 13,
+            "ap50": 0.39873987398739874
+          },
+          {
+            "label": 1,
+            "gt": 56,
+            "tp": 16,
+            "fp": 3,
+            "fn": 40,
+            "ap50": 0.25709413046567814
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 9,
+            "fn": 31,
+            "ap50": 0.24683929931454682
+          },
+          {
+            "label": 3,
+            "gt": 86,
+            "tp": 25,
+            "fp": 1,
+            "fn": 61,
+            "ap50": 0.3097595473833098
+          },
+          {
+            "label": 4,
+            "gt": 62,
+            "tp": 26,
+            "fp": 3,
+            "fn": 36,
+            "ap50": 0.4316216567893348
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5832051146326427
+          },
+          {
+            "label": 6,
+            "gt": 32,
+            "tp": 3,
+            "fp": 1,
+            "fn": 29,
+            "ap50": 0.07425742574257425
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 14,
+            "fp": 4,
+            "fn": 59,
+            "ap50": 0.19574100267169578
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 7,
+            "fp": 2,
+            "fn": 56,
+            "ap50": 0.10026716957410026
+          },
+          {
+            "label": 9,
+            "gt": 42,
+            "tp": 2,
+            "fp": 7,
+            "fn": 40,
+            "ap50": 0.024752475247524754
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 10,
+            "fp": 4,
+            "fn": 34,
+            "ap50": 0.2740531745482241
+          },
+          {
+            "label": 11,
+            "gt": 22,
+            "tp": 2,
+            "fp": 14,
+            "fn": 20,
+            "ap50": 0.022002200220022004
+          },
+          {
+            "label": 12,
+            "gt": 59,
+            "tp": 25,
+            "fp": 10,
+            "fn": 34,
+            "ap50": 0.3955937513255969
+          },
+          {
+            "label": 13,
+            "gt": 98,
+            "tp": 32,
+            "fp": 12,
+            "fn": 66,
+            "ap50": 0.3090464235633766
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    },
+    "r0_seed42": {
+      "all": {
+        "ap50": 0.22827978014737216,
+        "ap50_95": 0.14403144381187688,
+        "precision_at_025": 0.7188264058679706,
+        "recall_at_025": 0.28053435114503816,
+        "f1_at_025": 0.40356897735072067,
+        "tp": 294,
+        "fp": 115,
+        "fn": 754,
+        "gt": 1048,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 70,
+            "tp": 17,
+            "fp": 6,
+            "fn": 53,
+            "ap50": 0.26314631463146315
+          },
+          {
+            "label": 1,
+            "gt": 60,
+            "tp": 16,
+            "fp": 4,
+            "fn": 44,
+            "ap50": 0.24728901461574732
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 10,
+            "fn": 31,
+            "ap50": 0.23895036562479774
+          },
+          {
+            "label": 3,
+            "gt": 88,
+            "tp": 26,
+            "fp": 1,
+            "fn": 62,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 96,
+            "tp": 32,
+            "fp": 2,
+            "fn": 64,
+            "ap50": 0.3442094209420942
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5844331486840169
+          },
+          {
+            "label": 6,
+            "gt": 48,
+            "tp": 3,
+            "fp": 2,
+            "fn": 45,
+            "ap50": 0.044884488448844885
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 15,
+            "fp": 7,
+            "fn": 58,
+            "ap50": 0.20910481481244442
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 3,
+            "fn": 57,
+            "ap50": 0.08486562942008487
+          },
+          {
+            "label": 9,
+            "gt": 73,
+            "tp": 5,
+            "fp": 9,
+            "fn": 68,
+            "ap50": 0.04184132698984184
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 7,
+            "fn": 32,
+            "ap50": 0.2167156866062546
+          },
+          {
+            "label": 11,
+            "gt": 26,
+            "tp": 2,
+            "fp": 14,
+            "fn": 24,
+            "ap50": 0.0176017601760176
+          },
+          {
+            "label": 12,
+            "gt": 76,
+            "tp": 25,
+            "fp": 5,
+            "fn": 51,
+            "ap50": 0.3180918700389308
+          },
+          {
+            "label": 13,
+            "gt": 175,
+            "tp": 51,
+            "fp": 29,
+            "fn": 124,
+            "ap50": 0.24591371026462383
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "real": {
+        "ap50": 0.0642763124669506,
+        "ap50_95": 0.03229440721999542,
+        "precision_at_025": 0.4788732394366197,
+        "recall_at_025": 0.1459227467811159,
+        "f1_at_025": 0.2236842105263158,
+        "tp": 34,
+        "fp": 37,
+        "fn": 199,
+        "gt": 233,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 48,
+            "tp": 8,
+            "fp": 5,
+            "fn": 40,
+            "ap50": 0.19075907590759075
+          },
+          {
+            "label": 1,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 2,
+            "gt": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 3,
+            "gt": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "ap50": 0.0
+          },
+          {
+            "label": 4,
+            "gt": 34,
+            "tp": 6,
+            "fp": 0,
+            "fn": 28,
+            "ap50": 0.1782178217821782
+          },
+          {
+            "label": 5,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 6,
+            "gt": 16,
+            "tp": 0,
+            "fp": 2,
+            "fn": 16,
+            "ap50": 0.0
+          },
+          {
+            "label": 7,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 8,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 9,
+            "gt": 31,
+            "tp": 2,
+            "fp": 2,
+            "fn": 29,
+            "ap50": 0.0594059405940594
+          },
+          {
+            "label": 10,
+            "gt": 0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 11,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 17,
+            "tp": 0,
+            "fp": 2,
+            "fn": 17,
+            "ap50": 0.0
+          },
+          {
+            "label": 13,
+            "gt": 77,
+            "tp": 18,
+            "fp": 18,
+            "fn": 59,
+            "ap50": 0.15010397391872715
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.26821648352530797,
+        "ap50_95": 0.17532894782032202,
+        "precision_at_025": 0.7692307692307693,
+        "recall_at_025": 0.31901840490797545,
+        "f1_at_025": 0.45099739809193407,
+        "tp": 260,
+        "fp": 78,
+        "fn": 555,
+        "gt": 815,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 22,
+            "tp": 9,
+            "fp": 1,
+            "fn": 13,
+            "ap50": 0.401980198019802
+          },
+          {
+            "label": 1,
+            "gt": 56,
+            "tp": 16,
+            "fp": 3,
+            "fn": 40,
+            "ap50": 0.2763882910030133
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 9,
+            "fn": 31,
+            "ap50": 0.24401286282474405
+          },
+          {
+            "label": 3,
+            "gt": 86,
+            "tp": 26,
+            "fp": 1,
+            "fn": 60,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 62,
+            "tp": 26,
+            "fp": 2,
+            "fn": 36,
+            "ap50": 0.4321965529886322
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5844331486840169
+          },
+          {
+            "label": 6,
+            "gt": 32,
+            "tp": 3,
+            "fp": 0,
+            "fn": 29,
+            "ap50": 0.09900990099009901
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 15,
+            "fp": 4,
+            "fn": 58,
+            "ap50": 0.21480843736547567
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 3,
+            "fn": 57,
+            "ap50": 0.08486562942008487
+          },
+          {
+            "label": 9,
+            "gt": 42,
+            "tp": 3,
+            "fp": 7,
+            "fn": 39,
+            "ap50": 0.05082508250825082
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 5,
+            "fn": 32,
+            "ap50": 0.26266744321490976
+          },
+          {
+            "label": 11,
+            "gt": 22,
+            "tp": 2,
+            "fp": 13,
+            "fn": 20,
+            "ap50": 0.022002200220022004
+          },
+          {
+            "label": 12,
+            "gt": 59,
+            "tp": 25,
+            "fp": 3,
+            "fn": 34,
+            "ap50": 0.4237154898285527
+          },
+          {
+            "label": 13,
+            "gt": 98,
+            "tp": 33,
+            "fp": 11,
+            "fn": 65,
+            "ap50": 0.3192561614786597
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    },
+    "guided": {
+      "all": {
+        "ap50": 0.22697553828691103,
+        "ap50_95": 0.1426270928907927,
+        "precision_at_025": 0.725925925925926,
+        "recall_at_025": 0.28053435114503816,
+        "f1_at_025": 0.40467997247075016,
+        "tp": 294,
+        "fp": 111,
+        "fn": 754,
+        "gt": 1048,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 70,
+            "tp": 18,
+            "fp": 4,
+            "fn": 52,
+            "ap50": 0.25086038015566264
+          },
+          {
+            "label": 1,
+            "gt": 60,
+            "tp": 16,
+            "fp": 4,
+            "fn": 44,
+            "ap50": 0.2291629162916292
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 10,
+            "fn": 31,
+            "ap50": 0.24130774421980014
+          },
+          {
+            "label": 3,
+            "gt": 88,
+            "tp": 27,
+            "fp": 1,
+            "fn": 61,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 96,
+            "tp": 32,
+            "fp": 1,
+            "fn": 64,
+            "ap50": 0.3442094209420942
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5852169367272125
+          },
+          {
+            "label": 6,
+            "gt": 48,
+            "tp": 3,
+            "fp": 2,
+            "fn": 45,
+            "ap50": 0.044884488448844885
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 15,
+            "fp": 6,
+            "fn": 58,
+            "ap50": 0.20301189782843831
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 4,
+            "fn": 57,
+            "ap50": 0.08085808580858087
+          },
+          {
+            "label": 9,
+            "gt": 73,
+            "tp": 4,
+            "fp": 8,
+            "fn": 69,
+            "ap50": 0.037340876944837335
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 6,
+            "fn": 32,
+            "ap50": 0.24102767871541303
+          },
+          {
+            "label": 11,
+            "gt": 26,
+            "tp": 2,
+            "fp": 14,
+            "fn": 24,
+            "ap50": 0.019801980198019802
+          },
+          {
+            "label": 12,
+            "gt": 76,
+            "tp": 25,
+            "fp": 5,
+            "fn": 51,
+            "ap50": 0.31708953610457413
+          },
+          {
+            "label": 13,
+            "gt": 175,
+            "tp": 50,
+            "fp": 30,
+            "fn": 125,
+            "ap50": 0.24401622282359872
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "real": {
+        "ap50": 0.06046525533186273,
+        "ap50_95": 0.03018888844324503,
+        "precision_at_025": 0.4714285714285714,
+        "recall_at_025": 0.14163090128755365,
+        "f1_at_025": 0.21782178217821782,
+        "tp": 33,
+        "fp": 37,
+        "fn": 200,
+        "gt": 233,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 48,
+            "tp": 9,
+            "fp": 3,
+            "fn": 39,
+            "ap50": 0.18096809680968098
+          },
+          {
+            "label": 1,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 2,
+            "gt": 0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 3,
+            "gt": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "ap50": 0.0
+          },
+          {
+            "label": 4,
+            "gt": 34,
+            "tp": 6,
+            "fp": 0,
+            "fn": 28,
+            "ap50": 0.1782178217821782
+          },
+          {
+            "label": 5,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 6,
+            "gt": 16,
+            "tp": 0,
+            "fp": 2,
+            "fn": 16,
+            "ap50": 0.0
+          },
+          {
+            "label": 7,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 8,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 9,
+            "gt": 31,
+            "tp": 1,
+            "fp": 2,
+            "fn": 30,
+            "ap50": 0.039603960396039604
+          },
+          {
+            "label": 10,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 11,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 17,
+            "tp": 0,
+            "fp": 2,
+            "fn": 17,
+            "ap50": 0.0
+          },
+          {
+            "label": 13,
+            "gt": 77,
+            "tp": 17,
+            "fp": 18,
+            "fn": 60,
+            "ap50": 0.14539741899886582
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.26867866021620007,
+        "ap50_95": 0.1741487985249083,
+        "precision_at_025": 0.7791044776119403,
+        "recall_at_025": 0.3202453987730061,
+        "f1_at_025": 0.4539130434782609,
+        "tp": 261,
+        "fp": 74,
+        "fn": 554,
+        "gt": 815,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 22,
+            "tp": 9,
+            "fp": 1,
+            "fn": 13,
+            "ap50": 0.401980198019802
+          },
+          {
+            "label": 1,
+            "gt": 56,
+            "tp": 16,
+            "fp": 3,
+            "fn": 40,
+            "ap50": 0.2578227747586789
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 8,
+            "fn": 31,
+            "ap50": 0.2421813609932422
+          },
+          {
+            "label": 3,
+            "gt": 86,
+            "tp": 27,
+            "fp": 1,
+            "fn": 59,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 62,
+            "tp": 26,
+            "fp": 1,
+            "fn": 36,
+            "ap50": 0.4321965529886322
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5852169367272125
+          },
+          {
+            "label": 6,
+            "gt": 32,
+            "tp": 3,
+            "fp": 0,
+            "fn": 29,
+            "ap50": 0.09900990099009901
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 15,
+            "fp": 3,
+            "fn": 58,
+            "ap50": 0.2079207920792079
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 4,
+            "fn": 57,
+            "ap50": 0.08085808580858087
+          },
+          {
+            "label": 9,
+            "gt": 42,
+            "tp": 3,
+            "fp": 6,
+            "fn": 39,
+            "ap50": 0.05082508250825082
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 3,
+            "fn": 32,
+            "ap50": 0.28952021141963813
+          },
+          {
+            "label": 11,
+            "gt": 22,
+            "tp": 2,
+            "fp": 13,
+            "fn": 20,
+            "ap50": 0.024752475247524754
+          },
+          {
+            "label": 12,
+            "gt": 59,
+            "tp": 25,
+            "fp": 3,
+            "fn": 34,
+            "ap50": 0.42433777691494645
+          },
+          {
+            "label": 13,
+            "gt": 98,
+            "tp": 33,
+            "fp": 12,
+            "fn": 65,
+            "ap50": 0.3260097237629362
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    },
+    "guided_same_weight_zero": {
+      "all": {
+        "ap50": 0.2248932468634159,
+        "ap50_95": 0.14170457861857058,
+        "precision_at_025": 0.7209876543209877,
+        "recall_at_025": 0.2786259541984733,
+        "f1_at_025": 0.40192704748795594,
+        "tp": 292,
+        "fp": 113,
+        "fn": 756,
+        "gt": 1048,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 70,
+            "tp": 18,
+            "fp": 4,
+            "fn": 52,
+            "ap50": 0.2520176387386638
+          },
+          {
+            "label": 1,
+            "gt": 60,
+            "tp": 16,
+            "fp": 4,
+            "fn": 44,
+            "ap50": 0.2291629162916292
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 10,
+            "fn": 31,
+            "ap50": 0.24500296183464498
+          },
+          {
+            "label": 3,
+            "gt": 88,
+            "tp": 26,
+            "fp": 1,
+            "fn": 62,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 96,
+            "tp": 32,
+            "fp": 1,
+            "fn": 64,
+            "ap50": 0.3442094209420942
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 15,
+            "fn": 41,
+            "ap50": 0.5849512940990305
+          },
+          {
+            "label": 6,
+            "gt": 48,
+            "tp": 3,
+            "fp": 2,
+            "fn": 45,
+            "ap50": 0.044884488448844885
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 14,
+            "fp": 6,
+            "fn": 59,
+            "ap50": 0.19202208682406702
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 4,
+            "fn": 57,
+            "ap50": 0.07425742574257425
+          },
+          {
+            "label": 9,
+            "gt": 73,
+            "tp": 4,
+            "fp": 9,
+            "fn": 69,
+            "ap50": 0.037340876944837335
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 6,
+            "fn": 32,
+            "ap50": 0.22739273927392742
+          },
+          {
+            "label": 11,
+            "gt": 26,
+            "tp": 2,
+            "fp": 14,
+            "fn": 24,
+            "ap50": 0.019801980198019802
+          },
+          {
+            "label": 12,
+            "gt": 76,
+            "tp": 25,
+            "fp": 7,
+            "fn": 51,
+            "ap50": 0.31430655052442125
+          },
+          {
+            "label": 13,
+            "gt": 175,
+            "tp": 50,
+            "fp": 30,
+            "fn": 125,
+            "ap50": 0.24428570541701938
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "real": {
+        "ap50": 0.06061527033336289,
+        "ap50_95": 0.03077168481812061,
+        "precision_at_025": 0.4583333333333333,
+        "recall_at_025": 0.14163090128755365,
+        "f1_at_025": 0.21639344262295082,
+        "tp": 33,
+        "fp": 39,
+        "fn": 200,
+        "gt": 233,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 48,
+            "tp": 9,
+            "fp": 3,
+            "fn": 39,
+            "ap50": 0.18231823182318233
+          },
+          {
+            "label": 1,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 2,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 3,
+            "gt": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "ap50": 0.0
+          },
+          {
+            "label": 4,
+            "gt": 34,
+            "tp": 6,
+            "fp": 0,
+            "fn": 28,
+            "ap50": 0.1782178217821782
+          },
+          {
+            "label": 5,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 6,
+            "gt": 16,
+            "tp": 0,
+            "fp": 2,
+            "fn": 16,
+            "ap50": 0.0
+          },
+          {
+            "label": 7,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 8,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 9,
+            "gt": 31,
+            "tp": 1,
+            "fp": 2,
+            "fn": 30,
+            "ap50": 0.039603960396039604
+          },
+          {
+            "label": 10,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 11,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 17,
+            "tp": 0,
+            "fp": 3,
+            "fn": 17,
+            "ap50": 0.0
+          },
+          {
+            "label": 13,
+            "gt": 77,
+            "tp": 17,
+            "fp": 18,
+            "fn": 60,
+            "ap50": 0.14539741899886582
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.2672902110622215,
+        "ap50_95": 0.1734564416877824,
+        "precision_at_025": 0.7777777777777778,
+        "recall_at_025": 0.3177914110429448,
+        "f1_at_025": 0.45121951219512196,
+        "tp": 259,
+        "fp": 74,
+        "fn": 556,
+        "gt": 815,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 22,
+            "tp": 9,
+            "fp": 1,
+            "fn": 13,
+            "ap50": 0.401980198019802
+          },
+          {
+            "label": 1,
+            "gt": 56,
+            "tp": 16,
+            "fp": 3,
+            "fn": 40,
+            "ap50": 0.2578227747586789
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 7,
+            "fn": 31,
+            "ap50": 0.24500296183464498
+          },
+          {
+            "label": 3,
+            "gt": 86,
+            "tp": 26,
+            "fp": 1,
+            "fn": 60,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 62,
+            "tp": 26,
+            "fp": 1,
+            "fn": 36,
+            "ap50": 0.4321965529886322
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 15,
+            "fn": 41,
+            "ap50": 0.5849512940990305
+          },
+          {
+            "label": 6,
+            "gt": 32,
+            "tp": 3,
+            "fp": 0,
+            "fn": 29,
+            "ap50": 0.09900990099009901
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 14,
+            "fp": 3,
+            "fn": 59,
+            "ap50": 0.19801980198019803
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 4,
+            "fn": 57,
+            "ap50": 0.07425742574257425
+          },
+          {
+            "label": 9,
+            "gt": 42,
+            "tp": 3,
+            "fp": 7,
+            "fn": 39,
+            "ap50": 0.05082508250825082
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 3,
+            "fn": 32,
+            "ap50": 0.28618979545013323
+          },
+          {
+            "label": 11,
+            "gt": 22,
+            "tp": 2,
+            "fp": 13,
+            "fn": 20,
+            "ap50": 0.024752475247524754
+          },
+          {
+            "label": 12,
+            "gt": 59,
+            "tp": 25,
+            "fp": 4,
+            "fn": 34,
+            "ap50": 0.4219130704279219
+          },
+          {
+            "label": 13,
+            "gt": 98,
+            "tp": 33,
+            "fp": 12,
+            "fn": 65,
+            "ap50": 0.3262722500155614
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    },
+    "guidance_retrained_zero": {
+      "all": {
+        "ap50": 0.22827978014737216,
+        "ap50_95": 0.14403144381187688,
+        "precision_at_025": 0.7188264058679706,
+        "recall_at_025": 0.28053435114503816,
+        "f1_at_025": 0.40356897735072067,
+        "tp": 294,
+        "fp": 115,
+        "fn": 754,
+        "gt": 1048,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 70,
+            "tp": 17,
+            "fp": 6,
+            "fn": 53,
+            "ap50": 0.26314631463146315
+          },
+          {
+            "label": 1,
+            "gt": 60,
+            "tp": 16,
+            "fp": 4,
+            "fn": 44,
+            "ap50": 0.24728901461574732
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 10,
+            "fn": 31,
+            "ap50": 0.23895036562479774
+          },
+          {
+            "label": 3,
+            "gt": 88,
+            "tp": 26,
+            "fp": 1,
+            "fn": 62,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 96,
+            "tp": 32,
+            "fp": 2,
+            "fn": 64,
+            "ap50": 0.3442094209420942
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5844331486840169
+          },
+          {
+            "label": 6,
+            "gt": 48,
+            "tp": 3,
+            "fp": 2,
+            "fn": 45,
+            "ap50": 0.044884488448844885
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 15,
+            "fp": 7,
+            "fn": 58,
+            "ap50": 0.20910481481244442
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 3,
+            "fn": 57,
+            "ap50": 0.08486562942008487
+          },
+          {
+            "label": 9,
+            "gt": 73,
+            "tp": 5,
+            "fp": 9,
+            "fn": 68,
+            "ap50": 0.04184132698984184
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 7,
+            "fn": 32,
+            "ap50": 0.2167156866062546
+          },
+          {
+            "label": 11,
+            "gt": 26,
+            "tp": 2,
+            "fp": 14,
+            "fn": 24,
+            "ap50": 0.0176017601760176
+          },
+          {
+            "label": 12,
+            "gt": 76,
+            "tp": 25,
+            "fp": 5,
+            "fn": 51,
+            "ap50": 0.3180918700389308
+          },
+          {
+            "label": 13,
+            "gt": 175,
+            "tp": 51,
+            "fp": 29,
+            "fn": 124,
+            "ap50": 0.24591371026462383
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "real": {
+        "ap50": 0.0642763124669506,
+        "ap50_95": 0.03229440721999542,
+        "precision_at_025": 0.4788732394366197,
+        "recall_at_025": 0.1459227467811159,
+        "f1_at_025": 0.2236842105263158,
+        "tp": 34,
+        "fp": 37,
+        "fn": 199,
+        "gt": 233,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 48,
+            "tp": 8,
+            "fp": 5,
+            "fn": 40,
+            "ap50": 0.19075907590759075
+          },
+          {
+            "label": 1,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 2,
+            "gt": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 3,
+            "gt": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "ap50": 0.0
+          },
+          {
+            "label": 4,
+            "gt": 34,
+            "tp": 6,
+            "fp": 0,
+            "fn": 28,
+            "ap50": 0.1782178217821782
+          },
+          {
+            "label": 5,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 6,
+            "gt": 16,
+            "tp": 0,
+            "fp": 2,
+            "fn": 16,
+            "ap50": 0.0
+          },
+          {
+            "label": 7,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 8,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 9,
+            "gt": 31,
+            "tp": 2,
+            "fp": 2,
+            "fn": 29,
+            "ap50": 0.0594059405940594
+          },
+          {
+            "label": 10,
+            "gt": 0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 11,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 17,
+            "tp": 0,
+            "fp": 2,
+            "fn": 17,
+            "ap50": 0.0
+          },
+          {
+            "label": 13,
+            "gt": 77,
+            "tp": 18,
+            "fp": 18,
+            "fn": 59,
+            "ap50": 0.15010397391872715
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.26821648352530797,
+        "ap50_95": 0.17532894782032202,
+        "precision_at_025": 0.7692307692307693,
+        "recall_at_025": 0.31901840490797545,
+        "f1_at_025": 0.45099739809193407,
+        "tp": 260,
+        "fp": 78,
+        "fn": 555,
+        "gt": 815,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 22,
+            "tp": 9,
+            "fp": 1,
+            "fn": 13,
+            "ap50": 0.401980198019802
+          },
+          {
+            "label": 1,
+            "gt": 56,
+            "tp": 16,
+            "fp": 3,
+            "fn": 40,
+            "ap50": 0.2763882910030133
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 9,
+            "fn": 31,
+            "ap50": 0.24401286282474405
+          },
+          {
+            "label": 3,
+            "gt": 86,
+            "tp": 26,
+            "fp": 1,
+            "fn": 60,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 62,
+            "tp": 26,
+            "fp": 2,
+            "fn": 36,
+            "ap50": 0.4321965529886322
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5844331486840169
+          },
+          {
+            "label": 6,
+            "gt": 32,
+            "tp": 3,
+            "fp": 0,
+            "fn": 29,
+            "ap50": 0.09900990099009901
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 15,
+            "fp": 4,
+            "fn": 58,
+            "ap50": 0.21480843736547567
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 3,
+            "fn": 57,
+            "ap50": 0.08486562942008487
+          },
+          {
+            "label": 9,
+            "gt": 42,
+            "tp": 3,
+            "fp": 7,
+            "fn": 39,
+            "ap50": 0.05082508250825082
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 5,
+            "fn": 32,
+            "ap50": 0.26266744321490976
+          },
+          {
+            "label": 11,
+            "gt": 22,
+            "tp": 2,
+            "fp": 13,
+            "fn": 20,
+            "ap50": 0.022002200220022004
+          },
+          {
+            "label": 12,
+            "gt": 59,
+            "tp": 25,
+            "fp": 3,
+            "fn": 34,
+            "ap50": 0.4237154898285527
+          },
+          {
+            "label": 13,
+            "gt": 98,
+            "tp": 33,
+            "fp": 11,
+            "fn": 65,
+            "ap50": 0.3192561614786597
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    },
+    "recognition_ce": {
+      "all": {
+        "ap50": 0.22827978014737216,
+        "ap50_95": 0.14403144381187688,
+        "precision_at_025": 0.7188264058679706,
+        "recall_at_025": 0.28053435114503816,
+        "f1_at_025": 0.40356897735072067,
+        "tp": 294,
+        "fp": 115,
+        "fn": 754,
+        "gt": 1048,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 70,
+            "tp": 17,
+            "fp": 6,
+            "fn": 53,
+            "ap50": 0.26314631463146315
+          },
+          {
+            "label": 1,
+            "gt": 60,
+            "tp": 16,
+            "fp": 4,
+            "fn": 44,
+            "ap50": 0.24728901461574732
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 10,
+            "fn": 31,
+            "ap50": 0.23895036562479774
+          },
+          {
+            "label": 3,
+            "gt": 88,
+            "tp": 26,
+            "fp": 1,
+            "fn": 62,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 96,
+            "tp": 32,
+            "fp": 2,
+            "fn": 64,
+            "ap50": 0.3442094209420942
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5844331486840169
+          },
+          {
+            "label": 6,
+            "gt": 48,
+            "tp": 3,
+            "fp": 2,
+            "fn": 45,
+            "ap50": 0.044884488448844885
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 15,
+            "fp": 7,
+            "fn": 58,
+            "ap50": 0.20910481481244442
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 3,
+            "fn": 57,
+            "ap50": 0.08486562942008487
+          },
+          {
+            "label": 9,
+            "gt": 73,
+            "tp": 5,
+            "fp": 9,
+            "fn": 68,
+            "ap50": 0.04184132698984184
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 7,
+            "fn": 32,
+            "ap50": 0.2167156866062546
+          },
+          {
+            "label": 11,
+            "gt": 26,
+            "tp": 2,
+            "fp": 14,
+            "fn": 24,
+            "ap50": 0.0176017601760176
+          },
+          {
+            "label": 12,
+            "gt": 76,
+            "tp": 25,
+            "fp": 5,
+            "fn": 51,
+            "ap50": 0.3180918700389308
+          },
+          {
+            "label": 13,
+            "gt": 175,
+            "tp": 51,
+            "fp": 29,
+            "fn": 124,
+            "ap50": 0.24591371026462383
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "real": {
+        "ap50": 0.0642763124669506,
+        "ap50_95": 0.03229440721999542,
+        "precision_at_025": 0.4788732394366197,
+        "recall_at_025": 0.1459227467811159,
+        "f1_at_025": 0.2236842105263158,
+        "tp": 34,
+        "fp": 37,
+        "fn": 199,
+        "gt": 233,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 48,
+            "tp": 8,
+            "fp": 5,
+            "fn": 40,
+            "ap50": 0.19075907590759075
+          },
+          {
+            "label": 1,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 2,
+            "gt": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 3,
+            "gt": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "ap50": 0.0
+          },
+          {
+            "label": 4,
+            "gt": 34,
+            "tp": 6,
+            "fp": 0,
+            "fn": 28,
+            "ap50": 0.1782178217821782
+          },
+          {
+            "label": 5,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 6,
+            "gt": 16,
+            "tp": 0,
+            "fp": 2,
+            "fn": 16,
+            "ap50": 0.0
+          },
+          {
+            "label": 7,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 8,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 9,
+            "gt": 31,
+            "tp": 2,
+            "fp": 2,
+            "fn": 29,
+            "ap50": 0.0594059405940594
+          },
+          {
+            "label": 10,
+            "gt": 0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 11,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 17,
+            "tp": 0,
+            "fp": 2,
+            "fn": 17,
+            "ap50": 0.0
+          },
+          {
+            "label": 13,
+            "gt": 77,
+            "tp": 18,
+            "fp": 18,
+            "fn": 59,
+            "ap50": 0.15010397391872715
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.26821648352530797,
+        "ap50_95": 0.17532894782032202,
+        "precision_at_025": 0.7692307692307693,
+        "recall_at_025": 0.31901840490797545,
+        "f1_at_025": 0.45099739809193407,
+        "tp": 260,
+        "fp": 78,
+        "fn": 555,
+        "gt": 815,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 22,
+            "tp": 9,
+            "fp": 1,
+            "fn": 13,
+            "ap50": 0.401980198019802
+          },
+          {
+            "label": 1,
+            "gt": 56,
+            "tp": 16,
+            "fp": 3,
+            "fn": 40,
+            "ap50": 0.2763882910030133
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 12,
+            "fp": 9,
+            "fn": 31,
+            "ap50": 0.24401286282474405
+          },
+          {
+            "label": 3,
+            "gt": 86,
+            "tp": 26,
+            "fp": 1,
+            "fn": 60,
+            "ap50": 0.3388693708080486
+          },
+          {
+            "label": 4,
+            "gt": 62,
+            "tp": 26,
+            "fp": 2,
+            "fn": 36,
+            "ap50": 0.4321965529886322
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 72,
+            "fp": 16,
+            "fn": 41,
+            "ap50": 0.5844331486840169
+          },
+          {
+            "label": 6,
+            "gt": 32,
+            "tp": 3,
+            "fp": 0,
+            "fn": 29,
+            "ap50": 0.09900990099009901
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 15,
+            "fp": 4,
+            "fn": 58,
+            "ap50": 0.21480843736547567
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 3,
+            "fn": 57,
+            "ap50": 0.08486562942008487
+          },
+          {
+            "label": 9,
+            "gt": 42,
+            "tp": 3,
+            "fp": 7,
+            "fn": 39,
+            "ap50": 0.05082508250825082
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 5,
+            "fn": 32,
+            "ap50": 0.26266744321490976
+          },
+          {
+            "label": 11,
+            "gt": 22,
+            "tp": 2,
+            "fp": 13,
+            "fn": 20,
+            "ap50": 0.022002200220022004
+          },
+          {
+            "label": 12,
+            "gt": 59,
+            "tp": 25,
+            "fp": 3,
+            "fn": 34,
+            "ap50": 0.4237154898285527
+          },
+          {
+            "label": 13,
+            "gt": 98,
+            "tp": 33,
+            "fp": 11,
+            "fn": 65,
+            "ap50": 0.3192561614786597
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    },
+    "recognition_control": {
+      "all": {
+        "ap50": 0.22955907163504025,
+        "ap50_95": 0.14660020981684968,
+        "precision_at_025": 0.7115384615384616,
+        "recall_at_025": 0.2824427480916031,
+        "f1_at_025": 0.40437158469945356,
+        "tp": 296,
+        "fp": 120,
+        "fn": 752,
+        "gt": 1048,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 70,
+            "tp": 18,
+            "fp": 4,
+            "fn": 52,
+            "ap50": 0.2503062806280628
+          },
+          {
+            "label": 1,
+            "gt": 60,
+            "tp": 17,
+            "fp": 3,
+            "fn": 43,
+            "ap50": 0.26308345120226306
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 13,
+            "fp": 11,
+            "fn": 30,
+            "ap50": 0.27457130328417456
+          },
+          {
+            "label": 3,
+            "gt": 88,
+            "tp": 26,
+            "fp": 1,
+            "fn": 62,
+            "ap50": 0.31947194719471944
+          },
+          {
+            "label": 4,
+            "gt": 96,
+            "tp": 32,
+            "fp": 2,
+            "fn": 64,
+            "ap50": 0.33513351335133507
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 71,
+            "fp": 17,
+            "fn": 42,
+            "ap50": 0.5842258431974355
+          },
+          {
+            "label": 6,
+            "gt": 48,
+            "tp": 3,
+            "fp": 2,
+            "fn": 45,
+            "ap50": 0.0594059405940594
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 16,
+            "fp": 6,
+            "fn": 57,
+            "ap50": 0.22412974329107122
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 2,
+            "fn": 57,
+            "ap50": 0.09900990099009901
+          },
+          {
+            "label": 9,
+            "gt": 73,
+            "tp": 4,
+            "fp": 10,
+            "fn": 69,
+            "ap50": 0.02663837812352664
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 10,
+            "fn": 32,
+            "ap50": 0.20139513951395138
+          },
+          {
+            "label": 11,
+            "gt": 26,
+            "tp": 2,
+            "fp": 14,
+            "fn": 24,
+            "ap50": 0.0187018701870187
+          },
+          {
+            "label": 12,
+            "gt": 76,
+            "tp": 25,
+            "fp": 8,
+            "fn": 51,
+            "ap50": 0.3134452763473036
+          },
+          {
+            "label": 13,
+            "gt": 175,
+            "tp": 51,
+            "fp": 30,
+            "fn": 124,
+            "ap50": 0.2443084149855434
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "real": {
+        "ap50": 0.06376323218837192,
+        "ap50_95": 0.0318960113614192,
+        "precision_at_025": 0.4794520547945205,
+        "recall_at_025": 0.15021459227467812,
+        "f1_at_025": 0.22875816993464052,
+        "tp": 35,
+        "fp": 38,
+        "fn": 198,
+        "gt": 233,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 48,
+            "tp": 9,
+            "fp": 3,
+            "fn": 39,
+            "ap50": 0.17920792079207923
+          },
+          {
+            "label": 1,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 2,
+            "gt": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 3,
+            "gt": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "ap50": 0.0
+          },
+          {
+            "label": 4,
+            "gt": 34,
+            "tp": 6,
+            "fp": 0,
+            "fn": 28,
+            "ap50": 0.1782178217821782
+          },
+          {
+            "label": 5,
+            "gt": 0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 6,
+            "gt": 16,
+            "tp": 0,
+            "fp": 2,
+            "fn": 16,
+            "ap50": 0.0
+          },
+          {
+            "label": 7,
+            "gt": 0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 8,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 9,
+            "gt": 31,
+            "tp": 2,
+            "fp": 1,
+            "fn": 29,
+            "ap50": 0.06930693069306931
+          },
+          {
+            "label": 10,
+            "gt": 0,
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 11,
+            "gt": 4,
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 17,
+            "tp": 0,
+            "fp": 3,
+            "fn": 17,
+            "ap50": 0.0
+          },
+          {
+            "label": 13,
+            "gt": 77,
+            "tp": 18,
+            "fp": 18,
+            "fn": 59,
+            "ap50": 0.1471364164280205
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.27020735613179114,
+        "ap50_95": 0.1773612403113735,
+        "precision_at_025": 0.760932944606414,
+        "recall_at_025": 0.3202453987730061,
+        "f1_at_025": 0.45077720207253885,
+        "tp": 261,
+        "fp": 82,
+        "fn": 554,
+        "gt": 815,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 22,
+            "tp": 9,
+            "fp": 1,
+            "fn": 13,
+            "ap50": 0.401980198019802
+          },
+          {
+            "label": 1,
+            "gt": 56,
+            "tp": 17,
+            "fp": 2,
+            "fn": 39,
+            "ap50": 0.2940594059405941
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 13,
+            "fp": 10,
+            "fn": 30,
+            "ap50": 0.2758331941791464
+          },
+          {
+            "label": 3,
+            "gt": 86,
+            "tp": 26,
+            "fp": 1,
+            "fn": 60,
+            "ap50": 0.32904290429042904
+          },
+          {
+            "label": 4,
+            "gt": 62,
+            "tp": 26,
+            "fp": 2,
+            "fn": 36,
+            "ap50": 0.41437477081041435
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 71,
+            "fp": 16,
+            "fn": 42,
+            "ap50": 0.5854835548085313
+          },
+          {
+            "label": 6,
+            "gt": 32,
+            "tp": 3,
+            "fp": 0,
+            "fn": 29,
+            "ap50": 0.12871287128712872
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 16,
+            "fp": 3,
+            "fn": 57,
+            "ap50": 0.2288826708757832
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 6,
+            "fp": 2,
+            "fn": 57,
+            "ap50": 0.09900990099009901
+          },
+          {
+            "label": 9,
+            "gt": 42,
+            "tp": 2,
+            "fp": 9,
+            "fn": 40,
+            "ap50": 0.024752475247524754
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 12,
+            "fp": 6,
+            "fn": 32,
+            "ap50": 0.24528222052974527
+          },
+          {
+            "label": 11,
+            "gt": 22,
+            "tp": 2,
+            "fp": 13,
+            "fn": 20,
+            "ap50": 0.023377337733773377
+          },
+          {
+            "label": 12,
+            "gt": 59,
+            "tp": 25,
+            "fp": 5,
+            "fn": 34,
+            "ap50": 0.41291757052943145
+          },
+          {
+            "label": 13,
+            "gt": 98,
+            "tp": 33,
+            "fp": 12,
+            "fn": 65,
+            "ap50": 0.31919391060267277
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    },
+    "native_detector_top8": {
+      "all": {
+        "ap50": 0.1406741252061912,
+        "ap50_95": 0.08542763790509189,
+        "precision_at_025": 0.5684210526315789,
+        "recall_at_025": 0.20610687022900764,
+        "f1_at_025": 0.3025210084033613,
+        "tp": 216,
+        "fp": 164,
+        "fn": 832,
+        "gt": 1048,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 70,
+            "tp": 18,
+            "fp": 37,
+            "fn": 52,
+            "ap50": 0.18051430143014302
+          },
+          {
+            "label": 1,
+            "gt": 60,
+            "tp": 5,
+            "fp": 15,
+            "fn": 55,
+            "ap50": 0.024752475247524754
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 7,
+            "fp": 22,
+            "fn": 36,
+            "ap50": 0.09517490210559518
+          },
+          {
+            "label": 3,
+            "gt": 88,
+            "tp": 5,
+            "fp": 16,
+            "fn": 83,
+            "ap50": 0.023301780727523303
+          },
+          {
+            "label": 4,
+            "gt": 96,
+            "tp": 19,
+            "fp": 19,
+            "fn": 77,
+            "ap50": 0.14791241028864788
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 65,
+            "fp": 14,
+            "fn": 48,
+            "ap50": 0.5528668888231889
+          },
+          {
+            "label": 6,
+            "gt": 48,
+            "tp": 3,
+            "fp": 1,
+            "fn": 45,
+            "ap50": 0.06930693069306931
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 23,
+            "fp": 2,
+            "fn": 50,
+            "ap50": 0.3082910030133448
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 0,
+            "fp": 2,
+            "fn": 63,
+            "ap50": 0.0
+          },
+          {
+            "label": 9,
+            "gt": 73,
+            "tp": 4,
+            "fp": 5,
+            "fn": 69,
+            "ap50": 0.04394153701084395
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 0,
+            "fp": 4,
+            "fn": 44,
+            "ap50": 0.0
+          },
+          {
+            "label": 11,
+            "gt": 26,
+            "tp": 0,
+            "fp": 1,
+            "fn": 26,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 76,
+            "tp": 24,
+            "fp": 6,
+            "fn": 52,
+            "ap50": 0.3058934464875059
+          },
+          {
+            "label": 13,
+            "gt": 175,
+            "tp": 43,
+            "fp": 20,
+            "fn": 132,
+            "ap50": 0.21748207705928987
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "real": {
+        "ap50": 0.06226027176475801,
+        "ap50_95": 0.03192587984148086,
+        "precision_at_025": 0.5245901639344263,
+        "recall_at_025": 0.13733905579399142,
+        "f1_at_025": 0.21768707482993196,
+        "tp": 32,
+        "fp": 29,
+        "fn": 201,
+        "gt": 233,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 48,
+            "tp": 14,
+            "fp": 8,
+            "fn": 34,
+            "ap50": 0.259981355278385
+          },
+          {
+            "label": 1,
+            "gt": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 2,
+            "gt": 0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 3,
+            "gt": 2,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "ap50": 0.0
+          },
+          {
+            "label": 4,
+            "gt": 34,
+            "tp": 5,
+            "fp": 0,
+            "fn": 29,
+            "ap50": 0.1485148514851485
+          },
+          {
+            "label": 5,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 6,
+            "gt": 16,
+            "tp": 0,
+            "fp": 1,
+            "fn": 16,
+            "ap50": 0.0
+          },
+          {
+            "label": 7,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 8,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 9,
+            "gt": 31,
+            "tp": 1,
+            "fp": 0,
+            "fn": 30,
+            "ap50": 0.039603960396039604
+          },
+          {
+            "label": 10,
+            "gt": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "ap50": null
+          },
+          {
+            "label": 11,
+            "gt": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 17,
+            "tp": 0,
+            "fp": 1,
+            "fn": 17,
+            "ap50": 0.0
+          },
+          {
+            "label": 13,
+            "gt": 77,
+            "tp": 12,
+            "fp": 15,
+            "fn": 65,
+            "ap50": 0.11224227872324909
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.14985111361536788,
+        "ap50_95": 0.0916620638201287,
+        "precision_at_025": 0.5768025078369906,
+        "recall_at_025": 0.22576687116564417,
+        "f1_at_025": 0.32451499118165783,
+        "tp": 184,
+        "fp": 135,
+        "fn": 631,
+        "gt": 815,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 22,
+            "tp": 4,
+            "fp": 29,
+            "fn": 18,
+            "ap50": 0.062427671338562425
+          },
+          {
+            "label": 1,
+            "gt": 56,
+            "tp": 5,
+            "fp": 15,
+            "fn": 51,
+            "ap50": 0.024752475247524754
+          },
+          {
+            "label": 2,
+            "gt": 43,
+            "tp": 7,
+            "fp": 20,
+            "fn": 36,
+            "ap50": 0.1010801080108011
+          },
+          {
+            "label": 3,
+            "gt": 86,
+            "tp": 5,
+            "fp": 14,
+            "fn": 81,
+            "ap50": 0.024057668924787213
+          },
+          {
+            "label": 4,
+            "gt": 62,
+            "tp": 14,
+            "fp": 19,
+            "fn": 48,
+            "ap50": 0.16180337097254874
+          },
+          {
+            "label": 5,
+            "gt": 113,
+            "tp": 65,
+            "fp": 14,
+            "fn": 48,
+            "ap50": 0.5528668888231889
+          },
+          {
+            "label": 6,
+            "gt": 32,
+            "tp": 3,
+            "fp": 0,
+            "fn": 29,
+            "ap50": 0.09900990099009901
+          },
+          {
+            "label": 7,
+            "gt": 73,
+            "tp": 23,
+            "fp": 2,
+            "fn": 50,
+            "ap50": 0.3082910030133448
+          },
+          {
+            "label": 8,
+            "gt": 63,
+            "tp": 0,
+            "fp": 2,
+            "fn": 63,
+            "ap50": 0.0
+          },
+          {
+            "label": 9,
+            "gt": 42,
+            "tp": 3,
+            "fp": 5,
+            "fn": 39,
+            "ap50": 0.06072607260726072
+          },
+          {
+            "label": 10,
+            "gt": 44,
+            "tp": 0,
+            "fp": 4,
+            "fn": 44,
+            "ap50": 0.0
+          },
+          {
+            "label": 11,
+            "gt": 22,
+            "tp": 0,
+            "fp": 1,
+            "fn": 22,
+            "ap50": 0.0
+          },
+          {
+            "label": 12,
+            "gt": 59,
+            "tp": 24,
+            "fp": 5,
+            "fn": 35,
+            "ap50": 0.3951923928024986
+          },
+          {
+            "label": 13,
+            "gt": 98,
+            "tp": 31,
+            "fp": 5,
+            "fn": 67,
+            "ap50": 0.3077080378845338
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    }
+  },
+  "source_confusions": {
+    "unrestored": {
+      "01_18": [
+        0,
+        1,
+        6
+      ],
+      "01_19": [
+        0,
+        1,
+        6
+      ],
+      "01_21": [
+        5,
+        16,
+        91
+      ],
+      "01_24": [
+        6,
+        0,
+        20
+      ],
+      "01_26": [
+        6,
+        10,
+        18
+      ],
+      "01_31": [
+        0,
+        1,
+        10
+      ],
+      "01_38": [
+        1,
+        1,
+        9
+      ],
+      "01_39": [
+        9,
+        3,
+        18
+      ],
+      "01_41": [
+        8,
+        6,
+        18
+      ],
+      "01_47": [
+        0,
+        1,
+        2
+      ],
+      "02_02": [
+        23,
+        10,
+        33
+      ],
+      "02_04": [
+        24,
+        3,
+        49
+      ],
+      "02_06": [
+        11,
+        15,
+        34
+      ],
+      "02_09": [
+        24,
+        6,
+        47
+      ],
+      "02_12": [
+        10,
+        0,
+        17
+      ],
+      "02_13": [
+        22,
+        6,
+        40
+      ],
+      "02_16": [
+        32,
+        5,
+        40
+      ],
+      "02_17": [
+        15,
+        3,
+        45
+      ],
+      "02_18": [
+        15,
+        10,
+        48
+      ],
+      "02_20": [
+        16,
+        3,
+        16
+      ],
+      "02_22": [
+        19,
+        0,
+        58
+      ],
+      "02_28": [
+        11,
+        5,
+        38
+      ],
+      "02_31": [
+        2,
+        4,
+        17
+      ],
+      "02_32": [
+        18,
+        8,
+        32
+      ],
+      "02_36": [
+        13,
+        10,
+        46
+      ]
+    },
+    "r0_seed42": {
+      "01_18": [
+        0,
+        1,
+        6
+      ],
+      "01_19": [
+        0,
+        1,
+        6
+      ],
+      "01_21": [
+        4,
+        14,
+        92
+      ],
+      "01_24": [
+        6,
+        0,
+        20
+      ],
+      "01_26": [
+        7,
+        8,
+        17
+      ],
+      "01_31": [
+        0,
+        1,
+        10
+      ],
+      "01_38": [
+        0,
+        2,
+        10
+      ],
+      "01_39": [
+        9,
+        3,
+        18
+      ],
+      "01_41": [
+        8,
+        6,
+        18
+      ],
+      "01_47": [
+        0,
+        1,
+        2
+      ],
+      "02_02": [
+        23,
+        10,
+        33
+      ],
+      "02_04": [
+        25,
+        2,
+        48
+      ],
+      "02_06": [
+        14,
+        16,
+        31
+      ],
+      "02_09": [
+        24,
+        5,
+        47
+      ],
+      "02_12": [
+        10,
+        0,
+        17
+      ],
+      "02_13": [
+        22,
+        5,
+        40
+      ],
+      "02_16": [
+        32,
+        6,
+        40
+      ],
+      "02_17": [
+        15,
+        3,
+        45
+      ],
+      "02_18": [
+        16,
+        8,
+        47
+      ],
+      "02_20": [
+        16,
+        2,
+        16
+      ],
+      "02_22": [
+        18,
+        0,
+        59
+      ],
+      "02_28": [
+        11,
+        4,
+        38
+      ],
+      "02_31": [
+        2,
+        3,
+        17
+      ],
+      "02_32": [
+        19,
+        4,
+        31
+      ],
+      "02_36": [
+        13,
+        10,
+        46
+      ]
+    },
+    "guided": {
+      "01_18": [
+        0,
+        1,
+        6
+      ],
+      "01_19": [
+        0,
+        1,
+        6
+      ],
+      "01_21": [
+        4,
+        15,
+        92
+      ],
+      "01_24": [
+        6,
+        0,
+        20
+      ],
+      "01_26": [
+        7,
+        8,
+        17
+      ],
+      "01_31": [
+        0,
+        1,
+        10
+      ],
+      "01_38": [
+        0,
+        1,
+        10
+      ],
+      "01_39": [
+        8,
+        3,
+        19
+      ],
+      "01_41": [
+        8,
+        6,
+        18
+      ],
+      "01_47": [
+        0,
+        1,
+        2
+      ],
+      "02_02": [
+        23,
+        10,
+        33
+      ],
+      "02_04": [
+        25,
+        2,
+        48
+      ],
+      "02_06": [
+        13,
+        13,
+        32
+      ],
+      "02_09": [
+        24,
+        5,
+        47
+      ],
+      "02_12": [
+        10,
+        0,
+        17
+      ],
+      "02_13": [
+        22,
+        5,
+        40
+      ],
+      "02_16": [
+        32,
+        5,
+        40
+      ],
+      "02_17": [
+        15,
+        4,
+        45
+      ],
+      "02_18": [
+        16,
+        7,
+        47
+      ],
+      "02_20": [
+        17,
+        2,
+        15
+      ],
+      "02_22": [
+        18,
+        0,
+        59
+      ],
+      "02_28": [
+        11,
+        4,
+        38
+      ],
+      "02_31": [
+        2,
+        3,
+        17
+      ],
+      "02_32": [
+        20,
+        4,
+        30
+      ],
+      "02_36": [
+        13,
+        10,
+        46
+      ]
+    },
+    "guided_same_weight_zero": {
+      "01_18": [
+        0,
+        1,
+        6
+      ],
+      "01_19": [
+        0,
+        1,
+        6
+      ],
+      "01_21": [
+        4,
+        17,
+        92
+      ],
+      "01_24": [
+        6,
+        0,
+        20
+      ],
+      "01_26": [
+        7,
+        8,
+        17
+      ],
+      "01_31": [
+        0,
+        1,
+        10
+      ],
+      "01_38": [
+        0,
+        1,
+        10
+      ],
+      "01_39": [
+        8,
+        3,
+        19
+      ],
+      "01_41": [
+        8,
+        6,
+        18
+      ],
+      "01_47": [
+        0,
+        1,
+        2
+      ],
+      "02_02": [
+        23,
+        10,
+        33
+      ],
+      "02_04": [
+        24,
+        2,
+        49
+      ],
+      "02_06": [
+        13,
+        12,
+        32
+      ],
+      "02_09": [
+        24,
+        5,
+        47
+      ],
+      "02_12": [
+        10,
+        0,
+        17
+      ],
+      "02_13": [
+        22,
+        5,
+        40
+      ],
+      "02_16": [
+        32,
+        5,
+        40
+      ],
+      "02_17": [
+        15,
+        4,
+        45
+      ],
+      "02_18": [
+        16,
+        9,
+        47
+      ],
+      "02_20": [
+        16,
+        2,
+        16
+      ],
+      "02_22": [
+        18,
+        0,
+        59
+      ],
+      "02_28": [
+        11,
+        4,
+        38
+      ],
+      "02_31": [
+        2,
+        3,
+        17
+      ],
+      "02_32": [
+        20,
+        4,
+        30
+      ],
+      "02_36": [
+        13,
+        9,
+        46
+      ]
+    },
+    "guidance_retrained_zero": {
+      "01_18": [
+        0,
+        1,
+        6
+      ],
+      "01_19": [
+        0,
+        1,
+        6
+      ],
+      "01_21": [
+        4,
+        14,
+        92
+      ],
+      "01_24": [
+        6,
+        0,
+        20
+      ],
+      "01_26": [
+        7,
+        8,
+        17
+      ],
+      "01_31": [
+        0,
+        1,
+        10
+      ],
+      "01_38": [
+        0,
+        2,
+        10
+      ],
+      "01_39": [
+        9,
+        3,
+        18
+      ],
+      "01_41": [
+        8,
+        6,
+        18
+      ],
+      "01_47": [
+        0,
+        1,
+        2
+      ],
+      "02_02": [
+        23,
+        10,
+        33
+      ],
+      "02_04": [
+        25,
+        2,
+        48
+      ],
+      "02_06": [
+        14,
+        16,
+        31
+      ],
+      "02_09": [
+        24,
+        5,
+        47
+      ],
+      "02_12": [
+        10,
+        0,
+        17
+      ],
+      "02_13": [
+        22,
+        5,
+        40
+      ],
+      "02_16": [
+        32,
+        6,
+        40
+      ],
+      "02_17": [
+        15,
+        3,
+        45
+      ],
+      "02_18": [
+        16,
+        8,
+        47
+      ],
+      "02_20": [
+        16,
+        2,
+        16
+      ],
+      "02_22": [
+        18,
+        0,
+        59
+      ],
+      "02_28": [
+        11,
+        4,
+        38
+      ],
+      "02_31": [
+        2,
+        3,
+        17
+      ],
+      "02_32": [
+        19,
+        4,
+        31
+      ],
+      "02_36": [
+        13,
+        10,
+        46
+      ]
+    },
+    "recognition_ce": {
+      "01_18": [
+        0,
+        1,
+        6
+      ],
+      "01_19": [
+        0,
+        1,
+        6
+      ],
+      "01_21": [
+        4,
+        14,
+        92
+      ],
+      "01_24": [
+        6,
+        0,
+        20
+      ],
+      "01_26": [
+        7,
+        8,
+        17
+      ],
+      "01_31": [
+        0,
+        1,
+        10
+      ],
+      "01_38": [
+        0,
+        2,
+        10
+      ],
+      "01_39": [
+        9,
+        3,
+        18
+      ],
+      "01_41": [
+        8,
+        6,
+        18
+      ],
+      "01_47": [
+        0,
+        1,
+        2
+      ],
+      "02_02": [
+        23,
+        10,
+        33
+      ],
+      "02_04": [
+        25,
+        2,
+        48
+      ],
+      "02_06": [
+        14,
+        16,
+        31
+      ],
+      "02_09": [
+        24,
+        5,
+        47
+      ],
+      "02_12": [
+        10,
+        0,
+        17
+      ],
+      "02_13": [
+        22,
+        5,
+        40
+      ],
+      "02_16": [
+        32,
+        6,
+        40
+      ],
+      "02_17": [
+        15,
+        3,
+        45
+      ],
+      "02_18": [
+        16,
+        8,
+        47
+      ],
+      "02_20": [
+        16,
+        2,
+        16
+      ],
+      "02_22": [
+        18,
+        0,
+        59
+      ],
+      "02_28": [
+        11,
+        4,
+        38
+      ],
+      "02_31": [
+        2,
+        3,
+        17
+      ],
+      "02_32": [
+        19,
+        4,
+        31
+      ],
+      "02_36": [
+        13,
+        10,
+        46
+      ]
+    },
+    "recognition_control": {
+      "01_18": [
+        0,
+        1,
+        6
+      ],
+      "01_19": [
+        0,
+        1,
+        6
+      ],
+      "01_21": [
+        5,
+        15,
+        91
+      ],
+      "01_24": [
+        6,
+        0,
+        20
+      ],
+      "01_26": [
+        7,
+        8,
+        17
+      ],
+      "01_31": [
+        0,
+        1,
+        10
+      ],
+      "01_38": [
+        0,
+        2,
+        10
+      ],
+      "01_39": [
+        9,
+        3,
+        18
+      ],
+      "01_41": [
+        8,
+        6,
+        18
+      ],
+      "01_47": [
+        0,
+        1,
+        2
+      ],
+      "02_02": [
+        23,
+        11,
+        33
+      ],
+      "02_04": [
+        25,
+        2,
+        48
+      ],
+      "02_06": [
+        15,
+        13,
+        30
+      ],
+      "02_09": [
+        24,
+        5,
+        47
+      ],
+      "02_12": [
+        10,
+        0,
+        17
+      ],
+      "02_13": [
+        22,
+        5,
+        40
+      ],
+      "02_16": [
+        32,
+        6,
+        40
+      ],
+      "02_17": [
+        15,
+        3,
+        45
+      ],
+      "02_18": [
+        16,
+        10,
+        47
+      ],
+      "02_20": [
+        16,
+        2,
+        16
+      ],
+      "02_22": [
+        18,
+        1,
+        59
+      ],
+      "02_28": [
+        11,
+        5,
+        38
+      ],
+      "02_31": [
+        3,
+        3,
+        16
+      ],
+      "02_32": [
+        18,
+        6,
+        32
+      ],
+      "02_36": [
+        13,
+        10,
+        46
+      ]
+    },
+    "native_detector_top8": {
+      "01_18": [
+        0,
+        1,
+        6
+      ],
+      "01_19": [
+        0,
+        1,
+        6
+      ],
+      "01_21": [
+        7,
+        13,
+        89
+      ],
+      "01_24": [
+        4,
+        2,
+        22
+      ],
+      "01_26": [
+        8,
+        4,
+        16
+      ],
+      "01_31": [
+        1,
+        0,
+        9
+      ],
+      "01_38": [
+        0,
+        2,
+        10
+      ],
+      "01_39": [
+        6,
+        2,
+        21
+      ],
+      "01_41": [
+        6,
+        3,
+        20
+      ],
+      "01_47": [
+        0,
+        1,
+        2
+      ],
+      "02_02": [
+        25,
+        7,
+        31
+      ],
+      "02_04": [
+        20,
+        6,
+        53
+      ],
+      "02_06": [
+        0,
+        27,
+        45
+      ],
+      "02_09": [
+        15,
+        16,
+        56
+      ],
+      "02_12": [
+        8,
+        2,
+        19
+      ],
+      "02_13": [
+        20,
+        6,
+        42
+      ],
+      "02_16": [
+        22,
+        17,
+        50
+      ],
+      "02_17": [
+        11,
+        6,
+        49
+      ],
+      "02_18": [
+        17,
+        8,
+        46
+      ],
+      "02_20": [
+        8,
+        4,
+        24
+      ],
+      "02_22": [
+        9,
+        6,
+        68
+      ],
+      "02_28": [
+        9,
+        3,
+        40
+      ],
+      "02_31": [
+        4,
+        3,
+        15
+      ],
+      "02_32": [
+        8,
+        14,
+        42
+      ],
+      "02_36": [
+        8,
+        10,
+        51
+      ]
+    }
+  },
+  "paired_f1_bootstrap": {
+    "real": {
+      "r0_seed42": {
+        "delta": -0.0035885167464114742,
+        "cluster_95_ci": [
+          -0.02873462185962187,
+          0.02132293565686727
+        ]
+      },
+      "guided": {
+        "delta": -0.009450945094509444,
+        "cluster_95_ci": [
+          -0.03639376847315651,
+          0.01731494040721887
+        ]
+      },
+      "guided_same_weight_zero": {
+        "delta": -0.010879284649776444,
+        "cluster_95_ci": [
+          -0.03707744620238424,
+          0.017009028186284438
+        ]
+      },
+      "guidance_retrained_zero": {
+        "delta": -0.0035885167464114742,
+        "cluster_95_ci": [
+          -0.02873462185962187,
+          0.02132293565686727
+        ]
+      },
+      "recognition_ce": {
+        "delta": -0.0035885167464114742,
+        "cluster_95_ci": [
+          -0.02873462185962187,
+          0.02132293565686727
+        ]
+      },
+      "recognition_control": {
+        "delta": 0.00148544266191325,
+        "cluster_95_ci": [
+          -0.02586339877161378,
+          0.0236876026272578
+        ]
+      },
+      "native_detector_top8": {
+        "delta": -0.0095856524427953,
+        "cluster_95_ci": [
+          -0.09334466713624041,
+          0.05663630995040421
+        ]
+      },
+      "guided_vs_retrained_zero": {
+        "delta": -0.00586242834809797,
+        "cluster_95_ci": [
+          -0.019747641522622924,
+          0.00273867156277388
+        ]
+      },
+      "guided_vs_same_weight_zero": {
+        "delta": 0.0014283395552669997,
+        "cluster_95_ci": [
+          0.0,
+          0.0018734584501471092
+        ]
+      },
+      "ce_vs_control": {
+        "delta": -0.005073959408324724,
+        "cluster_95_ci": [
+          -0.011535557045565928,
+          0.0
+        ]
+      }
+    },
+    "unreal": {
+      "r0_seed42": {
+        "delta": 0.01058289031991333,
+        "cluster_95_ci": [
+          0.0017302419098632407,
+          0.021347761797671245
+        ]
+      },
+      "guided": {
+        "delta": 0.013498535706240156,
+        "cluster_95_ci": [
+          0.0032643939911962197,
+          0.026381757619898884
+        ]
+      },
+      "guided_same_weight_zero": {
+        "delta": 0.010805004423101228,
+        "cluster_95_ci": [
+          0.0014125157046894488,
+          0.023903211462445846
+        ]
+      },
+      "guidance_retrained_zero": {
+        "delta": 0.01058289031991333,
+        "cluster_95_ci": [
+          0.0017302419098632407,
+          0.021347761797671245
+        ]
+      },
+      "recognition_ce": {
+        "delta": 0.01058289031991333,
+        "cluster_95_ci": [
+          0.0017302419098632407,
+          0.021347761797671245
+        ]
+      },
+      "recognition_control": {
+        "delta": 0.010362694300518116,
+        "cluster_95_ci": [
+          -0.0005246374105084591,
+          0.025551747415615438
+        ]
+      },
+      "native_detector_top8": {
+        "delta": -0.1158995165903629,
+        "cluster_95_ci": [
+          -0.17344536100437158,
+          -0.057629851879487694
+        ]
+      },
+      "guided_vs_retrained_zero": {
+        "delta": 0.002915645386326826,
+        "cluster_95_ci": [
+          -0.000536637547347002,
+          0.007313843608397994
+        ]
+      },
+      "guided_vs_same_weight_zero": {
+        "delta": 0.002693531283138928,
+        "cluster_95_ci": [
+          -0.0007605607399606722,
+          0.007044042896989241
+        ]
+      },
+      "ce_vs_control": {
+        "delta": 0.0002201960193952135,
+        "cluster_95_ci": [
+          -0.007804189019311912,
+          0.007106291867161735
+        ]
+      }
+    }
+  },
+  "bootstrap_policy": "2000 paired source resamples, seed42; unadjusted exploratory F1 intervals, not AP intervals",
+  "scope": "Previously inspected test sources, every10th frame; causal tracker updated every frame. Restoration comparisons use identical candidate boxes; false positives and GT misses retained. Native detector reference has different boxes and is not a restoration-only comparison."
+}
