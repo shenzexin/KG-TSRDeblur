@@ -1,0 +1,41 @@
+{
+  "completed_epochs": 2,
+  "requested_epochs": 3,
+  "stopped_reason": "GPU memory contention; third epoch not completed",
+  "records": [
+    {
+      "epoch": "1",
+      "time": "165.052",
+      "train/box_loss": "1.66573",
+      "train/cls_loss": "2.92654",
+      "train/dfl_loss": "0.85131",
+      "metrics/precision(B)": "0.29481",
+      "metrics/recall(B)": "0.32634",
+      "metrics/mAP50(B)": "0.22505",
+      "metrics/mAP50-95(B)": "0.13524",
+      "val/box_loss": "1.41024",
+      "val/cls_loss": "1.9653",
+      "val/dfl_loss": "0.83376",
+      "lr/pg0": "0.000499311",
+      "lr/pg1": "0.000499311",
+      "lr/pg2": "0.0505682"
+    },
+    {
+      "epoch": "2",
+      "time": "519.784",
+      "train/box_loss": "1.44565",
+      "train/cls_loss": "1.88613",
+      "train/dfl_loss": "0.82677",
+      "metrics/precision(B)": "0.4066",
+      "metrics/recall(B)": "0.40528",
+      "metrics/mAP50(B)": "0.33579",
+      "metrics/mAP50-95(B)": "0.21384",
+      "val/box_loss": "1.28103",
+      "val/cls_loss": "1.56908",
+      "val/dfl_loss": "0.81014",
+      "lr/pg0": "0.000749733",
+      "lr/pg1": "0.000749733",
+      "lr/pg2": "0.000818604"
+    }
+  ]
+}

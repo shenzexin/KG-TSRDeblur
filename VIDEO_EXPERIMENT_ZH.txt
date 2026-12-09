@@ -1,0 +1,44 @@
+视频实验接入方案（尚未下载、尚未宣称跑通CURE-TSD实验）
+
+首选 CURE-TSD 官方资料：https://github.com/olivesgatech/CURE-TSD
+官方申请：https://docs.google.com/forms/d/e/1FAIpQLScF3TO-2xhMmIc-GibKb8DBnwC6knSqew68zeRWurortg1pKg/viewform
+需要邮箱、姓名和机构。下载链接须由申请获得，不能把文档中的示意文件当作实际视频。
+
+数据适配：
+1. 官方有14类，不是当前本地TT100K子集的20类。需重建分类头并训练14类检测器
+   和分类器；不能拿20类编号直接评测14类。tools/cache_paired_video.py会检查类别名称。
+2. 官方测试源视频列表已编码在tools/import_cure_annotations.py。
+   同一源视频的所有扰动类型和强度必须留在同一分区。验证集从官方训练源视频
+   中划出；在下载及检查真实数据后固定具体ID，不能看测试结果挑验证集。
+3. tools/import_cure_annotations.py将四边形转换为xyxy、0起始帧号及0起始类别。
+   参数 --coordinates 必须明确给出 top-left 或 bottom-left；拿到原始文件后必须
+   按官方坐标图检查原视频叠框，不能仅凭解析测试认定坐标已正确。
+   source_id/group_id为源视频ID，sequence_id保留完整扰动文件名。
+4. tools/cache_paired_video.py读取成对视频及标注，使用模糊帧上的检测输出作为
+   Kalman观测；GT只提供类别和匹配标签。按真实视频FPS连续处理所有帧，
+   包括没有检测的帧；每个新源视频重置跟踪器。
+   输出frames/frames.jsonl及rois/manifest.jsonl，可以用于现有train.py。
+   缓存转换保留source_id/group_id，防止同源不同扰动跨训练/验证分区。
+
+命令模板（用真实路径及核实后的坐标约定替换）：
+python tools/import_cure_annotations.py --annotations DATA/01_04.txt --sequence-id 01_04_01_02_03 --height 1236 --coordinates top-left --output runs/cure/labels.jsonl
+python tools/cache_paired_video.py --blur DATA/01_04_01_02_03.mp4 --sharp DATA/CLEAN_COUNTERPART.mp4 --annotations runs/cure/labels.jsonl --classes runs/cure/cure_classes.json --detector runs/cure_detector/best.pt --device cuda --output runs/cure/cache
+
+实验范围必须分别报告：
+A. 真实连续视频 + 受控合成运动模糊：使用固定曝光积分协议及曝光中点参考，
+   报PSNR/SSIM/Top1/MacroF1。必须保存生成参数和来源视频划分。
+B. CURE-TSD已有镜头/高斯模糊：可评测相应扰动鲁棒性，但不能称为真实运动模糊。
+C. 自然模糊视频：若无对齐清晰GT，只报识别/检测和人工定性，不计算伪PSNR。
+
+最低消融：同一检查点r=0与正常r；另行训练的无运动模型；固定可靠性；
+无频域；无分类监督；相同预算的NAFNet基线。观测缺失1/3/5帧在轨迹确认后开始。
+所有模型使用相同候选ROI、检测器、类别映射和分区；三种子42/43/44。
+pipeline recall包括漏检，ROI分类指标不能代替完整流程指标。
+tools/aggregate_runs.py先按数据集独立算分，再等权合并，最后跨种子算样本标准差。
+
+备选 MTSVD：https://insaan.iiit.ac.in/datasets/
+官方描述1590视频、10000+轨迹、70+类别，完整集138GB；下载站需登录。
+它适合真实时序识别/跟踪验证，但需核实当前发布标注和许可，不能假设有清晰配对GT。
+
+论文修改：公开视频实验必须作为新增实验如实填写，不可把它写成原先120段自建视频，
+不得沿用原论文的31.42dB/93.40%作为本次实验结果。是否支持方法贡献以实际实验为准。

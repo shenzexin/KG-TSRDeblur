@@ -1,0 +1,23 @@
+{
+  "scope": "local pilot, not manuscript checkpoints",
+  "classes_sha256": "a72a2c4b92e9c627ae72181f68d03a899616bc111eecedea37b401fb306fcf90",
+  "weights": {
+    "classifier": {
+      "path": "classifier.pt",
+      "sha256": "c2189d97eb31a129ecca67152031fa99b47622a7fcabe050791b47032af9fbaa",
+      "source": "classifier\\best.pt"
+    },
+    "restorer": {
+      "path": "restorer.pt",
+      "sha256": "c26d5d3e9b7c8d12dcd6aac90dfffd729aefbc1ce9f04360adc389668bebf2c1",
+      "source": "joint\\best_psnr.pt"
+    },
+    "detector": {
+      "path": "detector.pt",
+      "sha256": "b25f030b13fa0d49299e87cc3b60628f74cf40d082d2e084c9c70cbfcb205791",
+      "completed_epochs": 2,
+      "initialization": "Ultralytics YOLOv8n COCO",
+      "third_party_license": "Ultralytics AGPL-3.0/commercial terms"
+    }
+  }
+}

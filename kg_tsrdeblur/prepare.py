@@ -144,7 +144,9 @@ def cache_sequence(a):
             sharp_roi.save(out/f'{stem}_sharp.png')
             result.append(dict(blur=f'{stem}_blur.png', sharp=f'{stem}_sharp.png', label=label,
                 sequence_id=row['sequence_id'], frame_index=row['frame_index'], track_id=c['track_id'],
-                descriptor=c['descriptor'].tolist(), reliability=c['reliability']))
+                descriptor=c['descriptor'].tolist(), reliability=c['reliability'],
+                source_id=row.get('source_id', row['sequence_id']),
+                group_id=row.get('group_id', row.get('source_id', row['sequence_id']))))
     write_manifest(out/'manifest.jsonl', result)
 
 

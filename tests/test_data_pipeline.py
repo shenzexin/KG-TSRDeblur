@@ -31,6 +31,18 @@ def test_leakage_guard(tmp_path):
         ensure_split_disjoint(a, b)
 
 
+def test_static_checkpoint_disables_motion_even_after_confirmation():
+    model = KGTSRDeblur(ModelConfig(width=8, transformer_blocks=2, refinement_channels=4))
+    pipe = PerceptionPipeline(model, zero_reliability=True)
+    frame = Image.new('RGB', (100, 100))
+    for _ in range(3):
+        _, records = pipe.step(frame, [[25, 25, 75, 75, .9]])
+    assert records[0]['confirmed']
+    assert records[0]['reliability'] > 0
+    assert records[0]['effective_reliability'] == 0
+    assert records[0]['mean_gate'] == 0
+
+
 def test_recognition_metric_reference():
     result = recognition_metrics(torch.tensor([[2, 1], [0, 1]]))
     assert result['top1'] == .75

@@ -40,6 +40,7 @@ def main():
     p.add_argument('--workers', type=int, default=0)
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
+    p.add_argument('--amp', action='store_true', help='CUDA mixed precision; spectral loss stays float32')
     p.add_argument('--output', default='runs/restoration')
     p.add_argument('--validate-every', type=int, default=1000)
     p.add_argument('--no-recognition-loss', action='store_true', help='Joint-stage ablation only')
@@ -72,6 +73,9 @@ def main():
                         num_workers=args.workers, generator=generator)
     opt = torch.optim.Adam(model.parameters(), lr=2e-4 if args.stage == 'init' else 1e-4,
                            betas=(0.9, 0.9), weight_decay=0.)
+    if args.amp and device.type != 'cuda':
+        p.error('--amp requires a CUDA device')
+    scaler = torch.amp.GradScaler('cuda', enabled=args.amp)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.steps, eta_min=1e-6)
     start = 0
     if args.resume:
@@ -79,6 +83,8 @@ def main():
             p.error('Resume requires same stage and total steps')
         opt.load_state_dict(ckpt['optimizer'])
         schedule.load_state_dict(ckpt['scheduler'])
+        if ckpt.get('scaler') is not None:
+            scaler.load_state_dict(ckpt['scaler'])
         start = ckpt['step']
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
@@ -93,14 +99,19 @@ def main():
             iterator = iter(loader)
             batch = next(iterator)
         batch = {k: v.to(device) for k, v in batch.items()}
-        pred = model(batch['blur'], batch['descriptor'], batch['reliability'])
-        loss, terms = restoration_loss(pred, batch['sharp'], classifier, batch['label'], lambda_c=lc)
+        with torch.autocast(device_type=device.type, enabled=args.amp):
+            pred = model(batch['blur'], batch['descriptor'], batch['reliability'])
+        # Structural and spectral losses are evaluated in float32.
+        loss, terms = restoration_loss(pred.float(), batch['sharp'], classifier, batch['label'], lambda_c=lc)
         if not torch.isfinite(loss):
             raise FloatingPointError(f'Non-finite loss at step {step}')
         opt.zero_grad(set_to_none=True)
-        loss.backward()
-        opt.step()
-        schedule.step()
+        old_scale = scaler.get_scale()
+        scaler.scale(loss).backward()
+        scaler.step(opt)
+        scaler.update()
+        if scaler.get_scale() >= old_scale:
+            schedule.step()
         if step == 1 or step % 100 == 0:
             print(json.dumps(dict(step=step, loss=loss.item(), lr=opt.param_groups[0]['lr'],
                 **{k: v.item() for k, v in terms.items()})), flush=True)
@@ -112,8 +123,8 @@ def main():
             improved = metrics['psnr'] > best
             if improved:
                 best = metrics['psnr']
-                save_restorer(output/'best_psnr.pt', model, opt, schedule, step, args, best)
-            save_restorer(output/'latest.pt', model, opt, schedule, step, args, best)
+                save_restorer(output/'best_psnr.pt', model, opt, schedule, step, args, best, scaler)
+            save_restorer(output/'latest.pt', model, opt, schedule, step, args, best, scaler)
 
 
 if __name__ == '__main__':

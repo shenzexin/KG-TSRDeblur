@@ -35,15 +35,16 @@ def load_restorer(path, device='cpu'):
         inactive.extend(['refine.spectral.', 'refine.fusion.'])
     state = {k: v for k, v in state.items() if not any(k.startswith(p) for p in inactive)}
     model.load_state_dict(state)
+    model.inference_zero_reliability = bool(ckpt.get('inference_policy', {}).get('zero_reliability', False))
     return model, ckpt
 
 
-def save_restorer(path, model, optimizer, scheduler, step, args, best_psnr=None):
+def save_restorer(path, model, optimizer, scheduler, step, args, best_psnr=None, scaler=None):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(dict(kind='restorer', model=model.state_dict(), model_config=asdict(model.config),
         optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(), step=step,
-        args=vars(args), best_psnr=best_psnr,
+        args=vars(args), best_psnr=best_psnr, scaler=scaler.state_dict() if scaler is not None else None,
         torch_version=str(torch.__version__), provenance='paper-based-reference'), path)
 
 

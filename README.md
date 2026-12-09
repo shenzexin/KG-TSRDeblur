@@ -6,6 +6,12 @@ Architecture, training and tracking settings are configurable. See [IMPLEMENTATI
 
 [Implementation details](docs/IMPLEMENTATION.md) · [Data format](docs/DATA.md) · [Validation record](docs/VALIDATION.md)
 
+## Executed local pilot
+
+An independently executed short training run now supplies detector, classifier and restoration inference checkpoints in `weights/`, class mappings, test metrics and repeatable commands. See [the full pilot record](docs/LOCAL_PILOT.md). This compact, single-frame synthetic-blur experiment does not reproduce the manuscript tables or validate temporal guidance. Its small recognition gain and decreased PSNR are reported without claiming a general improvement.
+
+`tools/reproduce.py` runs data checks, staged training, baseline/restored testing, image inference and profiling. `tools/prepare_yolo_pairs.py` converts a local YOLO-format collection with a training-only class selection. `tools/predict_image.py` runs all three trained models on a full image. `tools/aggregate_runs.py` implements dataset-then-seed aggregation and rejects incomplete run grids. `evaluate --zero-reliability` supplies a same-checkpoint motion control.
+
 ## Included
 
 - Eight-state constant-velocity Kalman filter, IoU/Hungarian association, innovation gating, three-hit confirmation and five-frame propagation.
