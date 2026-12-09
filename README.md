@@ -12,6 +12,8 @@ An independently executed short training run now supplies detector, classifier a
 
 `tools/reproduce.py` runs data checks, staged training, baseline/restored testing, image inference and profiling. `tools/prepare_yolo_pairs.py` converts a local YOLO-format collection with a training-only class selection. `tools/predict_image.py` runs all three trained models on a full image. `tools/aggregate_runs.py` implements dataset-then-seed aggregation and rejects incomplete run grids. `evaluate --zero-reliability` supplies a same-checkpoint motion control.
 
+See [video-data access and confirmatory evaluation](docs/VIDEO_DATA.md) before using the preparation tools or making temporal-performance claims.
+
 ## Included
 
 - Eight-state constant-velocity Kalman filter, IoU/Hungarian association, innovation gating, three-hit confirmation and five-frame propagation.

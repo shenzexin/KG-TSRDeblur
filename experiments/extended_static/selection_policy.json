@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09",
+  "scope": "Exploratory extension of the fixed local static-image protocol; not manuscript reproduction",
+  "seed": 42,
+  "data_changes": "None: keep source partitions, class map, ROI extraction and blur parameters fixed",
+  "reconstruction_selection": "Maximum validation PSNR across the original reconstruction initialization, 5000-step AMP extension, and bounded convergence extension",
+  "convergence_budget": {
+    "maximum_steps": 15000,
+    "learning_rate": 0.0001,
+    "batch_size": 8,
+    "amp": true,
+    "validation_interval": 1000,
+    "early_stop_patience": 3,
+    "minimum_improvement_db": 0.02
+  },
+  "recognition_refinement": {
+    "steps": 1000,
+    "learning_rate": 0.00005,
+    "batch_size": 8,
+    "amp": true,
+    "classifier": "Same frozen five-epoch pilot classifier",
+    "candidate_steps": [250, 500, 750, 1000],
+    "loss_weights": {"ssim": 0.1, "frequency": 0.01, "recognition": 0.1}
+  },
+  "final_selection": "Among the reconstruction candidate and four recognition-refinement candidates, maximize validation Top-1; tie-break by validation PSNR, then earlier candidate step",
+  "test_policy": "Evaluate only after validation selection. Report every metric from the same selected checkpoint and report the reconstruction candidate separately. The local test split was previously inspected in the pilot, so these remain exploratory results; an untouched external split is needed for confirmation.",
+  "excluded_claims": [
+    "Kalman or temporal guidance benefit",
+    "Real video performance",
+    "Superiority over independently retrained restoration baselines",
+    "Training-seed stability",
+    "Reproduction of manuscript tables"
+  ]
+}
