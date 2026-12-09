@@ -30,5 +30,13 @@
     "Superiority over independently retrained restoration baselines",
     "Training-seed stability",
     "Reproduction of manuscript tables"
-  ]
+  ],
+  "validation_only_amendment": {
+    "date": "2026-12-09",
+    "reason": "After the raw recognition candidates at 250 and 500 steps underperformed on validation, code inspection found that recognition training uses unbounded residual outputs while classifier pretraining and inference use RGB [0,1]. Test results have not been consulted for this extension.",
+    "follow_up": "Repeat the same 1000-step refinement from the same reconstruction checkpoint, seed, classifier, learning rate and loss weights, with only --clamp-recognition-input enabled.",
+    "additional_candidate_steps": [250, 500, 750, 1000],
+    "selection": "Retain all raw and clamped candidates plus reconstruction. Keep the original validation Top-1 then PSNR rule; exact ties prefer earlier step, then the earlier experiment. Report the amendment and negative results."
+  }
 }
+
