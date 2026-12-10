@@ -1,0 +1,93 @@
+[
+  {
+    "file": "weights/identity_fallback.pt",
+    "bytes": 3480987,
+    "sha256": "cccdd9cd1aa06e0394473440c1f8cc575a97bd643ff28e63a48f56b825f59bab",
+    "selected": true,
+    "interpretation": "Untrained identity fallback"
+  },
+  {
+    "file": "weights/unselected_balanced_recognition_42_step500.pt",
+    "bytes": 3487429,
+    "sha256": "653fb62b88ac94430d68e6bc38514f140e0a20bb7ef82ab42fe782bd0b8555ed",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_balanced_recognition_43_step500.pt",
+    "bytes": 3487429,
+    "sha256": "be5512d528e7628ee2c7e59d3d6b1f78c7e1604ad3abf09c3ee023f6cf632c09",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_balanced_recognition_44_step500.pt",
+    "bytes": 3487429,
+    "sha256": "d553582bd9f5f3d25c57f037dd9d57b907feaa3686647fea8c325f7639f3400b",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_balanced_reconstruction_42_step500.pt",
+    "bytes": 3488179,
+    "sha256": "a3e2b14f5efda29de138b3c9517c70f9d5080f6921d5986a24cbeb9ace045a1a",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_balanced_reconstruction_43_step500.pt",
+    "bytes": 3488179,
+    "sha256": "2b1c330d0a86d1c7ac35bed8776ff078f3e726aad158807298cdb72b4dfa2671",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_balanced_reconstruction_44_step500.pt",
+    "bytes": 3488179,
+    "sha256": "ece8e5360efb080621a3be8d827bc8d2c8b68890bdb5efe8b2d06890ccaa0476",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_uniform_recognition_42_step500.pt",
+    "bytes": 3487179,
+    "sha256": "9a9ec0c79681b3d499b7ae1e02c9997617e94353dbb8584e33cfe9250b3adda5",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_uniform_recognition_43_step500.pt",
+    "bytes": 3487179,
+    "sha256": "f1e88751e7f2495e918cbaa2f2c0cfe060421dc654e628ac2b46a4ae6afc8ba4",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_uniform_recognition_44_step500.pt",
+    "bytes": 3487179,
+    "sha256": "5159d0cf8e32e4547dc8d19703a41dcfdef437994dce5b24eba47398a04cca51",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_uniform_reconstruction_42_step500.pt",
+    "bytes": 3487929,
+    "sha256": "eb6893652b80d9c972f81b077fdffea40e8b40452c0ba873dbb7d92bb98204fd",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_uniform_reconstruction_43_step500.pt",
+    "bytes": 3487929,
+    "sha256": "eb25d0766b9b5bd296665bc3e8011baaf2ce2a725156e2a6d42455f5e5b21590",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  },
+  {
+    "file": "weights/unselected_uniform_reconstruction_44_step500.pt",
+    "bytes": 3487929,
+    "sha256": "1c62165f8dc86058501bb59718554b5d893e12c72ca606d8e4b86fd39413cb2f",
+    "selected": false,
+    "interpretation": "Trained but rejected by validation; not test-selected or recommended"
+  }
+]

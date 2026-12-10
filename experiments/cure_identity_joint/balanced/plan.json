@@ -1,0 +1,37 @@
+{
+  "scope": "Exploratory identity-RGB-head warm-start with expanded official-split CURE base; 14 classes, synthetic exposure proxy, zero motion reliability. Not a manuscript-table reproduction.",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "arms": [
+    "reconstruction",
+    "recognition"
+  ],
+  "steps": 500,
+  "batch_size": 8,
+  "learning_rate": 0.0001,
+  "validate_every": 250,
+  "initial_sha256": "67d5ef1b482b2fcaffb880ddf81cd9cf053d05cf4e104bdfbba9ff092c97b0d6",
+  "initialization": "Reuse published R0 backbone, explicitly zero the residual RGB head in both arms. Initial output equals input. This changes initialization relative to manuscript staged training.",
+  "classifier": "Published sharp classifier42 frozen for CE; classifier43/44 are secondary unsupervised scoring heads, not new datasets",
+  "classifier_sha256": {
+    "42": "64c1c6e83750a975b72b47b7b29a0465feb51edc172da966f8c14c9552490163",
+    "43": "96f805f93b73e16bd468834f500bc0b93d568df783e695f0f6d69d1bee4c7299",
+    "44": "6cfd9dfe406645ec2ba3aa34bb7c81efcbc7312f14db5fd6ea80cef187f1d454"
+  },
+  "losses": "Paper Eq11: L1 +0.1*(1-SSIM)+0.01*complexFFT; recognition arm adds0.1*CE on raw restored RGB, without clamping (paper-compatible default)",
+  "selection": "All candidates0/250/500 scored on validation. Eligible only if both real/unreal PSNR>=input and primary Top1>=input. Rank eligible by equal-domain primary Top1, then equal-domain PSNR; earliest tie. Identity candidate guarantees fallback; no test selection.",
+  "manifest_sha256": {
+    "train": "c7277edda3c500a83d28a21caddc39013a84924ccc3a39d2194cc4b6779b1e48",
+    "val": "718cec1ef1c774499228c93bea76a64f85c420ace9e6cc6e01786862eb76940c",
+    "test": "719c9be61f8dddbf5f9cf64675cc251833ff52fefa88f5eff1ba20ae843dd177"
+  },
+  "integrity_exclusion": "02_40 decoder warnings; all source exclusions fixed before fitting",
+  "test_status": "29 official test sources previously inspected; 01_04 has not previously received model inference and is reported separately. A single new source cannot establish broad generalization.",
+  "no_motion_claim": true,
+  "no_full_budget_claim": true,
+  "sampling": "inverse-domain-frequency draws with replacement",
+  "mixed_precision_budget": "500 attempted iterations per run; successful updates may differ after AMP overflow and are recorded from scheduler state"
+}

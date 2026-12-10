@@ -24,6 +24,7 @@ from .training_state import (
     restore_rng,
     training_signature,
     validate_resume,
+    validate_resume_folder,
 )
 
 
@@ -99,7 +100,9 @@ def main():
         action="store_true",
         help="Explicit within-source temporal holdout; software pilot only, not independent validation",
     )
-    p.add_argument("--output", default="runs/restoration")
+    p.add_argument(
+        "--output", help="New run directory; on resume defaults to the latest checkpoint folder"
+    )
     p.add_argument("--validate-every", type=int, default=1000)
     p.add_argument("--no-recognition-loss", action="store_true", help="Joint-stage ablation only")
     p.add_argument(
@@ -113,6 +116,13 @@ def main():
         help="Explicit experimental variant: inverse domain-frequency sampling with replacement; requires domain on every training row",
     )
     args = p.parse_args()
+    args.output = args.output or (
+        str(Path(args.resume).resolve().parent) if args.resume else "runs/restoration"
+    )
+    if args.resume and Path(args.output).resolve() != Path(args.resume).resolve().parent:
+        p.error(
+            "Resume output must be the checkpoint run folder; use --init-checkpoint for a new experiment"
+        )
     if args.resume and args.init_checkpoint:
         p.error("Use --resume or --init-checkpoint, not both")
     if args.stage == "joint" and not (args.init_checkpoint or args.resume):
@@ -165,6 +175,10 @@ def main():
             p.error("Config differs from checkpoint architecture")
     else:
         model = KGTSRDeblur(load_config(args.config)).to(device)
+    # Deployment fallback is an inference policy, not a permanent training ablation.
+    # The new experiment's manifest/config controls whether motion is available.
+    if not args.resume:
+        model.inference_zero_reliability = False
     lc = 0.1 if args.stage == "joint" and not args.no_recognition_loss else 0.0
     classifier = load_classifier(args.classifier, device) if lc else None
     train_set = ROIDataset(args.manifest)
@@ -213,6 +227,7 @@ def main():
             )
         try:
             validate_resume(ckpt["args"], args, runtime["signature"], signature)
+            validate_resume_folder(args.resume, ckpt)
         except ValueError as exc:
             p.error(str(exc))
         if ckpt["args"]["stage"] != args.stage or ckpt["args"]["steps"] != args.steps:
@@ -233,6 +248,7 @@ def main():
             scaler.load_state_dict(ckpt["scaler"])
         start = ckpt["step"]
         sampler.load_state_dict(runtime["sampler"])
+        model.inference_zero_reliability = runtime.get("training_zero_reliability", False)
         restore_rng(runtime["rng"])
         if start >= args.steps or (
             args.stop_after_step is not None and args.stop_after_step <= start
@@ -255,6 +271,7 @@ def main():
             sampler=sampler.state_dict(),
             rng=capture_rng(),
             stale_checks=stale_checks,
+            training_zero_reliability=getattr(model, "inference_zero_reliability", False),
         )
         save_restorer(path, model, opt, schedule, step, args, best, scaler, state)
 

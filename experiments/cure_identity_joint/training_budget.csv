@@ -1,0 +1,13 @@
+sampling,arm,attempted_iterations,successful_updates,amp_skipped_updates,attempted_real_examples,attempted_virtual_examples,selected_step
+uniform,reconstruction_42,500,500,0,1051,2949,0
+uniform,recognition_42,500,496,4,1051,2949,0
+uniform,reconstruction_43,500,500,0,1042,2958,0
+uniform,recognition_43,500,497,3,1042,2958,0
+uniform,reconstruction_44,500,500,0,1052,2948,0
+uniform,recognition_44,500,497,3,1052,2948,0
+balanced,reconstruction_42,500,500,0,1997,2003,0
+balanced,recognition_42,500,496,4,1997,2003,0
+balanced,reconstruction_43,500,500,0,2038,1962,0
+balanced,recognition_43,500,497,3,2038,1962,0
+balanced,reconstruction_44,500,500,0,2028,1972,0
+balanced,recognition_44,500,497,3,2028,1972,0

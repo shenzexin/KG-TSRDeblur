@@ -1,0 +1,15 @@
+{
+  "protocol_commit_before_test": "39d1d26b1aa3250a6f05484ea1042f79b84a9c94",
+  "all_selection_lock_commit_before_test": "78751d5389c7358491f7eb42a4ce9e1430fffbb0",
+  "no_test_tuning": true,
+  "uniform_plan_local_before_training": true,
+  "balanced_variant_motivated_only_by_uniform_validation": true,
+  "scalar_code_hardening_during_fit": "Resume/input checks, atomic saving and metadata guards were added during the uniform run; model equations, loss and uniform sampling were unchanged. All test code and selections committed before inference.",
+  "notes": [
+    "Fullprecision nonfinite-gradient checks do not alter these AMP runs.",
+    "500 attempted iterations per run; actual successful updates and sampling exposure are explicit.",
+    "Identical selected tensor states are deduplicated by config, tensor name/shape/dtype/bytes under forced-zero inference, not by favorable metrics.",
+    "Uniform and balanced test outputs retain all aliases, including identity fallbacks."
+  ],
+  "post_evaluation_training_guards": "Default resume output/run-folder transaction consistency and new-stage inference-policy clearing were added after evaluation; they do not change model forward equations, inference or any zero-prior experiment here. Dedicated tests added; final suite91 passes."
+}

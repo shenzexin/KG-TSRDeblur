@@ -211,6 +211,29 @@ def test_resume_rejects_changed_loss_or_classifier(tmp_path):
         validate_resume(old, args, {"classifier": "old"}, {"classifier": "new"})
 
 
+@pytest.mark.parametrize("damage", ["ahead_log", "missing_best", "wrong_best"])
+def test_resume_rejects_incomplete_run_transaction(tmp_path, damage):
+    from kg_tsrdeblur.training_state import validate_resume_folder
+
+    path = tmp_path / "latest.pt"
+    checkpoint = dict(step=2, best_psnr=30.0)
+    log = tmp_path / "validation.jsonl"
+    log.write_text(
+        json.dumps(dict(step=0, psnr=29.0)) + "\n" + json.dumps(dict(step=2, psnr=30.0)) + "\n"
+    )
+    torch.save(checkpoint, tmp_path / "best_psnr.pt")
+    validate_resume_folder(path, checkpoint)
+    if damage == "ahead_log":
+        with log.open("a") as f:
+            f.write(json.dumps(dict(step=4, psnr=31.0)) + "\n")
+    elif damage == "missing_best":
+        (tmp_path / "best_psnr.pt").unlink()
+    else:
+        torch.save(dict(step=2, best_psnr=31.0), tmp_path / "best_psnr.pt")
+    with pytest.raises(ValueError, match="Resume"):
+        validate_resume_folder(path, checkpoint)
+
+
 @pytest.mark.parametrize("balance", [False, True])
 def test_actual_training_resume_matches_uninterrupted(tmp_path, monkeypatch, balance):
     from kg_tsrdeblur.train import main
@@ -251,9 +274,7 @@ def test_actual_training_resume_matches_uninterrupted(tmp_path, monkeypatch, bal
     main()
     interrupted = torch.load(part / "latest.pt", weights_only=True)
     assert interrupted["step"] == 2 and interrupted["runtime_state"]["sampler"]["cursor"] == 4
-    monkeypatch.setattr(
-        sys, "argv", base + ["--output", str(part), "--resume", str(part / "latest.pt")]
-    )
+    monkeypatch.setattr(sys, "argv", base + ["--resume", str(part / "latest.pt")])
     main()
     a, b = [torch.load(p / "latest.pt", weights_only=True) for p in [full, part]]
     assert a["step"] == b["step"] == 6
@@ -324,3 +345,64 @@ def test_nonfinite_gradient_does_not_overwrite_initial_checkpoint(tmp_path, monk
     saved = torch.load(output / "latest.pt", weights_only=True)
     assert saved["step"] == 0
     assert all(torch.isfinite(v).all() for v in saved["model"].values())
+
+
+def test_new_training_does_not_inherit_deployment_zero_policy(tmp_path, monkeypatch):
+    from kg_tsrdeblur.train import main
+
+    train, val = fixture_manifests(tmp_path)
+    for path in [train, val]:
+        rows = [json.loads(s) for s in path.read_text().splitlines()]
+        for row in rows:
+            row.update(
+                reliability=0.8, descriptor=[0.1] * 16, sequence_id=row["source_id"] + "_seq"
+            )
+        path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    cfg = ModelConfig(
+        width=4,
+        encoder_depths=(0, 0),
+        decoder_depths=(0, 0),
+        transformer_blocks=0,
+        refinement_channels=2,
+    )
+    model = KGTSRDeblur(cfg)
+    initial = tmp_path / "inference.pt"
+    torch.save(
+        dict(
+            kind="restorer",
+            model_config=asdict(cfg),
+            model=model.state_dict(),
+            inference_policy=dict(zero_reliability=True),
+        ),
+        initial,
+    )
+    output = tmp_path / "output"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "train",
+            "--manifest",
+            str(train),
+            "--val-manifest",
+            str(val),
+            "--init-checkpoint",
+            str(initial),
+            "--steps",
+            "1",
+            "--batch-size",
+            "2",
+            "--validate-every",
+            "1",
+            "--device",
+            "cpu",
+            "--output",
+            str(output),
+        ],
+    )
+    main()
+    final = torch.load(output / "latest.pt", weights_only=True)
+    assert final["runtime_state"]["training_zero_reliability"] is False
+    assert not torch.equal(
+        final["model"]["motion.encoder.0.weight"], model.state_dict()["motion.encoder.0.weight"]
+    )

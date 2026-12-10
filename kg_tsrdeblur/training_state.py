@@ -176,3 +176,32 @@ def validate_resume(saved_args, args, saved_signature, signature):
         raise ValueError(
             "Resume training/validation data or classifier bytes changed. Use --init-checkpoint for a new experiment."
         )
+
+
+def validate_resume_folder(path, checkpoint):
+    """Fail closed for incomplete run transactions instead of mixing log histories."""
+    path = Path(path).resolve()
+    if path.name != "latest.pt":
+        raise ValueError(
+            "Exact resume requires latest.pt in its complete run folder; use --init-checkpoint to fork"
+        )
+    log = path.parent / "validation.jsonl"
+    best = path.parent / "best_psnr.pt"
+    if not log.is_file() or not best.is_file():
+        raise ValueError("Resume requires the complete validation log and best checkpoint")
+    rows = [json.loads(s) for s in log.read_text(encoding="utf-8").splitlines() if s.strip()]
+    steps = [r["step"] for r in rows]
+    if not steps or steps != sorted(set(steps)) or steps[-1] != checkpoint["step"]:
+        raise ValueError(
+            "Resume validation log does not match latest checkpoint; preserve the inconsistent folder and start a new experiment"
+        )
+    expected = checkpoint["best_psnr"]
+    if (
+        not np.isfinite(expected)
+        or any(not np.isfinite(r["psnr"]) for r in rows)
+        or max(r["psnr"] for r in rows) != expected
+    ):
+        raise ValueError("Resume best score does not match validation history")
+    saved_best = torch.load(best, map_location="cpu", weights_only=True)
+    if saved_best["step"] > checkpoint["step"] or saved_best["best_psnr"] != expected:
+        raise ValueError("Resume best checkpoint does not match latest checkpoint")

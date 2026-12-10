@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from tools.evaluate_cure_extension import aggregate
 
 
 def write_csv(path, rows):
@@ -70,6 +71,23 @@ def main():
                 )
             )
         result = json.loads((root / "results.json").read_text())
+        records = {
+            split: {
+                method: [
+                    json.loads(s)
+                    for s in (root / f"{split}_{method}.jsonl").read_text().splitlines()
+                ]
+                for method in methods
+            }
+            for split, methods in result.items()
+        }
+        records["full_official_test"] = {
+            method: records["previously_inspected"][method] + records["reserved_01_04"][method]
+            for method in result["previously_inspected"]
+        }
+        result["full_official_test"] = {
+            method: aggregate(rows) for method, rows in records["full_official_test"].items()
+        }
         for split, methods in result.items():
             for method, domains in methods.items():
                 for domain, m in domains.items():
@@ -90,10 +108,8 @@ def main():
                         )
                     )
             # Old R0 remains a frozen reference. Never choose a new default on test.
-            base = [json.loads(s) for s in (root / f"{split}_input.jsonl").read_text().splitlines()]
-            reference = [
-                json.loads(s) for s in (root / f"{split}_old_r0.jsonl").read_text().splitlines()
-            ]
+            base = records[split]["input"]
+            reference = records[split]["old_r0"]
             for domain in ["real", "unreal"]:
                 groups = {}
                 for row, b in zip(reference, base, strict=True):

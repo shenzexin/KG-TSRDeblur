@@ -1,0 +1,12 @@
+{
+  "r0_seed42": {
+    "samples": 181,
+    "all_three_classifier_predictions_unchanged": true,
+    "maximum_psnr_difference_db": 0.0
+  },
+  "guided": {
+    "samples": 181,
+    "all_three_classifier_predictions_unchanged": true,
+    "maximum_psnr_difference_db": 0.0
+  }
+}

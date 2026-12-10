@@ -1,0 +1,42 @@
+{
+  "uniform/reconstruction": {
+    "real": {
+      "psnr_db": 21.578865234896266,
+      "top1_seed42_percent": 75.77639751552795
+    },
+    "unreal": {
+      "psnr_db": 26.00938525440557,
+      "top1_seed42_percent": 96.06211869107044
+    }
+  },
+  "uniform/recognition": {
+    "real": {
+      "psnr_db": 22.474029384044385,
+      "top1_seed42_percent": 76.50103519668737
+    },
+    "unreal": {
+      "psnr_db": 24.842269474839878,
+      "top1_seed42_percent": 95.45202440377149
+    }
+  },
+  "balanced/reconstruction": {
+    "real": {
+      "psnr_db": 21.259219703713807,
+      "top1_seed42_percent": 76.08695652173913
+    },
+    "unreal": {
+      "psnr_db": 25.87595418156747,
+      "top1_seed42_percent": 95.67387687188021
+    }
+  },
+  "balanced/recognition": {
+    "real": {
+      "psnr_db": 22.30099638451207,
+      "top1_seed42_percent": 75.05175983436853
+    },
+    "unreal": {
+      "psnr_db": 24.61503015434616,
+      "top1_seed42_percent": 94.62007764836385
+    }
+  }
+}
