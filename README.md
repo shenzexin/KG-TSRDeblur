@@ -1,6 +1,8 @@
 # KG-TSRDeblur
 
-PyTorch implementation of the framework described in **KG-TSRDeblur: Kalman-Guided Lightweight Transformer for Traffic Sign Motion Deblurring and Recognition in Autonomous Driving**.
+Public method-reference implementation of the framework described in **KG-TSRDeblur: Kalman-Guided Lightweight Transformer for Traffic Sign Motion Deblurring and Recognition in Autonomous Driving**.
+
+This is not the original author implementation or a verified reproduction of the manuscript tables. See the [equation/configuration audit](docs/PAPER_CORRESPONDENCE_ZH.md) for verified correspondence and unresolved differences.
 
 Architecture, training and tracking settings are configurable. See [IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for equation mappings and the settings used by this implementation.
 
@@ -88,7 +90,7 @@ The smoke test generates geometric fixtures and checks classifier training, both
 
 ## Train with real data
 
-Training and benchmarking use the complexity-aligned configuration by default. Use `configs/paper_reference.json` for the original compact reference architecture. See [model complexity and checkpoint compatibility](docs/PAPER_PROTOCOL.md#default-model-configuration).
+Training and benchmarking default to the documented compact reference (848,613 parameters). `configs/compact_reference.json` selects it explicitly; the old `paper_reference.json` is a compatibility alias. The optional `parameter_matched_9p1m.json` was fitted to aggregate complexity numbers and is **not evidence of the original manuscript architecture**. See [configuration provenance](docs/PAPER_PROTOCOL.md#default-model-configuration).
 
 Obtain data separately and prepare train/validation/test JSONL manifests as described in [DATA.md](docs/DATA.md). All examples below run from the repository root. The classifier and restoration commands reject shared source/group identifiers, hashes, image paths or sequence IDs across training and validation manifests.
 
@@ -97,7 +99,7 @@ Obtain data separately and prepare train/validation/test JSONL manifests as desc
 python -m kg_tsrdeblur.train_classifier --manifest data/train.jsonl --val-manifest data/val.jsonl --classes 20 --epochs 100 --batch-size 64 --device cuda --output runs/classifier
 
 # 2. Reconstruction initialization: 100,000 iterations, lr=2e-4.
-python -m kg_tsrdeblur.train --manifest data/train.jsonl --val-manifest data/val.jsonl --config configs/parameter_matched_9p1m.json --stage init --device cuda --output runs/init
+python -m kg_tsrdeblur.train --manifest data/train.jsonl --val-manifest data/val.jsonl --config configs/compact_reference.json --stage init --device cuda --output runs/init
 
 # 3. Recognition-oriented optimization: 50,000 iterations, lr=1e-4.
 python -m kg_tsrdeblur.train --manifest data/train.jsonl --val-manifest data/val.jsonl --stage joint --init-checkpoint runs/init/best_psnr.pt --classifier runs/classifier/best.pt --device cuda --output runs/joint
@@ -108,7 +110,7 @@ python -m kg_tsrdeblur.evaluate --manifest data/test.jsonl --checkpoint runs/joi
 
 Repeat experiments with seeds **42, 43 and 44** (`--seed`) and preserve split files, configuration files, class mappings, environment and logs. `best_psnr.pt` is selected by validation PSNR. For recognition-focused model selection, define the checkpoint selection protocol on validation data before testing.
 
-Resume a stage with `--resume runs/init/latest.pt --stage init`, the same data and total `--steps`. Optimizer, schedule and best validation PSNR are restored; data-loader/RNG position is not restored, so resumption is not bitwise identical to an uninterrupted run.
+New checkpoints support strict continuation with `--resume runs/init/latest.pt --stage init`, the same data, classifier, training arguments and total `--steps`, and `--workers 0`. Consumed batches, RNG, optimizer, scheduler, scaler, validation best and early-stop state are restored. Manifest bytes, referenced image bytes and classifier bytes are checked. CPU regression verifies exact equality against uninterrupted training; CUDA bitwise equality is not guaranteed across devices, kernels or software versions. Legacy checkpoints without this state must use `--init-checkpoint` to start an explicitly new experiment. An orderly interruption can use `--stop-after-step` at a scheduled validation step while preserving the total cosine horizon. A new run refuses an occupied training output folder. Initialization is evaluated and retained as a valid checkpoint candidate.
 
 ## Inference
 

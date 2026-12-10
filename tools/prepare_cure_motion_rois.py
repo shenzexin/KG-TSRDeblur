@@ -13,6 +13,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--input", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--source-ids",
+        nargs="+",
+        help="Optional explicit source-ID subset, e.g. 02_41; record the subset in protocol",
+    )
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
     # Fixed before model fitting; official test sources are never validation candidates.
@@ -36,6 +41,7 @@ def main():
             "Single seed exploratory run",
         ],
     )
+    protocol["requested_source_ids"] = sorted(a.source_ids) if a.source_ids else None
     (a.output / "protocol.json").write_text(json.dumps(protocol, indent=2))
     handles = {
         s: (a.output / (s + ".jsonl")).open("w", encoding="utf-8") for s in ["train", "val", "test"]
@@ -47,6 +53,8 @@ def main():
     try:
         for video in sorted(a.input.glob("0[12]_??_00_00_00.mp4")):
             base = video.stem[:5]
+            if a.source_ids and base not in a.source_ids:
+                continue
             kind, num = map(int, base.split("_"))
             label = a.input / (base + ".txt")
             if not label.exists():
@@ -139,6 +147,10 @@ def main():
                     height=height,
                 )
             )
+            # A completed source must have durable rows before being announced.
+            for handle in handles.values():
+                handle.flush()
+            (a.output / "inventory.json").write_text(json.dumps(inventory, indent=2))
             print(json.dumps(inventory[-1]), flush=True)
     finally:
         for f in handles.values():
