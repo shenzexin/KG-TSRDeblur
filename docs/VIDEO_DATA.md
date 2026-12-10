@@ -1,5 +1,7 @@
 # Video data and confirmatory evaluation
 
+Access update: the [challenge-free base collection](../experiments/cure_base_acquisition/README.md) now contains all98 base videos and matching annotations. The [four-source frozen evaluation](../experiments/cure_fresh_holdout/README.md) resolved the previous HTTP403 blocker through an authenticated browser. Archived403 records describe the earlier stage. Preparation scans available files, so adding sources creates a different manifest; reproduce a historical subset using its recorded source inventory. The fresh benchmark wrapper instead copies exactly four hash-locked sources and checks published weight hashes.
+
 The initial local pilot used static images. The later [CURE-TSD extension](CURE_EXTENSION.md) executes video-derived synthetic exposure, detector/classifier training, causal guidance and matched controls. These exploratory results do not establish natural-blur performance or reproduce the manuscript tables.
 
 ## Candidate datasets and access

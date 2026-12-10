@@ -1,0 +1,13 @@
+{
+  "hash_locked_full_workflow_replay": true,
+  "roi_metrics_exact": true,
+  "pipeline_metrics_exact": true,
+  "source_bootstrap_exact": true,
+  "roi_samples": 181,
+  "source_count": 4,
+  "no_model_fitting": true,
+  "previous_source_ids_disjoint": true,
+  "software_tests": 61,
+  "decoded_frames": 1200,
+  "decode_warning_sources": []
+}

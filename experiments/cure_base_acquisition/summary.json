@@ -1,0 +1,13 @@
+{
+  "video_files": 98,
+  "annotation_files": 98,
+  "decoded_frames": 29400,
+  "official_train": 68,
+  "official_test": 30,
+  "video_bytes": 4414411784,
+  "clean_decodes": 97,
+  "warning_sources": [
+    "02_40"
+  ],
+  "scope": "All98 challenge-free base videos and98 annotations; not full5733 challenge variants. Models in existing reports were not retrained on newly acquired sources."
+}

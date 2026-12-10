@@ -1,0 +1,14 @@
+{
+  "old10": {
+    "samples": 181,
+    "positive": 14,
+    "above005": 14,
+    "mean_reliability": 0.03219963797930439
+  },
+  "new30": {
+    "samples": 181,
+    "positive": 12,
+    "above005": 11,
+    "mean_reliability": 0.02973661055434582
+  }
+}
