@@ -1,0 +1,74 @@
+输入质量与恢复强度控制实验
+
+只使用训练源拟合、验证源选模，本轮未读取旧测试集。
+两个固定恢复器；每个比较0/0.25/0.5/0.75/1固定强度及训练源拟合的自适应强度。
+自适应强度仅读取输入/输出图像统计量、冻结分类器置信度及因果可靠性；不读取参考帧、GT标签或域ID。
+训练目标可使用训练参考/类别，岭系数在训练源3折中选择；冻结恢复器已在这些训练源上训练，不是完整嵌套重训。
+
+验证结果（主分类器42；真实/虚拟来源分别计分）：
+r0_fixed_0 real: PSNR=27.3392, Top1=76.923%
+r0_fixed_0 unreal: PSNR=24.8599, Top1=94.676%
+r0_fixed_0.25 real: PSNR=27.1030, Top1=77.436%
+r0_fixed_0.25 unreal: PSNR=25.2194, Top1=94.509%
+r0_fixed_0.5 real: PSNR=26.5571, Top1=77.949%
+r0_fixed_0.5 unreal: PSNR=25.5098, Top1=95.341%
+r0_fixed_0.75 real: PSNR=25.9897, Top1=77.949%
+r0_fixed_0.75 unreal: PSNR=25.7044, Top1=95.341%
+r0_fixed_1 real: PSNR=25.4472, Top1=78.462%
+r0_fixed_1 unreal: PSNR=25.7795, Top1=96.007%
+r0_adaptive real: PSNR=26.0667, Top1=77.949%
+r0_adaptive unreal: PSNR=25.7632, Top1=95.507%
+guided_fixed_0 real: PSNR=27.3392, Top1=76.923%
+guided_fixed_0 unreal: PSNR=24.8599, Top1=94.676%
+guided_fixed_0.25 real: PSNR=26.6645, Top1=77.949%
+guided_fixed_0.25 unreal: PSNR=25.2521, Top1=94.676%
+guided_fixed_0.5 real: PSNR=25.6599, Top1=76.923%
+guided_fixed_0.5 unreal: PSNR=25.5351, Top1=95.008%
+guided_fixed_0.75 real: PSNR=24.7777, Top1=77.436%
+guided_fixed_0.75 unreal: PSNR=25.6824, Top1=95.507%
+guided_fixed_1 real: PSNR=23.9944, Top1=77.949%
+guided_fixed_1 unreal: PSNR=25.6791, Top1=96.007%
+guided_adaptive real: PSNR=24.9169, Top1=77.436%
+guided_adaptive unreal: PSNR=25.7288, Top1=95.507%
+
+选模结果：r0_fixed_0
+只有alpha=0（不恢复）通过两个域PSNR不退化超过0.1dB、Top1不下降的预设规则。
+不能据此声称自适应控制、Kalman指导或端到端识别已获得稳定收益。
+
+分层诊断：按输入相对参考PSNR <20/20—30/>=30dB分组。分组使用GT，仅为验证后诊断，不能当作部署选择器。
+r0_fixed_0.5 real input_PSNR_lt20: N=55, sources=3, PSNR差=+0.3094dB, Top1差=+5.455百分点
+r0_fixed_0.5 real input_PSNR_20to30: N=71, sources=3, PSNR差=+0.1761dB, Top1差=-1.408百分点
+r0_fixed_0.5 real input_PSNR_ge30: N=69, sources=2, PSNR差=-2.6382dB, Top1差=+0.000百分点
+r0_fixed_0.5 unreal input_PSNR_lt20: N=119, sources=5, PSNR差=+0.7110dB, Top1差=+0.000百分点
+r0_fixed_0.5 unreal input_PSNR_20to30: N=364, sources=5, PSNR差=+0.6774dB, Top1差=+1.099百分点
+r0_fixed_0.5 unreal input_PSNR_ge30: N=118, sources=5, PSNR差=+0.5032dB, Top1差=+0.000百分点
+r0_fixed_1 real input_PSNR_lt20: N=55, sources=3, PSNR差=+0.4686dB, Top1差=+5.455百分点
+r0_fixed_1 real input_PSNR_20to30: N=71, sources=3, PSNR差=+0.0965dB, Top1差=+0.000百分点
+r0_fixed_1 real input_PSNR_ge30: N=69, sources=2, PSNR差=-5.8198dB, Top1差=+0.000百分点
+r0_fixed_1 unreal input_PSNR_lt20: N=119, sources=5, PSNR差=+1.1534dB, Top1差=+1.681百分点
+r0_fixed_1 unreal input_PSNR_20to30: N=364, sources=5, PSNR差=+1.0323dB, Top1差=+1.648百分点
+r0_fixed_1 unreal input_PSNR_ge30: N=118, sources=5, PSNR差=+0.3360dB, Top1差=+0.000百分点
+r0_adaptive real input_PSNR_lt20: N=55, sources=3, PSNR差=+0.4289dB, Top1差=+5.455百分点
+r0_adaptive real input_PSNR_20to30: N=71, sources=3, PSNR差=+0.1669dB, Top1差=-1.408百分点
+r0_adaptive real input_PSNR_ge30: N=69, sources=2, PSNR差=-4.1099dB, Top1差=+0.000百分点
+r0_adaptive unreal input_PSNR_lt20: N=119, sources=5, PSNR差=+1.1036dB, Top1差=+0.000百分点
+r0_adaptive unreal input_PSNR_20to30: N=364, sources=5, PSNR差=+0.9719dB, Top1差=+1.374百分点
+r0_adaptive unreal input_PSNR_ge30: N=118, sources=5, PSNR差=+0.4898dB, Top1差=+0.000百分点
+guided_fixed_1 real input_PSNR_lt20: N=55, sources=3, PSNR差=+0.4670dB, Top1差=+5.455百分点
+guided_fixed_1 real input_PSNR_20to30: N=71, sources=3, PSNR差=-0.2486dB, Top1差=-1.408百分点
+guided_fixed_1 real input_PSNR_ge30: N=69, sources=2, PSNR差=-9.5693dB, Top1差=+0.000百分点
+guided_fixed_1 unreal input_PSNR_lt20: N=119, sources=5, PSNR差=+1.1576dB, Top1差=+1.681百分点
+guided_fixed_1 unreal input_PSNR_20to30: N=364, sources=5, PSNR差=+0.9963dB, Top1差=+1.374百分点
+guided_fixed_1 unreal input_PSNR_ge30: N=118, sources=5, PSNR差=-0.0682dB, Top1差=+0.847百分点
+guided_adaptive real input_PSNR_lt20: N=55, sources=3, PSNR差=+0.4462dB, Top1差=+3.636百分点
+guided_adaptive real input_PSNR_20to30: N=71, sources=3, PSNR差=-0.0098dB, Top1差=-1.408百分点
+guided_adaptive real input_PSNR_ge30: N=69, sources=2, PSNR差=-7.1913dB, Top1差=+0.000百分点
+guided_adaptive unreal input_PSNR_lt20: N=119, sources=5, PSNR差=+1.0991dB, Top1差=+0.840百分点
+guided_adaptive unreal input_PSNR_20to30: N=364, sources=5, PSNR差=+0.9635dB, Top1差=+1.099百分点
+guided_adaptive unreal input_PSNR_ge30: N=118, sources=5, PSNR差=+0.3450dB, Top1差=+0.000百分点
+
+独立证据缺口：尝试获取尚未评估的01_05/01_06/01_07/01_08视频和标注，官方接口均返回403；浏览器中没有现成登录会话。未假装已完成新来源评估。
+官方视频来源/划分：https://github.com/olivesgatech/CURE-TSD
+当前证据支持记录有正负结果的可复现实验；不支持原稿强结论。需要可访问的新来源与标注、对齐的原稿架构及独立等预算基线，才能继续检验泛化声明。
+前一轮恒等约束模型只有各1个验证样本的识别增益，仍为单种子探索，不作为确认性结论。
+本轮所有候选与负结果完整保留；不替换已发布默认权重。

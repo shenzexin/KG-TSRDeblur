@@ -1,0 +1,17 @@
+{
+  "scope": "Validation-only exploratory identity-preservation pilot; no test evaluation",
+  "arms": [
+    "zero_blur",
+    "zero_identity",
+    "guided_identity"
+  ],
+  "steps_per_arm": 500,
+  "seed": 42,
+  "lr": 0.0001,
+  "batch_size": 8,
+  "validation_every": 250,
+  "identity_fraction": 0.5,
+  "initial": "shared guidable_initial.pt",
+  "selection": "retain input unless both domains PSNR >= input-0.1dB and primary Top1 >= input; eligible candidates ranked by mean domain Top1, then mean domain PSNR; validation only",
+  "limitation": "Identity arms receive half as many degraded examples at fixed optimizer budget; not equal degraded-data exposure; single seed pilot"
+}

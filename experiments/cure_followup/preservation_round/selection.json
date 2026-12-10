@@ -1,0 +1,20 @@
+{
+  "zero_blur": {
+    "eligible_steps": [],
+    "selected": "input"
+  },
+  "zero_identity": {
+    "eligible_steps": [
+      "250",
+      "500"
+    ],
+    "selected": "500"
+  },
+  "guided_identity": {
+    "eligible_steps": [
+      "250",
+      "500"
+    ],
+    "selected": "250"
+  }
+}

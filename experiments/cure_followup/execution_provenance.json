@@ -1,0 +1,9 @@
+{
+  "executed_local_scripts_sha256": {
+    "run_quality_gate.py": "139ba7ed8d538f56d54edc72e6b7e6586382262d8761185dda88385ebd3c7aa3",
+    "run_cure_preservation.py": "abac1f1acb1e4b8e5cb4a6be47c966b89d4f7b579298263268221aa369e26586",
+    "audit_cure_content.py": "b099868e2249dc5cc3745392d8d1e1742fdb12b286db4d093d6d1caa299de425"
+  },
+  "public_wrappers": "Same experiment calculations with explicit root/output arguments; formatting only; fresh output required",
+  "scope": "Validation-only follow-up, no old test read, fresh holdout unavailable403"
+}
