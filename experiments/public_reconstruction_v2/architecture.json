@@ -1,0 +1,66 @@
+{
+  "kind": "New fully specified method reference, not original9.1M recovery",
+  "parameters": 848613,
+  "config": {
+    "width": 32,
+    "encoder_depths": [
+      2,
+      2
+    ],
+    "decoder_depths": [
+      2,
+      2
+    ],
+    "transformer_blocks": 4,
+    "heads": 4,
+    "window": 8,
+    "motion_dim": 32,
+    "refinement_channels": 16,
+    "image_only": false,
+    "spatial_only": false,
+    "conv_bottleneck": false,
+    "bottleneck_width": null,
+    "motion_hidden_width": null
+  },
+  "stages": [
+    [
+      "stem",
+      32,
+      128,
+      128
+    ],
+    [
+      "encoder1",
+      32,
+      128,
+      128
+    ],
+    [
+      "encoder2",
+      64,
+      64,
+      64
+    ],
+    [
+      "bottleneck",
+      128,
+      32,
+      32
+    ],
+    [
+      "decoder1",
+      64,
+      64,
+      64
+    ],
+    [
+      "decoder2",
+      32,
+      128,
+      128
+    ]
+  ],
+  "macs_reference": 1783719424,
+  "mac_scope": "Conv/Linear/QK-AV only, excludes FFT and elementwise",
+  "initialization": "Shared static pretraining, last motion-correction projection zero in both matched arms"
+}

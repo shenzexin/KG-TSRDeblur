@@ -1,0 +1,7 @@
+run,attempted_steps,successful_updates,amp_skipped,attempted_examples,selected_step,selected_successful_updates
+zero_42,800,798,2,6400,800,798
+guided_42,800,797,3,6400,400,398
+zero_43,800,798,2,6400,800,798
+guided_43,800,797,3,6400,800,797
+zero_44,800,798,2,6400,800,798
+guided_44,800,797,3,6400,800,797

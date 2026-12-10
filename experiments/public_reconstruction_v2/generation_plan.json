@@ -1,0 +1,24 @@
+{
+  "scope": "New public reconstruction, synthetic20-class ROI video; not120 captured private sequences or recovered author mapping",
+  "source_split": "Preserve supplied local YOLO partitions, not claimed verified official TT100K split",
+  "frames": 12,
+  "fps": 30,
+  "canvas": 256,
+  "primary_sign_max_side": 64,
+  "exposure": 0.8,
+  "exposure_samples": 9,
+  "profiles": [
+    {
+      "speed": 8,
+      "acceleration": 0
+    },
+    {
+      "speed": 12,
+      "acceleration": 1.2
+    }
+  ],
+  "selection": "8/3/3 unique images per category in train/val/test, rare categories allocated first; hash order, no model scoring",
+  "minimum_native_side": 12,
+  "gt_use": "Crop and label only; detector observations must be predicted separately on degraded pixels",
+  "reference": "Original JPEG and affine midpoint are sharp proxies, not certified sharp camera exposures"
+}

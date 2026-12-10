@@ -1,0 +1,16 @@
+{
+  "python": "3.12.8 (tags/v3.12.8:2dc476b, Dec  3 2024, 19:30:04) [MSC v.1942 64 bit (AMD64)]",
+  "packages": {
+    "torch": "2.7.1+cu126",
+    "torchvision": "0.22.1+cu126",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.14.0.94",
+    "ultralytics": "8.4.231",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2"
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "frozen_selection_commit": "8270ba7acd0cb10f960b0d2f68fdd5217051aa75"
+}

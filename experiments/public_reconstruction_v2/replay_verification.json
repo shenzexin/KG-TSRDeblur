@@ -1,0 +1,6 @@
+{
+  "png_files_exact": 20160,
+  "source_choices_exact": true,
+  "roi_records_exact": true,
+  "scope": "Full280-source regeneration from public source manifest in measured environment; no inference or training"
+}

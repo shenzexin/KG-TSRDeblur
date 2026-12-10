@@ -1,0 +1,58 @@
+{
+  "detector.pt": {
+    "sha256": "bb5127a4f1e6ee675caa64254d7d77c79260def5d6fc241a1127ed3958754398",
+    "bytes": 6523486,
+    "kind": "Ultralytics trusted checkpoint",
+    "selection": "Validation only; never selected on test",
+    "training": "10 additional completed epochs from published2-epoch detector; selected by validation mAP",
+    "raw_training_checkpoint_sha256": "80b664ec93a829aedbf92ef4978c71b1dc9a9c738472a018e640c8dbcfdfed61"
+  },
+  "guided_42.pt": {
+    "sha256": "da5a495528bc19e364dafb17a4c1f71d3139fde5bb3b5dc7236a51203fa03842",
+    "bytes": 3478987,
+    "kind": "weights-only compact restorer",
+    "selection": "Validation only; never selected on test"
+  },
+  "guided_43.pt": {
+    "sha256": "0f55d3e7cbe800ff673210a9288ca436d24a0052af2b54b6a1169a28b632ea44",
+    "bytes": 3478987,
+    "kind": "weights-only compact restorer",
+    "selection": "Validation only; never selected on test"
+  },
+  "guided_44.pt": {
+    "sha256": "df09986dc926e4dd0765bca1f2b3fe6e65dc0dda1b39a65459d25a9d18f219cc",
+    "bytes": 3478987,
+    "kind": "weights-only compact restorer",
+    "selection": "Validation only; never selected on test"
+  },
+  "zero_42.pt": {
+    "sha256": "0080ffe7319ba6195332338d5d0a58dbe41c540aa15eedf7470adb8c0bd3928a",
+    "bytes": 3477911,
+    "kind": "weights-only compact restorer",
+    "selection": "Validation only; never selected on test"
+  },
+  "zero_43.pt": {
+    "sha256": "e092152fcead9a2db25e0d39d6ecf24db2e235f929e42dfba66657b5700b2da1",
+    "bytes": 3477911,
+    "kind": "weights-only compact restorer",
+    "selection": "Validation only; never selected on test"
+  },
+  "zero_44.pt": {
+    "sha256": "940c975bc398b6fd3d7b33e39c3233bf6b3bbc0cd5d10e097db401f6003c7b0b",
+    "bytes": 3477911,
+    "kind": "weights-only compact restorer",
+    "selection": "Validation only; never selected on test"
+  },
+  "../../../weights/classifier.pt": {
+    "sha256": "c2189d97eb31a129ecca67152031fa99b47622a7fcabe050791b47032af9fbaa",
+    "role": "Frozen existing reference dependency, not newly trained here"
+  },
+  "../../../weights/reconstruction.pt": {
+    "sha256": "9f003bc7a384221c23b4833ae83693c2f392d6adf8a969d870d0b935a33e614a",
+    "role": "Frozen existing reference dependency, not newly trained here"
+  },
+  "../../../weights/detector.pt": {
+    "sha256": "18a2f915db73ad63f08687afff1568d5eb854c3b5d2ea1eafd714a6e544d555f",
+    "role": "Frozen existing reference dependency, not newly trained here"
+  }
+}

@@ -1,0 +1,21 @@
+class_id,category_code,static_label,synthetic_video_label,english_identifier
+0,pn,0,0,TT100K category pn
+1,pne,1,1,TT100K category pne
+2,i5,2,2,TT100K category i5
+3,p11,3,3,TT100K category p11
+4,pl40,4,4,TT100K category pl40
+5,pl50,5,5,TT100K category pl50
+6,pl80,6,6,TT100K category pl80
+7,pl60,7,7,TT100K category pl60
+8,p26,8,8,TT100K category p26
+9,i4,9,9,TT100K category i4
+10,pl100,10,10,TT100K category pl100
+11,pl30,11,11,TT100K category pl30
+12,pl5,12,12,TT100K category pl5
+13,il60,13,13,TT100K category il60
+14,i2,14,14,TT100K category i2
+15,p5,15,15,TT100K category p5
+16,i2r,16,16,TT100K category i2r
+17,w57,17,17,TT100K category w57
+18,p10,18,18,TT100K category p10
+19,p13,19,19,TT100K category p13

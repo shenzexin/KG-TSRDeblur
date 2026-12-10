@@ -1,0 +1,11 @@
+{
+  "stable_recognition_gain": false,
+  "motion_use_positive": false,
+  "all_seed_top1_deltas": [
+    -0.000694444444444442,
+    -0.00347222222222221,
+    0.001388888888888884
+  ],
+  "scope": "Controlled synthetic public benchmark only; no real-driving universal claim",
+  "test_used_for_selection": false
+}

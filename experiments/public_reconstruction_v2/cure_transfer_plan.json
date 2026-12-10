@@ -1,0 +1,19 @@
+{
+  "scope": "Frozen primary42 transfer of selected new restorers to independent CURE14 labels; no CURE tuning",
+  "methods": [
+    "input",
+    "motion20_zero42",
+    "motion20_guided42_native",
+    "motion20_guided42_same_zero"
+  ],
+  "sources": 30,
+  "samples": 2250,
+  "classifiers": [
+    42,
+    43,
+    44
+  ],
+  "guidance": "Previously fixed14-class10-epoch detector,0.25 threshold,causal tracker",
+  "selection": "Use motion20 validation-selected weights unchanged",
+  "test_status": "Previously inspected CURE test sources; exploratory transfer, not untouched confirmation"
+}

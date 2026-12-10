@@ -1,0 +1,6 @@
+{
+  "epochs": 10,
+  "selection": "validation mAP",
+  "test_used": false,
+  "initial_training": "Published two-epoch20-class detector; new10 epochs are additional"
+}
