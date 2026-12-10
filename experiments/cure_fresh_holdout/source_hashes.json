@@ -1,0 +1,58 @@
+[
+  {
+    "file": "01_05_00_00_00.mp4",
+    "bytes": 46884273,
+    "sha256": "a2c524bb7f8aa8d6ca784447dd373bfdf26da4002b99a305b5c3b5e3181af9be",
+    "official_source": "IEEE DataPort dataset1740 via authenticated browser download",
+    "download_verified": true
+  },
+  {
+    "file": "01_05.txt",
+    "bytes": 7217,
+    "sha256": "d6bdd958a76621747607c87402c6c4f2996b2458e84f1494ca7979c479a31f25",
+    "official_source": "IEEE DataPort dataset1740 via authenticated browser download",
+    "download_verified": true
+  },
+  {
+    "file": "01_06_00_00_00.mp4",
+    "bytes": 44560116,
+    "sha256": "68da7d2cf4a69e73964fb18a801c25da7b84263dcf386a0904f209aaf9958680",
+    "official_source": "IEEE DataPort dataset1740 via authenticated browser download",
+    "download_verified": true
+  },
+  {
+    "file": "01_06.txt",
+    "bytes": 11210,
+    "sha256": "e15df1a555e10ecb868b90388d5ff39761a64694740d1c26dcf74a450269fba4",
+    "official_source": "IEEE DataPort dataset1740 via authenticated browser download",
+    "download_verified": true
+  },
+  {
+    "file": "01_07_00_00_00.mp4",
+    "bytes": 46251139,
+    "sha256": "1ee0b099ce1594835c8042270deb9bc28ee75fa67837030ce00352a47abfe9c8",
+    "official_source": "IEEE DataPort dataset1740 via authenticated browser download",
+    "download_verified": true
+  },
+  {
+    "file": "01_07.txt",
+    "bytes": 7551,
+    "sha256": "0ca47a8f5872e7f36326a074627a310282af26456ce0e6a3c87d16cc45a8f40a",
+    "official_source": "IEEE DataPort dataset1740 via authenticated browser download",
+    "download_verified": true
+  },
+  {
+    "file": "01_08_00_00_00.mp4",
+    "bytes": 46627913,
+    "sha256": "f0272cd0466003eee8804f0504dbf80eeaeee717282757ce61cc7ebf0506ac89",
+    "official_source": "IEEE DataPort dataset1740 via authenticated browser download",
+    "download_verified": true
+  },
+  {
+    "file": "01_08.txt",
+    "bytes": 10791,
+    "sha256": "b99f9095ac683673ca0911375baa044ab373a608deac5b9730b627efea3450dc",
+    "official_source": "IEEE DataPort dataset1740 via authenticated browser download",
+    "download_verified": true
+  }
+]
