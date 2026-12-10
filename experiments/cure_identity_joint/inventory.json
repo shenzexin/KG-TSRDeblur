@@ -1,0 +1,909 @@
+[
+  {
+    "video": "01_01_00_00_00.mp4",
+    "sha256": "8843e2344a76a97d421f5e053d42f541ea6a603341e6a6346f675a3694c4ed9f",
+    "annotations_sha256": "a8c943fef3f6c95b57c14d7d692329d3a350c589137a4e029c768fa7ab6e8371",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 59
+  },
+  {
+    "video": "01_02_00_00_00.mp4",
+    "sha256": "d5b190774d18b31410f39f126301517a961f32e61a5d55d068634c86c64a6625",
+    "annotations_sha256": "70ae4a7e26bc710e381cbce23094a0c2a302c83baecef43802b13dabcc6c37a6",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 31,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_03_00_00_00.mp4",
+    "sha256": "45985f84da21f3c250c8def0aafa2c1f03f2138298a27a257662180c1c8eaa5d",
+    "annotations_sha256": "012fec71b8da8d4480ccd0704f64c17095c7702f459dc8faafcbf3b192538b5a",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 6
+  },
+  {
+    "video": "01_04_00_00_00.mp4",
+    "sha256": "2efc45ed40087b5c56717eb39d417ba5a810e599375631367ce89bc89bc94f40",
+    "annotations_sha256": "e0ead111d5449cf0fd9d4abcc7e4f5e6ed967b8145eee24386fa0db520ffffcf",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 29,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_05_00_00_00.mp4",
+    "sha256": "a2c524bb7f8aa8d6ca784447dd373bfdf26da4002b99a305b5c3b5e3181af9be",
+    "annotations_sha256": "d6bdd958a76621747607c87402c6c4f2996b2458e84f1494ca7979c479a31f25",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 35,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_06_00_00_00.mp4",
+    "sha256": "68da7d2cf4a69e73964fb18a801c25da7b84263dcf386a0904f209aaf9958680",
+    "annotations_sha256": "e15df1a555e10ecb868b90388d5ff39761a64694740d1c26dcf74a450269fba4",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 57,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_07_00_00_00.mp4",
+    "sha256": "1ee0b099ce1594835c8042270deb9bc28ee75fa67837030ce00352a47abfe9c8",
+    "annotations_sha256": "0ca47a8f5872e7f36326a074627a310282af26456ce0e6a3c87d16cc45a8f40a",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 38,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_08_00_00_00.mp4",
+    "sha256": "f0272cd0466003eee8804f0504dbf80eeaeee717282757ce61cc7ebf0506ac89",
+    "annotations_sha256": "b99f9095ac683673ca0911375baa044ab373a608deac5b9730b627efea3450dc",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 51,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_09_00_00_00.mp4",
+    "sha256": "f25a5cdd8a74e94ff89df5d7fbb46dcd60e45cfba8d5c76d3cc49ecea538ee20",
+    "annotations_sha256": "0a9b6c4a3fbaa4d6baff9c342efe5ef14dfc9f37879ebc1b7cff574aaa036308",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 120,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_10_00_00_00.mp4",
+    "sha256": "507336c4580fca3bf6bd9de258ad21887117e357a1a1fd3ec7b3fae5f3614ac1",
+    "annotations_sha256": "7f69512f1f787dbc885cdf47ceb09c7f5456bcd403053b6f5c74aabfbde73011",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 96,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_11_00_00_00.mp4",
+    "sha256": "2796cd7a9eeeaa597b92ca3db1ba410f5c0bea5e2668b12093aa17fda4fb1109",
+    "annotations_sha256": "ec3ec5828ca27cbdcc0e85c85c2ea0e98e731b606675a8e1e8f4151d8c82a7dc",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 51
+  },
+  {
+    "video": "01_12_00_00_00.mp4",
+    "sha256": "a848e03881ba507cbd15fe59926d77f7cbe5d12c92f18a641f348cf88519895a",
+    "annotations_sha256": "8e02c177081c49759bf072851bff3f6f358c94355243c7f5b4ab21733c69c27b",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 0
+  },
+  {
+    "video": "01_13_00_00_00.mp4",
+    "sha256": "14fd95365d07ecb480989070782291e2f6623e9ec66f6db105c2837e91d9d256",
+    "annotations_sha256": "d9ae2b40a84d602144ff0afb52fa99d2ec79b900db29807988fae794d7c3f9e4",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 0
+  },
+  {
+    "video": "01_14_00_00_00.mp4",
+    "sha256": "9697beb33b039229d96be13f5bd76d4b26fd45f4955a5159e4046cef951cef45",
+    "annotations_sha256": "d9ae2b40a84d602144ff0afb52fa99d2ec79b900db29807988fae794d7c3f9e4",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 0
+  },
+  {
+    "video": "01_15_00_00_00.mp4",
+    "sha256": "7291bc620da07158bb4157001a8d40ce0e9f6f2bd21e2b5d5f6b2d4dc47149b5",
+    "annotations_sha256": "d9ae2b40a84d602144ff0afb52fa99d2ec79b900db29807988fae794d7c3f9e4",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 0
+  },
+  {
+    "video": "01_16_00_00_00.mp4",
+    "sha256": "dbcdfa264df7f1c31918194515011fd86a56a928f63dc61a5dca27a4441c429e",
+    "annotations_sha256": "dfef9b565dae29cb2705863e695c898dbcf2fa100196f7626fa169f43f060b7a",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 3
+  },
+  {
+    "video": "01_17_00_00_00.mp4",
+    "sha256": "e248ba1d6f83806f92ac16fca792358860692a505afe2679d5b6228ddbdfbb18",
+    "annotations_sha256": "50fe6febe4a9df5ae695adf9f8dabef83674eefaaa2407c65b95e7144c890169",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 103
+  },
+  {
+    "video": "01_18_00_00_00.mp4",
+    "sha256": "b0dc5435f4915ff10fb3ab5da71e783316764576e427020ebe205c69700f906d",
+    "annotations_sha256": "768c381e64b1542bbe0eaf50e5c0fa8aadf6fc20b979403acdd79e8ae6a96855",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 11
+  },
+  {
+    "video": "01_19_00_00_00.mp4",
+    "sha256": "2fa64298a447b9eab8eeb51a995ce5add052d3b28bb4451122d01db4080ee083",
+    "annotations_sha256": "90c0e0a44b0b23a821a128d9aa29a790c57d9e3f499a3d42f99a4109c602c0d4",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 11
+  },
+  {
+    "video": "01_20_00_00_00.mp4",
+    "sha256": "95e42d4f7c47b6d1fce6bf9de5a5714c678bec4d28f64ceded4d9aa914ad5fa6",
+    "annotations_sha256": "5a183d4d4e963dd5b241ad31ec97d629c9886bf41f57a004281eb96d486e36f9",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 40
+  },
+  {
+    "video": "01_21_00_00_00.mp4",
+    "sha256": "b6faf7edc00638091e7fefed79838e1c9351afc34ab1222d1204ba5d33fef168",
+    "annotations_sha256": "f1ad8105bf3ebeed9910856631bffc239e0307fa2425fc17267eab70c778b66b",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 182
+  },
+  {
+    "video": "01_22_00_00_00.mp4",
+    "sha256": "1c603fc4a8ced535e43c5122ce732ee765fe490a6b38ce1078a70d33d0c87216",
+    "annotations_sha256": "8373ccb40c5171b99afcaa13a8b179eab5cb4894e3c4765e8f1f8c019a72d9a8",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 97
+  },
+  {
+    "video": "01_23_00_00_00.mp4",
+    "sha256": "410e1868c972cc2b10ada5cbdf36db83680ec5ff5a623d36ed0c88850e614def",
+    "annotations_sha256": "3885c6dd47199a49196e10bbd447e139b069af54444dd18ef3c7a00b03f9dbe1",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 150
+  },
+  {
+    "video": "01_24_00_00_00.mp4",
+    "sha256": "15ed7d25288e25ef674eb14ece5e8275ed4b6978db86c7762a8d4f531018a24c",
+    "annotations_sha256": "04cb8647cd018de06c9f26fc832bb299e0a7f466801f963f07bfa91d51e6bb76",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 49
+  },
+  {
+    "video": "01_25_00_00_00.mp4",
+    "sha256": "8b5b5f8e3a250e1eb056a17e8120160eba3221df94e5541adf443f2cb59b4a68",
+    "annotations_sha256": "08312f6c146a9de1bed0df0d726d416412c7569d1315c778d019c8b364a64e07",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 42
+  },
+  {
+    "video": "01_26_00_00_00.mp4",
+    "sha256": "70b7976d079fa357b7a9640aaa587f1812c4115dfbab26b55ce70ba00dff9c3f",
+    "annotations_sha256": "251d15c2e9913068efabaa96b8c8ea0fc70827bf4e5cf6aafb357bff3cab0819",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 47
+  },
+  {
+    "video": "01_27_00_00_00.mp4",
+    "sha256": "e57bee186eec6f7b2ecdcb4239552f59fe0d2c2aee941e39cdd8755f59b28aeb",
+    "annotations_sha256": "f4f7d6f9001f30607ec7677fe27a018780b7ecf9ef0af186a8a79243eeecb386",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 166
+  },
+  {
+    "video": "01_28_00_00_00.mp4",
+    "sha256": "fe48cbd0b29273f4087902bce205e4e3dceb8f6826605f0f7570d7a6b20a2e95",
+    "annotations_sha256": "340a6e9e0e9fa08f6ff65ef29e65fb799681941fed770c9ce9177f55a2634cd2",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 47
+  },
+  {
+    "video": "01_29_00_00_00.mp4",
+    "sha256": "2048fe9a3373d3b6a6f18597535ce8c3860c39f462afd04fc01c825c8358074c",
+    "annotations_sha256": "3a5e050cf565b28ad60599d930c74b9944a164c42d80f74b356b8514d6bf18cd",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 24
+  },
+  {
+    "video": "01_30_00_00_00.mp4",
+    "sha256": "0fc9d68edcd79d555dd72e4bafe8df495d63301cd921f7ace1c314ab7d005f9f",
+    "annotations_sha256": "e6054efc240690a312ab5c76c1329c63662ac205a95a89314c4cd62ec935ca98",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 70
+  },
+  {
+    "video": "01_31_00_00_00.mp4",
+    "sha256": "268b71d6462eeeaeab591bea1ad66ec3566da6332278ac609cbea39819cc82d3",
+    "annotations_sha256": "d8f47807bdde41c5d77f5d4a07354bfb0fd326fd78c79a9e6e7fe34f01a81c9f",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 20
+  },
+  {
+    "video": "01_32_00_00_00.mp4",
+    "sha256": "366c2850c05b753d82a537d9638c88fa7c3c94932f4ea046451addf882daea2a",
+    "annotations_sha256": "48bd8ff5caec2fa1f3bb4443b7104f0597ceeb4eaafdedd58374fafb57fe8e1b",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 65
+  },
+  {
+    "video": "01_33_00_00_00.mp4",
+    "sha256": "7f8d2c7c3c3d1c1850fb85b7e096987c3da9edd1832472789ddd99c20932869b",
+    "annotations_sha256": "b2186cd376aeb335ef3fde9c34747ac7c005fbb0b2950081de185b2939a57d99",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 34
+  },
+  {
+    "video": "01_34_00_00_00.mp4",
+    "sha256": "0fa0e9accf87218b5325c4c528a2b727dc3a550950be58e649f1db9dee9940e2",
+    "annotations_sha256": "eae312de31668255d6891d99ed36b98645abe8c368873a6124ede0318c024483",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 37
+  },
+  {
+    "video": "01_35_00_00_00.mp4",
+    "sha256": "e4e88ec7721ec9c14bef5c9a133503c85c740c790c9cf4c81e2648671dd5ab28",
+    "annotations_sha256": "ab064a8f08719274b4e4b383c33a0c59654f4dc53cb3b1f9de754a96a4f929a8",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 40
+  },
+  {
+    "video": "01_36_00_00_00.mp4",
+    "sha256": "c578b7fa6755481c8004b63b2006a63c236c555709a30b0506bdc7970b2057e3",
+    "annotations_sha256": "c706ff301c34921f5b686615f9fb26631d4d756a25487e1333c4436981b5d42a",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 19
+  },
+  {
+    "video": "01_37_00_00_00.mp4",
+    "sha256": "9f69baa324946b023f2bafdf2bc9331b3cb5eddb97c5f1bcfee89659de1cdd80",
+    "annotations_sha256": "dac1d60023c32d69d7f4b9876462f635e50acf87a53bbe5b8308492146bdf840",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 25
+  },
+  {
+    "video": "01_38_00_00_00.mp4",
+    "sha256": "79c4232fc7b34e36659bb294df4c69408f67007daaa1e645b9b0c9d82f691d17",
+    "annotations_sha256": "35ba6ae2105d7c04113ea5cb673bc3e864d790c74431710f6817eadb37a011a2",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 20
+  },
+  {
+    "video": "01_39_00_00_00.mp4",
+    "sha256": "07c7e199c6c3a365795c4d39cfd6349701f03b85d73185c7c3e74de1e41f174f",
+    "annotations_sha256": "e36029591b55c1e66735ba453094d7c5ac7bbafa44ea774615309a2294a85998",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 54
+  },
+  {
+    "video": "01_40_00_00_00.mp4",
+    "sha256": "5b60024a6f1d92c794156a18a74832b5185c3c1c585701ce20bd7804fba3b0d7",
+    "annotations_sha256": "474ead164379e810c3cb1be2e4aa71735140265eb399a7bdf5b7f4b417b95f62",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 63
+  },
+  {
+    "video": "01_41_00_00_00.mp4",
+    "sha256": "983c65be51e32aadd8fc95e934342f78525a75de7a2d1fb3998e5b74d1f98131",
+    "annotations_sha256": "28a46208bb1f80edd17d582ae94a24f1281edd9439eb097834af08f6dea4fa4b",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 52
+  },
+  {
+    "video": "01_42_00_00_00.mp4",
+    "sha256": "f118b535da3da18767ff004422792d55e9794e975d75d1b4b76016ad6d45dcd5",
+    "annotations_sha256": "d1fa8d1b5e4545ca4323b9ccd84e0caf5e700edaad2c32aa47be3cb25a587d46",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 22
+  },
+  {
+    "video": "01_43_00_00_00.mp4",
+    "sha256": "7d0b27d9f1d82c9c2a429cb4f3104b0f48ec7ef4d5e9aad8d14a34807ab399a3",
+    "annotations_sha256": "d9ae2b40a84d602144ff0afb52fa99d2ec79b900db29807988fae794d7c3f9e4",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 0
+  },
+  {
+    "video": "01_44_00_00_00.mp4",
+    "sha256": "f3112151b1fd5c9f8716f3a53489ed20e7ab40ced98002d6dc0fc3ae01c1a52b",
+    "annotations_sha256": "d9ae2b40a84d602144ff0afb52fa99d2ec79b900db29807988fae794d7c3f9e4",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 0
+  },
+  {
+    "video": "01_45_00_00_00.mp4",
+    "sha256": "601f481bfaf0bf9bd5e6a9116d74f2cf4e02f82287360f812d081948f9f1b053",
+    "annotations_sha256": "b911d794bdc028c5036ac2ce5e9ee1dd0cc5aee50908c206c469f546f87e13ad",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 18
+  },
+  {
+    "video": "01_46_00_00_00.mp4",
+    "sha256": "3c1b4e0577e1430b0894ddbbcac98a3f5a4fdaf8fd9b257271703e2400f7032d",
+    "annotations_sha256": "d9ae2b40a84d602144ff0afb52fa99d2ec79b900db29807988fae794d7c3f9e4",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 0
+  },
+  {
+    "video": "01_47_00_00_00.mp4",
+    "sha256": "5c0205367a6086beb63b52b664ee3f49f1d3fbfa8911cfb5ef5e4469d8d6aa76",
+    "annotations_sha256": "d946ae3557213321e0b23fadb0ac8741d85a3395b8dfdf9af250d5785cc6e8e0",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 4
+  },
+  {
+    "video": "01_48_00_00_00.mp4",
+    "sha256": "11dbde47e4b6ac1a061c7ad6538c6d19927bb3a9d908a842a7fd0b2ba6108cac",
+    "annotations_sha256": "d9ae2b40a84d602144ff0afb52fa99d2ec79b900db29807988fae794d7c3f9e4",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 0
+  },
+  {
+    "video": "01_49_00_00_00.mp4",
+    "sha256": "589108cbf7e5a37327cfb00546c3928285ac1ce97fb2621a851ecd0e9d8dcfbf",
+    "annotations_sha256": "8634e6ea40d2c0ebf70ee6e348f670e73fa1cdfcee676e77ab0e486aff0ef201",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 6
+  },
+  {
+    "video": "02_01_00_00_00.mp4",
+    "sha256": "4285ea7156612f74cfe2539c3903ea20d0902a9915dd2ed6434c019f0c71c795",
+    "annotations_sha256": "c0edd4054a14ab05810a34beb3f1f279eae06a50672704c167b2c19732911604",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 97
+  },
+  {
+    "video": "02_02_00_00_00.mp4",
+    "sha256": "54501e99ce56aceb64e71e78ff4e4d600655815580d61d7ffcc0de0439f7a269",
+    "annotations_sha256": "4e8e369d5e21d8e57226af52be1e9e99d8fd8299c023bbe166bce2f0d4d7f640",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 109
+  },
+  {
+    "video": "02_03_00_00_00.mp4",
+    "sha256": "da673b29a15781eaae2b1096a4914df26650a3afd590f2cf3847e99158d86998",
+    "annotations_sha256": "5d8ca804328ebc258a7bf662f888fb59e165adaa4e0d51f75c0cd7b5ebd71fc4",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 134
+  },
+  {
+    "video": "02_04_00_00_00.mp4",
+    "sha256": "3fe73869cd94198372f587a7dc782098c15686f0cfbdbdc0c03fce8ec52c38bf",
+    "annotations_sha256": "ba14caec7f89ac548b737add4f916375381f801d36a1c03d83649cf8813900bc",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 143
+  },
+  {
+    "video": "02_05_00_00_00.mp4",
+    "sha256": "604d0c2609aa191f3aad72bff7ab8b699e4021fb1553458d167d1671d5c09034",
+    "annotations_sha256": "e03f24b2ea614ad7988e0f7df625db01282de390f3155148274d79f8d1db9a20",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 129
+  },
+  {
+    "video": "02_06_00_00_00.mp4",
+    "sha256": "13e0258b6c6b57b697f2782c572ff2c3380bb0277c19166c9d5dacfa622fab1a",
+    "annotations_sha256": "24d2b6a5e03f6084cf1253a5ad15354a2ef91ae86a2a6545cb30c15d342d5d9b",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 86
+  },
+  {
+    "video": "02_07_00_00_00.mp4",
+    "sha256": "bbdcec1fd4b5ae6fec6617b6f2974f5f8645a4d7a9df3c2421f4473e2ea4d00a",
+    "annotations_sha256": "5cf759c867a9c5fb6be7a0f9870d1fdbe97b46cdb84c18e3921497f6589af26d",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 94
+  },
+  {
+    "video": "02_08_00_00_00.mp4",
+    "sha256": "d83daa703b7069885071d150a339f774acbe5519acd176c60ba9673a79554343",
+    "annotations_sha256": "9155567e2a1a14de4914208f835593b88fac744e1a34bb359302cb7b67b833de",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 171
+  },
+  {
+    "video": "02_09_00_00_00.mp4",
+    "sha256": "f5beb70f9e48c1848b623579872bc3e6658ed3731e304d4a44cda5139b74dc6e",
+    "annotations_sha256": "9d63c2476caef3bb2eb2b310f093c74bca9594c65ed1e50bbcf8d4f2caf66d35",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 138
+  },
+  {
+    "video": "02_10_00_00_00.mp4",
+    "sha256": "42ac3e54270ca00442b1f06a0a66dd8195e91aa8897159c6145d86708b6168ec",
+    "annotations_sha256": "8ff8c2d20c8ac7be14d118a3e4333a93cd50b6349a35c2c96acbd6e84d53fece",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 134
+  },
+  {
+    "video": "02_11_00_00_00.mp4",
+    "sha256": "13bb27e34a8f07959693bc93b2740d677c8020c0685dddb4373b9ecaaef1ed63",
+    "annotations_sha256": "7799a0c4f0059be981b0ae5cba3d5a00cc3a33ddc8deaf0ca1b030295f51ca5f",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 163
+  },
+  {
+    "video": "02_12_00_00_00.mp4",
+    "sha256": "6d44d1f70da6908c5763add13b23077129043887d0c9f487ac3c70580db0e423",
+    "annotations_sha256": "ea22bfb01d16630e4c2e2b1fb03ed0b80b2d94400584069da05f0b788b49411e",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 51
+  },
+  {
+    "video": "02_13_00_00_00.mp4",
+    "sha256": "e04b01a5f5e90f2b66f18432e11c278c9272b3c1902c6b681a779961d843e5da",
+    "annotations_sha256": "201d4b97541704cb2ad55068d2e942f5cba83774878c84b4c98d1c1eaf4d310d",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 120
+  },
+  {
+    "video": "02_14_00_00_00.mp4",
+    "sha256": "eeb129571d3ef0da6bc2167f6e7499d8705951ed43c8c1427cf71e23160abd5c",
+    "annotations_sha256": "0b6c24037460fe41d671cb5f8520ca9f81359eaa60f4df6d94fd2c864f3f6c81",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 163
+  },
+  {
+    "video": "02_15_00_00_00.mp4",
+    "sha256": "33104a41d9435ff5ca84100fa8d617b39655a02b86dbaeb65cc39e0fc8b87805",
+    "annotations_sha256": "ee9d3ac07f49ff76ad005d88d4d7b9a3147405d0e31bbac933001e8f0a878209",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 88
+  },
+  {
+    "video": "02_16_00_00_00.mp4",
+    "sha256": "48aed31c5841122fdf620a0659668aeb3ce7cc324187953325bfcb4d4d7248f3",
+    "annotations_sha256": "1e327f8e45b0b7cc97712287087163c4c3efeaf62a982053c6efa5f9876e52e8",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 144
+  },
+  {
+    "video": "02_17_00_00_00.mp4",
+    "sha256": "3ac8d33ab58b20bc337469445c1937ef39983c8441c6962ea58b43526fc31011",
+    "annotations_sha256": "cbb20792ed8acb456cc89e23c04f3bfcd488ae746a5eb46291657cb99e556e9c",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 117
+  },
+  {
+    "video": "02_18_00_00_00.mp4",
+    "sha256": "a9b4de5f37b80b635fd49630ee529f48f88d74b3d740abfde8ec9ff68f6dc695",
+    "annotations_sha256": "6697a9e067d259d529bac7ee17d892ecf0d71514facca56ea7b66a02fed8c040",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 121
+  },
+  {
+    "video": "02_19_00_00_00.mp4",
+    "sha256": "51e43f1f112e26292cbe0501f9e4aae988e30be18af3a0b13223ee6b9cee66c8",
+    "annotations_sha256": "65c159b2161d7e350c69c8bfee59b05ef9cb46eac1753db7b6140a0065b7bc1c",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 76
+  },
+  {
+    "video": "02_20_00_00_00.mp4",
+    "sha256": "e8d190be01b1c4a5bb092e956bfe084ce49765108d278b8786224db207e76e6f",
+    "annotations_sha256": "00d01d2b3d49cd65f4aebf4a79db5f4a90e2a4a57029c70fcccc5f0efd182805",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 64
+  },
+  {
+    "video": "02_21_00_00_00.mp4",
+    "sha256": "ecf4f5dc7e3b6f784f44996a1184389620babd6f3ddcd89cbd2be5acfc303f03",
+    "annotations_sha256": "56bb73e3f12200d87bb1455ececcb8826433153a6bbed13b2ea9466b11a3a525",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 117
+  },
+  {
+    "video": "02_22_00_00_00.mp4",
+    "sha256": "295a89867ad23018e29df2686bac6577230ebe6de5765510f1e1309e1127f451",
+    "annotations_sha256": "970a17c0a1a613fa32382e50a7a03282726d240c64d81595fe80ac9f435191df",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 145
+  },
+  {
+    "video": "02_23_00_00_00.mp4",
+    "sha256": "0be9f7c5734f429348b9587e57e924f63265d33d63496b5aa776d1333d5ebf1c",
+    "annotations_sha256": "7236acd0a33bef9f486437c595614f28ac1e29062ed97485f31539315b2e79d0",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 101
+  },
+  {
+    "video": "02_24_00_00_00.mp4",
+    "sha256": "92fb13342a9fa801b1b8c377dd99d1605a8c4bd88620f3730a6be86e6fb59d7c",
+    "annotations_sha256": "0d0cda37010f85d28b230508e1459f45bb7f9c866cfc1a51a67cc1b5906d6f1a",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 114
+  },
+  {
+    "video": "02_25_00_00_00.mp4",
+    "sha256": "82cfff53ab4add6cc687dbce2e9be3e0bc16245fc688e61097a20981190705dd",
+    "annotations_sha256": "ec041404a0ed6c4dbabf6f60fab6b42a55e3276db58e4ba28c4a56cfb44aa7c9",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 89
+  },
+  {
+    "video": "02_26_00_00_00.mp4",
+    "sha256": "75796364b73890e062c6a2b6e8403ae540307314561c93956355be7e9f476c9b",
+    "annotations_sha256": "5e069440947cfee0cbe1a81423475a1f1270039345bbe5b747266a135d56d77f",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 97
+  },
+  {
+    "video": "02_27_00_00_00.mp4",
+    "sha256": "6d85c224ce35b2f4dbf7cf25f7a17cdf1f0747559a49272ba6dbbfef11d0ffda",
+    "annotations_sha256": "4de43ed4c2ffec3829626b7ec5f6d73f143a285a611e9389510386035788cf06",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 141
+  },
+  {
+    "video": "02_28_00_00_00.mp4",
+    "sha256": "5c5e2e6d51454308fd6e3064ad8791fa0c5f0cc351bed2e150fed7272fce8a41",
+    "annotations_sha256": "df8c9cbeb81cb0638f368c428190cbd97216fda55c234c2481596a0691915012",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 99
+  },
+  {
+    "video": "02_29_00_00_00.mp4",
+    "sha256": "9220cc800cd3956d0891cb92bc8bcf4291c3dfded0e48ad3564ddf89b50766e1",
+    "annotations_sha256": "7b238f72d7712bae1d6a81354a6aa77b954c642f93736d4bf1af0b629da79456",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 121
+  },
+  {
+    "video": "02_30_00_00_00.mp4",
+    "sha256": "991123ed3564e9b1f544b4b24881fe8b8159e8460182ce0500138a33d53211a4",
+    "annotations_sha256": "3c92e03d4fc7cda461222af79463dccc95d0bc612fe8012f2926521982a32acb",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 70
+  },
+  {
+    "video": "02_31_00_00_00.mp4",
+    "sha256": "776475a88e60b5de6350d425ee2e903b872f45a8d3569ca034fb24d519bc6924",
+    "annotations_sha256": "d40574cc30b86889d7036d9a06fb1df113b851d61659e10247cff4f95d13b676",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 38
+  },
+  {
+    "video": "02_32_00_00_00.mp4",
+    "sha256": "01500b09b6e7d12d82b90bd4a5565747c8a470ae521317fb54de51a504de38c8",
+    "annotations_sha256": "2e070c8c263ee8560891260528b44d8122b87fd21d2f4cd73d0589bd9c0bb41f",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 99
+  },
+  {
+    "video": "02_33_00_00_00.mp4",
+    "sha256": "d8e9bc90dfd470a77d02358c6832baf1bdd786ec79f67e4f02d58a3247a25be3",
+    "annotations_sha256": "a0faf117beb13c3afbe9996241337a4739c83dc2bf7f014852e2da7984adead5",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 69
+  },
+  {
+    "video": "02_34_00_00_00.mp4",
+    "sha256": "fc48a5085a967e266c6edb1c5713f02e3aec2cfcc1d5e3c2e9fb159a986e3fe6",
+    "annotations_sha256": "bf33a9c73711a058077dcce4fba287a1947a122483b92495fd6f84abe4bcf70d",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 119
+  },
+  {
+    "video": "02_35_00_00_00.mp4",
+    "sha256": "89f568d3c7cd01a0cfac4abec468a931ab5cb127e2f085b3ef0bd065665c8b58",
+    "annotations_sha256": "9975fea0694f7c130c29cfe25d5bdbcd4dad7c2660f3f39b280d0226b2fd0678",
+    "split": "val",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 107
+  },
+  {
+    "video": "02_36_00_00_00.mp4",
+    "sha256": "b1729f5b186d4833a02d0ebf4e40270468a3684212d2650a7ecfdd53b3933e2f",
+    "annotations_sha256": "427d371bcb2be8501b20e39191604423f4c000a3cccf42a8f77a4b02d040ff90",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 116
+  },
+  {
+    "video": "02_37_00_00_00.mp4",
+    "sha256": "695005202306d5bfaaf4683954f969b269977097e4f6cec5cc845ce25fe8ba05",
+    "annotations_sha256": "f8c2f5eafbb12871e0b598f99ef26f6bf8ef60fd5b962b26211661bec376ae88",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 100
+  },
+  {
+    "video": "02_38_00_00_00.mp4",
+    "sha256": "321e1fefe121a86fec418b4ae8d67fdd640ed14ca3c6e28c1b5fe354807707b0",
+    "annotations_sha256": "2322e70d10cef92b5ade5c5b021093525024ef724e20967a1e30276dc8349699",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 110
+  },
+  {
+    "video": "02_39_00_00_00.mp4",
+    "sha256": "13bd28450622666663d2e7060473dc6ab6884a0761a960e35567eb69fbfb54cf",
+    "annotations_sha256": "e9ef762d9eb587233d5cd77d1bf235ac271318abb3afa84f9593ad30cb3f3c0f",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 98
+  },
+  {
+    "video": "02_41_00_00_00.mp4",
+    "sha256": "e54dfe61f85306890489cef272bea672d087300127e0e959633631bba5737a8d",
+    "annotations_sha256": "e695299bd2b367aba5338c459aecf35af2fdc3316ec82abbdc7a6f77107f6f07",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 134,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "02_42_00_00_00.mp4",
+    "sha256": "3b870cc9099e5328f51c12736293d850498ee54c604dc487d6f22c12df76724b",
+    "annotations_sha256": "86d360e52ef2206e7cce64b48dc88eb47946a6d7e70f591676f8f4aff7c2567a",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 72,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "02_43_00_00_00.mp4",
+    "sha256": "68173a97553afd45deddd80eec3ffa1f7bda10d5de9d8774169497d8739990a4",
+    "annotations_sha256": "8ca776d42bae8ec3a84b0e3a06c827ca9452065fbf9587fc2ae553b8f2651351",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 147,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "02_44_00_00_00.mp4",
+    "sha256": "15989c1713cef370a90a88624710b9a8cf89ce399ef983653f1ce1649e8eeaa9",
+    "annotations_sha256": "4c59582e2b224aa5390bb0df436491435a196d5cea8891a7552e07d72d62161c",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 120,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "02_45_00_00_00.mp4",
+    "sha256": "c15e5d09dfd39527dca6fa013eeaab01ac55a68ec26be117fa7cda67a0cc3206",
+    "annotations_sha256": "559d136f6d2f45cb1f1ebb5c411d06c4c897862ed7d2fada989e330ec9300276",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 93,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "02_46_00_00_00.mp4",
+    "sha256": "bacea8a6c1f16d57ef429d18292fba86916edf61009ecbd570e25b97bfcb33ef",
+    "annotations_sha256": "6211e5e4ceaf5d2d744cc3f1562858c651303df49ed0b6dc7a5fd994707b427c",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 135,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "02_47_00_00_00.mp4",
+    "sha256": "bee1c7ed6a88583d364c7c30ecfef65a055c0d06a094e073092a8030bdd94676",
+    "annotations_sha256": "d595df857fe38f1b3573295e6cf2a1f40f1e8b6c3501626c589970bce5af0bc6",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 73,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "02_48_00_00_00.mp4",
+    "sha256": "10685e78f33250302555649bbfe7883eb3da214bccbe27d2ca926a37f5c4ffab",
+    "annotations_sha256": "6257f113bd8c2d480c6d1b9bfa69f245a7260a0ce9ffa6d13ca4a0825f836a42",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 87,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "02_49_00_00_00.mp4",
+    "sha256": "69db6da2c5fe87c863983c47faa1182b2da6f20b82444394a83e4914133f9f59",
+    "annotations_sha256": "825e11ed28c35289059d26d3849be9dbcb73a4d92c761c05055d61a7ddfdccef",
+    "split": "train",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 174,
+    "width": 1628,
+    "height": 1236
+  }
+]

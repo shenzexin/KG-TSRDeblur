@@ -33,7 +33,7 @@ This document maps the method equations to code and records the settings used by
 | Transformer details | Pre-channel-LN; QKV dot-product attention; no learned positional bias; 2x feed-forward expansion with depthwise 3x3 and GELU; shift 4; explicit cyclic-boundary and padding masks |
 | Skip fusion and upsampling | Concatenation + 1x1 convolution, pixel shuffle; 2x2 stride-2 convolution downsampling |
 | NAF-style block details | Multiplicative gate, simplified channel attention, zero-initialized residual scales, 2x expansion |
-| Motion MLP and adapters | 16 → 18,994 → 32 GELU MLP in the default configuration; 16 → 32 → 32 in the compact configuration. Both use a linear channel projection, 1×1 gate, and two-layer GELU correction. |
+| Motion MLP and adapters | 16 → 32 → 32 GELU MLP in the default compact reference. The optional legacy parameter-count demonstrator uses16 → 18,994 →32; this hidden width is not specified by the manuscript. Both use a linear channel projection, 1×1 gate, and two-layer GELU correction. |
 | Frequency refinement width | 16 compressed channels; real gain from two 1x1 layers with GELU; FFT float32 with matching ortho normalization |
 | Kalman noise | dt in seconds; white acceleration std=300 px/s^2; measurement std=3 px; initial velocity std=max(100 px/s, one corresponding box dimension/dt); initial geometry variance=9 |
 | Assignment gates | IoU>=0.01; normalized innovation<=9.4877/4 (chosen numerical gate); no category-based rejection |
@@ -56,7 +56,7 @@ With `configs/paper_reference.json`, the restorer contains 848,613 parameters in
 
 Pipeline ROI caching uses detector observations for tracking, and aligned sharp frames/annotations only for training targets and label assignment. The full-pipeline workflow uses detections from the blurred input frames. The cache drops unmatched training ROIs with no label; pipeline evaluation counts missed and misclassified signs.
 
-Resume restores optimizer/scheduler/model, but not exact shuffle or RNG position. GPU nondeterminism may remain. Benchmarks exclude detector, classifier, tracking, disk I/O and encoding.
+New checkpoints restore consumed sample order, RNG, optimizer/scheduler/scaler/model, best validation PSNR and early-stop state, and verify image/manifest/classifier hashes plus immutable run settings. Exact continuation currently requires workers=0. CPU regression confirms exact equality across an interrupted run; GPU nondeterminism may remain. Legacy checkpoints require an explicit new experiment via --init-checkpoint. Benchmarks exclude detector, classifier, tracking, disk I/O and encoding.
 
 ## Third-party scope
 
@@ -75,3 +75,5 @@ Neural blocks and tracking here are newly written. PyTorch/torchvision and SciPy
 The compact reference configuration has 848,613 parameters. The default architecture and its analytical complexity are documented in the experiment protocol.
 
 See [Manuscript experiment correspondence](PAPER_PROTOCOL.md) for dataset and model provenance, aggregation and Figure 2(c) evaluation.
+
+The default was corrected to the compact method reference. The former9.1M default is retained only as an explicitly labelled parameter-count demonstrator; matching reported totals does not establish architecture correspondence. See [the detailed audit](PAPER_CORRESPONDENCE_ZH.md).

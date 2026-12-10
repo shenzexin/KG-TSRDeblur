@@ -1,0 +1,8 @@
+{
+  "scope": "Decoded RGB pixels including size, independent of file encoding; both blurred and reference images",
+  "overlaps": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": []
+  }
+}

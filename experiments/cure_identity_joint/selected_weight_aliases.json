@@ -1,0 +1,86 @@
+{
+  "uniform/reconstruction_42": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "cccdd9cd1aa06e0394473440c1f8cc575a97bd643ff28e63a48f56b825f59bab",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "uniform/recognition_42": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "ece1505110dcd2e5c38cc90babaf9095e1d39bad4780e8d91d6410284952d665",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "uniform/reconstruction_43": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "f9f25e97168b1a0a388659555cde6da1899bbf5c12a80693e4cdb08d0de4b8a4",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "uniform/recognition_43": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "cd172fa119662a0d88a9b1f3220d49884d7783367757f637e2f052bf961ea82c",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "uniform/reconstruction_44": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "4241781ec98dc8c4f4a2ba1487a1cca2fcfb197067c2bc088f63f656acd73c54",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "uniform/recognition_44": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "a0cf1aaaddaae9c67e864f561d7f4aa0cd8d4228ae6b2a3eb1df318336017120",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "balanced/reconstruction_42": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "cccdd9cd1aa06e0394473440c1f8cc575a97bd643ff28e63a48f56b825f59bab",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "balanced/recognition_42": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "ece1505110dcd2e5c38cc90babaf9095e1d39bad4780e8d91d6410284952d665",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "balanced/reconstruction_43": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "f9f25e97168b1a0a388659555cde6da1899bbf5c12a80693e4cdb08d0de4b8a4",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "balanced/recognition_43": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "cd172fa119662a0d88a9b1f3220d49884d7783367757f637e2f052bf961ea82c",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "balanced/reconstruction_44": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "4241781ec98dc8c4f4a2ba1487a1cca2fcfb197067c2bc088f63f656acd73c54",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  },
+  "balanced/recognition_44": {
+    "selected_step": 0,
+    "public_weight": "weights/identity_fallback.pt",
+    "original_run_export_sha256": "a0cf1aaaddaae9c67e864f561d7f4aa0cd8d4228ae6b2a3eb1df318336017120",
+    "model_tensor_fingerprint": "be5de197927da755e985a970063cf74d698e06d35bacb3db78787e2bb885b8dc",
+    "interpretation": "Identity fallback, not a learned improvement"
+  }
+}

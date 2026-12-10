@@ -1,0 +1,44 @@
+{
+  "train": {
+    "samples": 4248,
+    "sources": 49,
+    "domains": {
+      "real": {
+        "samples": 1112,
+        "sources": 21
+      },
+      "unreal": {
+        "samples": 3136,
+        "sources": 28
+      }
+    }
+  },
+  "val": {
+    "samples": 923,
+    "sources": 10,
+    "domains": {
+      "real": {
+        "samples": 322,
+        "sources": 5
+      },
+      "unreal": {
+        "samples": 601,
+        "sources": 5
+      }
+    }
+  },
+  "test": {
+    "samples": 2250,
+    "sources": 30,
+    "domains": {
+      "real": {
+        "samples": 660,
+        "sources": 15
+      },
+      "unreal": {
+        "samples": 1590,
+        "sources": 15
+      }
+    }
+  }
+}

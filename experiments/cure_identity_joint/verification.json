@@ -1,0 +1,99 @@
+{
+  "identity_fallback.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": true
+  },
+  "unselected_balanced_recognition_42_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_balanced_recognition_43_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_balanced_recognition_44_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_balanced_reconstruction_42_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_balanced_reconstruction_43_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_balanced_reconstruction_44_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_uniform_recognition_42_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_uniform_recognition_43_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_uniform_recognition_44_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_uniform_reconstruction_42_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_uniform_reconstruction_43_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "unselected_uniform_reconstruction_44_step500.pt": {
+    "sha256_verified": true,
+    "load_success": true,
+    "validation_predictions_verified": true,
+    "samples": 16,
+    "identity_fallback": false
+  },
+  "selected_policies_and_reference_metrics_agree_between_phases": true,
+  "repository_tests": 91,
+  "source_disjoint_split_checks": true,
+  "no_decoded_pixel_duplicates": true,
+  "resume_default_output_and_folder_transaction_guards_tested": true,
+  "new_stage_motion_training_from_zero_policy_export_tested": true
+}

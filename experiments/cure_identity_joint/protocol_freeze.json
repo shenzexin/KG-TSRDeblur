@@ -1,0 +1,78 @@
+{
+  "scope": "Commit before any test inference in this round. Uniform protocol saved before fitting; balanced variant added after uniform validation failures, before any test inference.",
+  "uniform_plan_sha256": "45b3611941f22d47eb0aba79eb35e20f9dc6cee90d219da15ee3f96c8417f66a",
+  "balanced_variant": {
+    "same_initial_and_loss_arms": true,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "attempted_iterations": 500,
+    "batch_size": 8,
+    "lr": 0.0001,
+    "validation_steps": [
+      0,
+      250,
+      500
+    ],
+    "sampling": "inverse-domain-frequency with replacement; same training sources, new exposure distribution",
+    "selection": "same two-domain validation guard; no test selection"
+  },
+  "reserved_source": {
+    "source_id": "01_04",
+    "samples": 29,
+    "video_sha256": "2efc45ed40087b5c56717eb39d417ba5a810e599375631367ce89bc89bc94f40",
+    "annotation_sha256": "e0ead111d5449cf0fd9d4abcc7e4f5e6ed967b8145eee24386fa0db520ffffcf",
+    "limitation": "one source only, no broad generalization claim"
+  },
+  "data": {
+    "train": {
+      "samples": 4248,
+      "sources": 49,
+      "domains": {
+        "real": {
+          "samples": 1112,
+          "sources": 21
+        },
+        "unreal": {
+          "samples": 3136,
+          "sources": 28
+        }
+      }
+    },
+    "val": {
+      "samples": 923,
+      "sources": 10,
+      "domains": {
+        "real": {
+          "samples": 322,
+          "sources": 5
+        },
+        "unreal": {
+          "samples": 601,
+          "sources": 5
+        }
+      }
+    },
+    "test": {
+      "samples": 2250,
+      "sources": 30,
+      "domains": {
+        "real": {
+          "samples": 660,
+          "sources": 15
+        },
+        "unreal": {
+          "samples": 1590,
+          "sources": 15
+        }
+      }
+    }
+  },
+  "hypotheses": [
+    "Does identity-head warm-start preserve both domains while adding recognition loss?",
+    "Does training-domain imbalance explain real-domain validation degradation?"
+  ],
+  "reporting": "Retain all candidates and seeds. Selected step0 is an identity fallback, not a trained gain. Distinguish attempted iterations from successful AMP updates. No motion benefit is claimed at zero reliability."
+}

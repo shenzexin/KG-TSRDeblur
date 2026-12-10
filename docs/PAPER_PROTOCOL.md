@@ -35,11 +35,11 @@ For Tables 1-3, calculate each metric independently on both datasets for each of
 
 ## Default model configuration
 
-`configs/parameter_matched_9p1m.json` specifies the default training and benchmark architecture. It uses a 468-channel Transformer bottleneck and a two-layer motion encoder with an 18,994-unit hidden layer and a 32-dimensional output. The motion encoder runs once per ROI before spatial broadcast. Base width 32, two downsampling stages, four attention blocks, four heads and 8 x 8 windows are retained.
+The default is the compact method reference, also specified by `configs/compact_reference.json`. It has848,613 parameters and approximately1.784G counted MACs at128x128. The older `configs/paper_reference.json` is an alias for compatibility, not proof of the original author architecture. Stage depths, intermediate channels, MLP hidden width and several operator details are implementation choices absent from the manuscript.
 
-The layer shapes give 9,099,991 parameters and 9,429,537,760 counted MACs per 128 x 128 RGB ROI. At the precision of Table 2 these are 9.1 M and 9.4 G. The analytical MAC count follows the benchmark's convolution, linear and QK/AV attention convention. The configuration specifies architectural complexity; recognition and restoration scores depend on the trained checkpoint and evaluation data.
+`configs/parameter_matched_9p1m.json` remains an optional legacy complexity demonstrator with a468-channel bottleneck and an18,994-unit MLP hidden layer. These numbers were chosen to match aggregate totals; they are not supplied by the manuscript and must not be presented as its recovered architecture. Its9,099,991 parameters and9,429,537,760 counted MACs describe that explicit demonstrator only. New training examples do not use it.
 
-Use `python -m kg_tsrdeblur.benchmark --config configs/parameter_matched_9p1m.json` for device-level profiling. `configs/paper_reference.json` selects the original compact architecture. Loading a checkpoint reconstructs the architecture from its saved configuration; an omitted bottleneck or motion hidden width retains its original compact default for that checkpoint.
+Checkpoint loading always reconstructs saved layer shapes. Retiring the demonstrator as a default does not change any previously published inference weights or archived experiment metrics. Reproducing the manuscript's9.1M/9.4G architecture requires the original channel/depth specifications and trained checkpoint, not matching a pair of totals. See [the correspondence audit](PAPER_CORRESPONDENCE_ZH.md).
 
 ## Experiment records
 

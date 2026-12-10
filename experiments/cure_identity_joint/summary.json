@@ -1,0 +1,9 @@
+{
+  "training_runs": 12,
+  "attempted_iterations": 6000,
+  "successful_updates": 5980,
+  "identity_fallback_runs": 12,
+  "new_source": "01_04,29 ROIs; single-source evidence only",
+  "primary_classifier": 42,
+  "default_weights_replaced": false
+}
