@@ -8,6 +8,14 @@ Architecture, training and tracking settings are configurable. See [IMPLEMENTATI
 
 [Implementation details](docs/IMPLEMENTATION.md) · [Data format](docs/DATA.md) · [Validation record](docs/VALIDATION.md)
 
+## Public reconstruction v2: current evidence
+
+With the original training materials unavailable, the new study uses an explicitly specified **848,613-parameter** model, a frozen20-category map for static images and their derived synthetic sequences, and a separate14-category CURE map. The original9.1M network and120 private videos are **not recovered or reproduced**. Use the [replacement manuscript draft](docs/REBUILT_PUBLIC_STUDY.md), [reproduction commands and seven new checkpoints](experiments/public_reconstruction_v2/README.md), and [all measured outcomes](experiments/public_reconstruction_v2/RESULTS_ZH.md).
+
+On1,440 controlled motion-test ROIs from60 source photographs, input is26.9243dB/90.625% Top-1. Three matched fine-tuning seeds give **31.6549±0.0721dB/94.005±0.223%** with zero guidance and **31.4167±0.1958dB/93.912±0.106%** with guidance. Primary guided-vs-input Top-1 changes+3.403 percentage points, source-bootstrap95% interval[+0.970,+6.321]. However, the frozen incremental-guidance and same-weight motion-use success criteria **both fail**. Independent14-class CURE transfer does not establish universal video gains. These results support a limited restoration experiment; they do not support the original broad Kalman/SOTA claims.
+
+All six selections and decision rules were [committed before new motion-test inference](https://github.com/shenzexin/KG-TSRDeblur/commit/8270ba7acd0cb10f960b0d2f68fdd5217051aa75). Full source-driven regeneration reproduces20,160 PNGs byte for byte in the measured environment. Synthetic sequences are not captured video; source images and CURE tests were inspected in earlier studies, so the study is exploratory. The historical experiments below retain their original protocols and results.
+
 ## Executed static-image experiments
 
 Executed training now supplies detector, classifier and restoration inference checkpoints in `weights/`, class mappings, paired predictions, confidence intervals and repeatable commands. On 1,883 fixed static test ROIs, the reconstruction variant achieves 31.9815 dB / 0.923046 SSIM / 97.3978% Top-1; blurred input is 26.1824 dB / 0.806936 / 95.0080%. The validation-selected recognition variant has the same test Top-1 and lower restoration scores. See [the complete static experiment](docs/EXTENDED_STATIC.md) and [the archived short pilot](docs/LOCAL_PILOT.md).

@@ -2,6 +2,7 @@ import json
 from dataclasses import asdict
 import numpy as np
 import torch
+import pytest
 from kg_tsrdeblur.model import KGTSRDeblur, ModelConfig
 from tools.evaluate_public_motion20 import aggregate, cluster_deltas
 from tools.run_public_motion20 import source_fingerprint
@@ -35,6 +36,12 @@ def test_cluster_interval_resamples_sources_not_frames():
     result = cluster_deltas(restored, baseline)
     assert result["top1_fraction"]["source_bootstrap95"] == [1.0, 1.0]
     assert result["psnr_db"]["delta"] == 1.0
+
+
+def test_paired_intervals_reject_label_changes():
+    baseline = [row("a", 0, 0, 1)]
+    with pytest.raises(ValueError, match="identities"):
+        cluster_deltas([dict(baseline[0], label=1)], baseline)
 
 
 def test_source_fingerprint_is_relocatable_but_binds_labels(tmp_path):
@@ -84,3 +91,30 @@ def test_zero_motion_correction_starts_equal_and_can_learn():
         loss.backward()
         optimizer.step()
     assert not torch.equal(initial, model.motion.encoder[0].weight)
+
+
+def test_detector_projection_cannot_relabel_test_frame_as_training(tmp_path, monkeypatch):
+    from tools.prepare_motion20_detector import main
+
+    data = tmp_path / "data"
+    data.mkdir()
+    frame = dict(
+        image="test/example.png", split="test", source_id="a", sequence_id="a0", frame_index=0
+    )
+    (data / "frames.jsonl").write_text(json.dumps(frame) + "\n")
+    manifest = tmp_path / "projection.jsonl"
+    manifest.write_text(json.dumps(dict(frame, split="train", labels=["0 0.5 0.5 0.2 0.2"])) + "\n")
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "prepare",
+            "--data",
+            str(data),
+            "--projection-manifest",
+            str(manifest),
+            "--output",
+            str(tmp_path / "out"),
+        ],
+    )
+    with pytest.raises(ValueError, match="registry"):
+        main()

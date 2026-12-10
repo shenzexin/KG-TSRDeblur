@@ -1,0 +1,17 @@
+{
+  "classifier42": {
+    "path": "weights/cure_tsd/classifier.pt",
+    "sha256": "8236ceaecbb9793feb4548352323dcc74e2fc18279e5ba9ea975d87b688bd5cd",
+    "state_exact": true
+  },
+  "classifier43": {
+    "path": "weights/cure_tsd/classifier_seed43.pt",
+    "sha256": "8abfdeb1ea07e45bbe272dd95ca4d5ed8c8a083fcfc891a27b71ecc88ff65a1e",
+    "state_exact": true
+  },
+  "classifier44": {
+    "path": "weights/cure_tsd/classifier_seed44.pt",
+    "sha256": "a45840a9ffbbea6cb527e28f58d92c7d718f1697554c797b9035817a09652246",
+    "state_exact": true
+  }
+}

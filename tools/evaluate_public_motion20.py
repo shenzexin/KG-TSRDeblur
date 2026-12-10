@@ -87,10 +87,12 @@ class Evaluator:
 def cluster_deltas(rows, baseline):
     groups = {}
     for r, b in zip(rows, baseline, strict=True):
-        if (r["source_id"], r["sequence_id"], r["frame_index"]) != (
+        if (r["source_id"], r["sequence_id"], r["frame_index"], r["label"], r["profile"]) != (
             b["source_id"],
             b["sequence_id"],
             b["frame_index"],
+            b["label"],
+            b["profile"],
         ):
             raise ValueError("Paired ROI identities differ")
         value = groups.setdefault(r["source_id"], np.zeros(3))

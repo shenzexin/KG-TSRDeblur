@@ -1,0 +1,23 @@
+{
+  "detector_sha256": "80b664ec93a829aedbf92ef4978c71b1dc9a9c738472a018e640c8dbcfdfed61",
+  "confidence": 0.25,
+  "detector_size": 640,
+  "causal": true,
+  "gt_use": "Fixed ROI matching and evaluation only, never detector/tracker observations",
+  "gap_rule": "Withhold frames7..7+gap-1 after six preceding frames",
+  "proposal_recall_counts": {
+    "0": [
+      1315,
+      1440
+    ],
+    "3": [
+      1264,
+      1440
+    ],
+    "5": [
+      1157,
+      1440
+    ]
+  },
+  "scope": "Controlled synthetic selected-sign ROI benchmark, not captured driving or full-frame precision"
+}

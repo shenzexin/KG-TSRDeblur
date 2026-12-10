@@ -21,10 +21,29 @@ def main():
     a.output.mkdir(parents=True, exist_ok=False)
     if a.projection_manifest:
         lists = {s: [] for s in ["train", "val"]}
+        registry = {}
+        for line in (a.data / "frames.jsonl").read_text().splitlines():
+            frame = json.loads(line)
+            registry[frame["image"].replace("\\", "/")] = frame
+        seen = set()
         for line in a.projection_manifest.read_text().splitlines():
             row = json.loads(line)
             if row["split"] not in lists:
                 raise ValueError("Only train/validation projected labels are allowed")
+            relative = row["image"].replace("\\", "/")
+            frame = registry.get(relative)
+            if (
+                frame is None
+                or relative in seen
+                or any(
+                    row[field] != frame[field]
+                    for field in ["split", "source_id", "sequence_id", "frame_index"]
+                )
+            ):
+                raise ValueError(
+                    "Projected annotations do not match unique source/split/frame registry"
+                )
+            seen.add(relative)
             image = (a.data / row["image"].replace("\\", "/")).resolve()
             if not image.is_relative_to(a.data.resolve()) or not image.is_file():
                 raise ValueError("Projected image path escapes data or is missing")

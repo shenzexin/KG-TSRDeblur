@@ -1,0 +1,36 @@
+{
+  "zero_42": {
+    "predictions_exact": true,
+    "max_abs_error": 0.0,
+    "parameters": 848613
+  },
+  "guided_42": {
+    "predictions_exact": true,
+    "max_abs_error": 0.0,
+    "parameters": 848613
+  },
+  "zero_43": {
+    "predictions_exact": true,
+    "max_abs_error": 0.0,
+    "parameters": 848613
+  },
+  "guided_43": {
+    "predictions_exact": true,
+    "max_abs_error": 0.0,
+    "parameters": 848613
+  },
+  "zero_44": {
+    "predictions_exact": true,
+    "max_abs_error": 0.0,
+    "parameters": 848613
+  },
+  "guided_44": {
+    "predictions_exact": true,
+    "max_abs_error": 0.0,
+    "parameters": 848613
+  },
+  "detector": {
+    "all_state_tensors_exact": true,
+    "class_order_exact": true
+  }
+}

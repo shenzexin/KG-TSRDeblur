@@ -21,13 +21,15 @@ def source_fingerprint(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
-    p.add_argument("--fit-priors", type=Path, required=True)
+    p.add_argument("--fit-priors", type=Path)
     p.add_argument("--test-priors", type=Path)
     p.add_argument("--initial", type=Path, required=True)
     p.add_argument("--classifier", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--evaluate-only", action="store_true")
     a = p.parse_args()
+    if not a.evaluate_only and a.fit_priors is None:
+        p.error("Training requires --fit-priors; evaluation-only does not use fitting priors")
     out = a.output.resolve()
     for x, y in [("train", "val"), ("train", "test"), ("val", "test")]:
         ensure_split_disjoint(a.data / (x + ".jsonl"), a.data / (y + ".jsonl"))
@@ -171,6 +173,10 @@ def main():
         return
     if a.test_priors is None:
         p.error("Evaluation requires --test-priors after all choices are frozen")
+    if (out / "results.json").exists() or list(out.glob("test_*.jsonl")):
+        raise ValueError(
+            "Evaluation output already contains predictions; stage frozen selections in a fresh folder"
+        )
     plan = json.loads((out / "plan.json").read_text())
     selected = json.loads((out / "SELECTION_FROZEN.json").read_text())
     if (
