@@ -34,6 +34,9 @@ def main():
     p.add_argument("--geometry-json", type=Path, required=True)
     p.add_argument("--detector", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--splits", nargs="+", choices=["train", "val", "test"], default=["train", "val", "test"]
+    )
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
     os.environ.setdefault("YOLO_CONFIG_DIR", str((a.output.parent / "yolo_config").resolve()))
@@ -49,7 +52,7 @@ def main():
     }
     bysource = {}
     original = {}
-    for split in ["train", "val", "test"]:
+    for split in dict.fromkeys(a.splits):
         rows = [json.loads(x) for x in (a.pairs / (split + ".jsonl")).read_text().splitlines()]
         original[split] = rows
         for r in rows:
@@ -138,6 +141,7 @@ def main():
         json.dumps(
             dict(
                 detector_sha256=det_hash,
+                splits=list(original),
                 observation_source="degraded frames only",
                 tracker_reset="each source",
                 max_candidates=8,
