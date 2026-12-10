@@ -1,0 +1,12 @@
+{
+  "coupled_wrapper_replay_exact": true,
+  "content_wrapper_replay_exact": true,
+  "geometry_video_key_verified": true,
+  "cache_confidence005_matches_cached_sweep": true,
+  "validation_only_source_count": 8,
+  "no_test_manifest_created": true,
+  "cli_output_decoded_frames": 12,
+  "software_regression_tests": 59,
+  "scope": "Integration/audit checks, not independent performance evidence",
+  "native_prediction_metrics_replay_exact": true
+}

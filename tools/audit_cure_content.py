@@ -20,7 +20,8 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     ds = ROIDataset(root / "guidance/gap0/val.jsonl")
     geom = {
-        r["name"][:5]: (r["width"], r["height"]) for r in json.loads(a.geometry_json.read_text())
+        r.get("name", r.get("video"))[:5]: (r["width"], r["height"])
+        for r in json.loads(a.geometry_json.read_text())
     }
     models = {
         n: load_restorer(root / "deliverables/weights" / f, "cuda")[0].eval()

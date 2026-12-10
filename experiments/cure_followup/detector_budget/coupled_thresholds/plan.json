@@ -1,0 +1,13 @@
+{
+  "scope": "Validation-only cached-detection sensitivity, detector and tracker thresholds both set to t; separate from detector-only scan; keep all false candidates and missed GT",
+  "thresholds": [
+    0.01,
+    0.05,
+    0.1,
+    0.25
+  ],
+  "selection": "No default adoption or test evaluation; no selection by coverage alone",
+  "max_candidates": 8,
+  "confirm_hits": 3,
+  "source_cache": "confidence_sweep/*_detections.jsonl"
+}

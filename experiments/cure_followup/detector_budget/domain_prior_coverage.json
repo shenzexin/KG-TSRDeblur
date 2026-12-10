@@ -1,0 +1,26 @@
+{
+  "epochs10": {
+    "real": {
+      "samples": 195,
+      "nonzero": 4,
+      "positive_r_fraction": 0.020512820512820513
+    },
+    "unreal": {
+      "samples": 601,
+      "nonzero": 181,
+      "positive_r_fraction": 0.3011647254575707
+    }
+  },
+  "epochs30": {
+    "real": {
+      "samples": 195,
+      "nonzero": 11,
+      "positive_r_fraction": 0.05641025641025641
+    },
+    "unreal": {
+      "samples": 601,
+      "nonzero": 185,
+      "positive_r_fraction": 0.30782029950083195
+    }
+  }
+}

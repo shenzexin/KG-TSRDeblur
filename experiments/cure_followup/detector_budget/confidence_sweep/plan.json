@@ -1,0 +1,13 @@
+{
+  "thresholds": [
+    0.01,
+    0.05,
+    0.1,
+    0.25
+  ],
+  "detector_sha256": "b9c6c6484762f525149bd92f2dba99f77d70a65c66904d921f68190c143004ac",
+  "scope": "Validation-only threshold sensitivity; no default replacement or test evaluation; lower thresholds must retain false proposals",
+  "max_candidates": 8,
+  "iou": 0.5,
+  "selection": "no automatic threshold adoption from coverage alone"
+}

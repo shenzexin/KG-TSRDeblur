@@ -3,7 +3,7 @@
 import argparse, hashlib, json, os
 from pathlib import Path
 import numpy as np
-from kg_tsrdeblur.tracking import MultiObjectTracker, box_iou
+from kg_tsrdeblur.tracking import MultiObjectTracker, TrackerConfig, box_iou
 
 
 def attach_prior(candidates, box):
@@ -35,9 +35,17 @@ def main():
     p.add_argument("--detector", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument(
+        "--confidence",
+        type=float,
+        default=0.25,
+        help="Shared detector and tracker confidence threshold",
+    )
+    p.add_argument(
         "--splits", nargs="+", choices=["train", "val", "test"], default=["train", "val", "test"]
     )
     a = p.parse_args()
+    if not 0 <= a.confidence <= 1:
+        p.error("--confidence must be in [0,1]")
     a.output.mkdir(parents=True, exist_ok=False)
     os.environ.setdefault("YOLO_CONFIG_DIR", str((a.output.parent / "yolo_config").resolve()))
     os.environ.setdefault("MPLCONFIGDIR", str((a.output.parent / "mpl_config").resolve()))
@@ -68,7 +76,7 @@ def main():
             predictions = detector.predict(
                 paths[start : start + 16],
                 imgsz=640,
-                conf=0.25,
+                conf=a.confidence,
                 iou=0.5,
                 agnostic_nms=True,
                 device=0,
@@ -93,7 +101,7 @@ def main():
         )
         wanted = {r["frame_index"] for r in bysource[source]}
         for gap in [0, 2, 5]:
-            tracker = MultiObjectTracker()
+            tracker = MultiObjectTracker(TrackerConfig(min_confidence=a.confidence))
             cache = {}
             for index, obs in enumerate(detections):
                 # Fixed recurring observation outages; no frame-state jumps.
@@ -142,6 +150,8 @@ def main():
             dict(
                 detector_sha256=det_hash,
                 splits=list(original),
+                detector_confidence=a.confidence,
+                tracker_min_confidence=a.confidence,
                 observation_source="degraded frames only",
                 tracker_reset="each source",
                 max_candidates=8,
