@@ -1,0 +1,362 @@
+{
+  "sharp_control_42": {
+    "selected_epoch": 0,
+    "validation": {
+      "score": 0.9064379930496216,
+      "conditions": {
+        "real_sharp": 0.9230769276618958,
+        "unreal_sharp": 0.9866888523101807,
+        "real_blur": 0.7692307829856873,
+        "unreal_blur": 0.9467554092407227
+      }
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "score": 0.9064379930496216,
+        "conditions": {
+          "real_sharp": 0.9230769276618958,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9467554092407227
+        }
+      },
+      {
+        "epoch": 1,
+        "loss": 0.0011614277081641413,
+        "score": 0.9042898565530777,
+        "conditions": {
+          "real_sharp": 0.9076923131942749,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7743589878082275,
+          "unreal_blur": 0.9484192728996277
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.0012647093867413713,
+        "score": 0.9060561507940292,
+        "conditions": {
+          "real_sharp": 0.9076923131942749,
+          "unreal_sharp": 0.9833610653877258,
+          "real_blur": 0.7897436022758484,
+          "unreal_blur": 0.9434276223182678
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.001935871009450517,
+        "score": 0.8539762794971466,
+        "conditions": {
+          "real_sharp": 0.8307692408561707,
+          "unreal_sharp": 0.9850249290466309,
+          "real_blur": 0.6666666865348816,
+          "unreal_blur": 0.9334442615509033
+        }
+      }
+    ],
+    "updates": 147,
+    "blur_samples": 0,
+    "sha256": "495842c7dac78be0a667572ea27b68205c2127166575c2f3792258a24895f130"
+  },
+  "mixed_blur_42": {
+    "selected_epoch": 2,
+    "validation": {
+      "score": 0.9208541214466095,
+      "conditions": {
+        "real_sharp": 0.9230769276618958,
+        "unreal_sharp": 0.9883527159690857,
+        "real_blur": 0.8102564215660095,
+        "unreal_blur": 0.961730420589447
+      }
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "score": 0.9064379930496216,
+        "conditions": {
+          "real_sharp": 0.9230769276618958,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9467554092407227
+        }
+      },
+      {
+        "epoch": 1,
+        "loss": 0.15023714447262154,
+        "score": 0.9101817458868027,
+        "conditions": {
+          "real_sharp": 0.9179487228393555,
+          "unreal_sharp": 0.9883527159690857,
+          "real_blur": 0.7743589878082275,
+          "unreal_blur": 0.960066556930542
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.09372871174543564,
+        "score": 0.9208541214466095,
+        "conditions": {
+          "real_sharp": 0.9230769276618958,
+          "unreal_sharp": 0.9883527159690857,
+          "real_blur": 0.8102564215660095,
+          "unreal_blur": 0.961730420589447
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.05932768964094623,
+        "score": 0.9076517820358276,
+        "conditions": {
+          "real_sharp": 0.9179487228393555,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9567387700080872
+        }
+      }
+    ],
+    "updates": 147,
+    "blur_samples": 4620,
+    "sha256": "5cf2f96a2dfaa477ed81011a0488e94ac55674ca10e47078167c24cc85acb2da"
+  },
+  "sharp_control_43": {
+    "selected_epoch": 0,
+    "validation": {
+      "score": 0.9064379930496216,
+      "conditions": {
+        "real_sharp": 0.9230769276618958,
+        "unreal_sharp": 0.9866888523101807,
+        "real_blur": 0.7692307829856873,
+        "unreal_blur": 0.9467554092407227
+      }
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "score": 0.9064379930496216,
+        "conditions": {
+          "real_sharp": 0.9230769276618958,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9467554092407227
+        }
+      },
+      {
+        "epoch": 1,
+        "loss": 0.012280545191617644,
+        "score": 0.900927945971489,
+        "conditions": {
+          "real_sharp": 0.9179487228393555,
+          "unreal_sharp": 0.9833610653877258,
+          "real_blur": 0.7589743733406067,
+          "unreal_blur": 0.9434276223182678
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.0019420938896315902,
+        "score": 0.9051559418439865,
+        "conditions": {
+          "real_sharp": 0.9179487228393555,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9467554092407227
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.0005064019490509499,
+        "score": 0.8996800184249878,
+        "conditions": {
+          "real_sharp": 0.9076923131942749,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9351081252098083
+        }
+      }
+    ],
+    "updates": 147,
+    "blur_samples": 0,
+    "sha256": "495842c7dac78be0a667572ea27b68205c2127166575c2f3792258a24895f130"
+  },
+  "mixed_blur_43": {
+    "selected_epoch": 3,
+    "validation": {
+      "score": 0.9171445071697235,
+      "conditions": {
+        "real_sharp": 0.928205132484436,
+        "unreal_sharp": 0.980033278465271,
+        "real_blur": 0.8102564215660095,
+        "unreal_blur": 0.9500831961631775
+      }
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "score": 0.9064379930496216,
+        "conditions": {
+          "real_sharp": 0.9230769276618958,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9467554092407227
+        }
+      },
+      {
+        "epoch": 1,
+        "loss": 0.1508497664555242,
+        "score": 0.9144780039787292,
+        "conditions": {
+          "real_sharp": 0.9128205180168152,
+          "unreal_sharp": 0.9883527159690857,
+          "real_blur": 0.800000011920929,
+          "unreal_blur": 0.9567387700080872
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.07780184348562866,
+        "score": 0.9089679569005966,
+        "conditions": {
+          "real_sharp": 0.9128205180168152,
+          "unreal_sharp": 0.9850249290466309,
+          "real_blur": 0.7846153974533081,
+          "unreal_blur": 0.9534109830856323
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.06445115800870925,
+        "score": 0.9171445071697235,
+        "conditions": {
+          "real_sharp": 0.928205132484436,
+          "unreal_sharp": 0.980033278465271,
+          "real_blur": 0.8102564215660095,
+          "unreal_blur": 0.9500831961631775
+        }
+      }
+    ],
+    "updates": 147,
+    "blur_samples": 4689,
+    "sha256": "1c6d22c1a2a7e3192c069ba3d3bed10a6b34cf93ec839b07c2826c90a46b4376"
+  },
+  "sharp_control_44": {
+    "selected_epoch": 2,
+    "validation": {
+      "score": 0.9102841317653656,
+      "conditions": {
+        "real_sharp": 0.9179487228393555,
+        "unreal_sharp": 0.9850249290466309,
+        "real_blur": 0.7897436022758484,
+        "unreal_blur": 0.9484192728996277
+      }
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "score": 0.9064379930496216,
+        "conditions": {
+          "real_sharp": 0.9230769276618958,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9467554092407227
+        }
+      },
+      {
+        "epoch": 1,
+        "loss": 0.001540825675201817,
+        "score": 0.9072699397802353,
+        "conditions": {
+          "real_sharp": 0.9076923131942749,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7846153974533081,
+          "unreal_blur": 0.9500831961631775
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.00047965599815235726,
+        "score": 0.9102841317653656,
+        "conditions": {
+          "real_sharp": 0.9179487228393555,
+          "unreal_sharp": 0.9850249290466309,
+          "real_blur": 0.7897436022758484,
+          "unreal_blur": 0.9484192728996277
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.0003575045329400883,
+        "score": 0.9044605046510696,
+        "conditions": {
+          "real_sharp": 0.9179487228393555,
+          "unreal_sharp": 0.9783693552017212,
+          "real_blur": 0.7897436022758484,
+          "unreal_blur": 0.9317803382873535
+        }
+      }
+    ],
+    "updates": 147,
+    "blur_samples": 0,
+    "sha256": "86f7283bd3b7b349664a70d4e9e7d88b869cc3a81d9c4c367111d75912ae201e"
+  },
+  "mixed_blur_44": {
+    "selected_epoch": 2,
+    "validation": {
+      "score": 0.9127458482980728,
+      "conditions": {
+        "real_sharp": 0.9179487228393555,
+        "unreal_sharp": 0.981697142124176,
+        "real_blur": 0.7846153974533081,
+        "unreal_blur": 0.9667221307754517
+      }
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "score": 0.9064379930496216,
+        "conditions": {
+          "real_sharp": 0.9230769276618958,
+          "unreal_sharp": 0.9866888523101807,
+          "real_blur": 0.7692307829856873,
+          "unreal_blur": 0.9467554092407227
+        }
+      },
+      {
+        "epoch": 1,
+        "loss": 0.1442823517130336,
+        "score": 0.9123298674821854,
+        "conditions": {
+          "real_sharp": 0.9230769276618958,
+          "unreal_sharp": 0.9850249290466309,
+          "real_blur": 0.7794871926307678,
+          "unreal_blur": 0.961730420589447
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.07017936640447575,
+        "score": 0.9127458482980728,
+        "conditions": {
+          "real_sharp": 0.9179487228393555,
+          "unreal_sharp": 0.981697142124176,
+          "real_blur": 0.7846153974533081,
+          "unreal_blur": 0.9667221307754517
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.049306321127562336,
+        "score": 0.9059537500143051,
+        "conditions": {
+          "real_sharp": 0.9025641083717346,
+          "unreal_sharp": 0.981697142124176,
+          "real_blur": 0.7794871926307678,
+          "unreal_blur": 0.960066556930542
+        }
+      }
+    ],
+    "updates": 147,
+    "blur_samples": 4604,
+    "sha256": "767f7daef75e80876d14b60d2ac25447fba4b0feaed940d00bf73dcf22c98649"
+  }
+}

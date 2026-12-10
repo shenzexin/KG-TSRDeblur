@@ -61,6 +61,8 @@ The [KGTSR Synthetic Motion Sequences](datasets/kgtsr_motion/README.md) subset p
 
 The local [CURE-TSD challenge-free base acquisition](experiments/cure_base_acquisition/README.md) is now complete:98 videos and98 annotations,29,400 decoded frames (~4.41GB). Source02_40 retains decoder warnings and remains excluded by the existing integrity rule. Raw files are not redistributed. Existing trained-subset reports and the four-source frozen benchmark are separate from this expanded acquisition.
 
+A matched [classifier adaptation diagnostic](experiments/cure_classifier_adaptation/README.md) provides six selected weights (two arms, three shared-initialization adaptation seeds). Blur-mixed fine-tuning raises mean input recognition on the previously inspected real test sets, but source-bootstrap intervals cross zero and frozen restoration still trails the same heads on input. These diagnostic heads do not replace primary scores or establish a deblurring gain.
+
 ## Install
 
 Python 3.10+ is required. CPU validation used Python 3.12, PyTorch 2.7.1 and torchvision 0.22.1. A CUDA GPU is recommended for research training.

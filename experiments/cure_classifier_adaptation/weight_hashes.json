@@ -1,0 +1,32 @@
+[
+  {
+    "file": "mixed_blur_42.pt",
+    "bytes": 6242975,
+    "sha256": "5cf2f96a2dfaa477ed81011a0488e94ac55674ca10e47078167c24cc85acb2da"
+  },
+  {
+    "file": "mixed_blur_43.pt",
+    "bytes": 6242975,
+    "sha256": "1c6d22c1a2a7e3192c069ba3d3bed10a6b34cf93ec839b07c2826c90a46b4376"
+  },
+  {
+    "file": "mixed_blur_44.pt",
+    "bytes": 6242975,
+    "sha256": "767f7daef75e80876d14b60d2ac25447fba4b0feaed940d00bf73dcf22c98649"
+  },
+  {
+    "file": "sharp_control_42.pt",
+    "bytes": 6242975,
+    "sha256": "495842c7dac78be0a667572ea27b68205c2127166575c2f3792258a24895f130"
+  },
+  {
+    "file": "sharp_control_43.pt",
+    "bytes": 6242975,
+    "sha256": "495842c7dac78be0a667572ea27b68205c2127166575c2f3792258a24895f130"
+  },
+  {
+    "file": "sharp_control_44.pt",
+    "bytes": 6242975,
+    "sha256": "86f7283bd3b7b349664a70d4e9e7d88b869cc3a81d9c4c367111d75912ae201e"
+  }
+]
