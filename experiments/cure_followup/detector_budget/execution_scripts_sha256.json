@@ -1,0 +1,6 @@
+{
+  "finish_detector_budget.py": "216f25d7281a1eedfaa15235e3ff95e11c28bec1a4f4151d71b794d3781f4df4",
+  "verify_detector_budget.py": "c78d26e21db4356ab8300c6dd53de4b142bc69aa33d997e41718cce5a53258be",
+  "sweep_cure_confidence.py": "0f9d63c47a3717f0be362801c53669941ffa2e9ba7bd7bd16b670a1751b60797",
+  "sweep_cure_coupled_thresholds.py": "19ebeb7912831856ab7b3dc56dc1193fb5d243f75d16d2a649eb4b717895e8a8"
+}

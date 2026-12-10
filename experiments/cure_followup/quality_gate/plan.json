@@ -1,0 +1,26 @@
+{
+  "scope": "Train-source-fitted scalar residual-strength gate; validation selection only; previously inspected test not opened",
+  "alpha_grid": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "ridge_candidates": [
+    1,
+    10,
+    100
+  ],
+  "folds": 3,
+  "fold_assignment": "lexically sorted training source IDs modulo3",
+  "target": "train sample alpha minimizing MSE + .001 * classifier42 CE",
+  "features": "input RGB mean/std, grayscale gradient mean/std, input classifier entropy/max prob, residual absolute mean/std, restored entropy/maxprob, reliability; no GT feature, source/domain/class ID excluded",
+  "arms": [
+    "r0",
+    "guided"
+  ],
+  "selection": "both validation domains Top1 >= input and PSNR >= input-.1; rank mean domain Top1 then mean domain PSNR; input fallback",
+  "holdout": "01_05/01_06/01_07/01_08 if officially accessible and not previously evaluated; evaluate once only after frozen selection; do not alter models based on holdout",
+  "limits": "single seed; restorers trained on same train sources, gate CV is conditional on frozen restorers, not complete nested backbone refitting"
+}

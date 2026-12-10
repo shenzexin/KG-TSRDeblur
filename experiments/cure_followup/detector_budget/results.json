@@ -1,0 +1,53 @@
+{
+  "scope": "Single-seed validation-only detector training-budget diagnostic; no test evaluation, not pipeline recovery gains",
+  "baseline10": {
+    "epoch": 10.0,
+    "time": 276.908,
+    "train/box_loss": 1.88784,
+    "train/cls_loss": 1.53473,
+    "train/dfl_loss": 0.80552,
+    "metrics/precision(B)": 0.44669,
+    "metrics/recall(B)": 0.32967,
+    "metrics/mAP50(B)": 0.33962,
+    "metrics/mAP50-95(B)": 0.20523,
+    "val/box_loss": 2.12589,
+    "val/cls_loss": 3.15322,
+    "val/dfl_loss": 0.85601,
+    "lr/pg0": 6.0604e-05,
+    "lr/pg1": 6.0604e-05,
+    "lr/pg2": 6.0604e-05
+  },
+  "budget30": {
+    "epoch": 21.0,
+    "time": 582.675,
+    "train/box_loss": 1.68282,
+    "train/cls_loss": 0.94787,
+    "train/dfl_loss": 0.78325,
+    "metrics/precision(B)": 0.4319,
+    "metrics/recall(B)": 0.36278,
+    "metrics/mAP50(B)": 0.37598,
+    "metrics/mAP50-95(B)": 0.2326,
+    "val/box_loss": 2.06046,
+    "val/cls_loss": 3.13319,
+    "val/dfl_loss": 0.86387,
+    "lr/pg0": 0.00018904,
+    "lr/pg1": 0.00018904,
+    "lr/pg2": 0.00018904
+  },
+  "coverage10": {
+    "samples": 796,
+    "nonzero": 185,
+    "above_005": 171,
+    "mean": 0.0889360852087234,
+    "max": 0.9287341367255013
+  },
+  "coverage30": {
+    "samples": 796,
+    "nonzero": 196,
+    "above_005": 182,
+    "mean": 0.1140754910399409,
+    "max": 0.9706606618941825
+  },
+  "augmentation": "Old10 closed mosaic at epoch zero; new30 explicitly mosaic0 close_mosaic0. Earlier mismatched detector30 aborted and retained.",
+  "sha256": "adff13cc3a3b9f705ac677ab97e9f231935efc1fc1af652134444cb90c937633"
+}

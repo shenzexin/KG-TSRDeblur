@@ -1,0 +1,12 @@
+{
+  "zero_identity.pt": {
+    "sha256": "767628ca7ec799c03b68c77005daa0e3017a0311e3a126312a7834cd6888f33a",
+    "selected_step": 500,
+    "finite_forward": true
+  },
+  "guided_identity.pt": {
+    "sha256": "caf191e222a185bf5eab1141e1452d7110953327bbf1acd4ea828d1c2fe6bb49",
+    "selected_step": 250,
+    "finite_forward": true
+  }
+}

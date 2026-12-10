@@ -1,0 +1,25 @@
+{
+  "scope": "Validation-only padding audit; exact crop-derived rectangular content masks; reference padding explicitly verified zero; not manuscript metric",
+  "metrics": {
+    "real": {
+      "samples": 195,
+      "mean_content_fraction": 0.8953125,
+      "input_content_psnr": 26.840349158262594,
+      "input_full_psnr": 27.339222066830366,
+      "r0_content_psnr": 24.957855557172728,
+      "r0_full_psnr": 25.44719523894481,
+      "guided_content_psnr": 23.50047830434946,
+      "guided_full_psnr": 23.99435198857234
+    },
+    "unreal": {
+      "samples": 601,
+      "mean_content_fraction": 0.9418417221297837,
+      "input_content_psnr": 24.584796588155076,
+      "input_full_psnr": 24.85987708175837,
+      "r0_content_psnr": 25.507446131968063,
+      "r0_full_psnr": 25.77946266517068,
+      "guided_content_psnr": 25.407308307146273,
+      "guided_full_psnr": 25.679103019828606
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "tracker_min_confidence": 0.25,
+  "clarification": "The first detector-threshold scan kept tracker default .25. Thus prior availability was unchanged. This is retained as a detector-only control, not evidence that thresholds have no effect."
+}

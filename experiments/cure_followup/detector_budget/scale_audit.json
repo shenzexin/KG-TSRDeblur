@@ -1,0 +1,65 @@
+{
+  "scope": "Train/validation GT box sizes at actual detector input640x486, every10th frame; no test read",
+  "results": {
+    "train": {
+      "real": {
+        "sources": 20,
+        "frames": 600,
+        "objects": 507,
+        "min_side_median_px": 6.29126028,
+        "min_side_below8_fraction": 0.6291913214990138,
+        "bins_min_side_px": {
+          "lt4": 118,
+          "4to8": 201,
+          "8to16": 131,
+          "16to32": 46,
+          "ge32": 11
+        }
+      },
+      "unreal": {
+        "sources": 19,
+        "frames": 570,
+        "objects": 1086,
+        "min_side_median_px": 6.6830464,
+        "min_side_below8_fraction": 0.6104972375690608,
+        "bins_min_side_px": {
+          "lt4": 92,
+          "4to8": 571,
+          "8to16": 291,
+          "16to32": 123,
+          "ge32": 9
+        }
+      }
+    },
+    "val": {
+      "real": {
+        "sources": 3,
+        "frames": 90,
+        "objects": 99,
+        "min_side_median_px": 9.43689528,
+        "min_side_below8_fraction": 0.45454545454545453,
+        "bins_min_side_px": {
+          "lt4": 3,
+          "4to8": 42,
+          "8to16": 44,
+          "16to32": 8,
+          "ge32": 2
+        }
+      },
+      "unreal": {
+        "sources": 5,
+        "frames": 150,
+        "objects": 308,
+        "min_side_median_px": 7.2734789300000005,
+        "min_side_below8_fraction": 0.5681818181818182,
+        "bins_min_side_px": {
+          "lt4": 15,
+          "4to8": 160,
+          "8to16": 93,
+          "16to32": 37,
+          "ge32": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "scope": "Post-hoc validation-only diagnostic; severity uses input/reference PSNR and cannot be used as a deployable feature; thresholds20/30dB fixed before this calculation",
+  "results": {
+    "r0_fixed_0.5": {
+      "real": {
+        "input_PSNR_lt20": {
+          "samples": 55,
+          "sources": 3,
+          "input_psnr": 16.755722791498357,
+          "psnr_delta": 0.3093821612271396,
+          "top1_delta": 0.05454545454545454
+        },
+        "input_PSNR_20to30": {
+          "samples": 71,
+          "sources": 3,
+          "input_psnr": 24.114627488901917,
+          "psnr_delta": 0.1760791993476975,
+          "top1_delta": -0.014084507042253521
+        },
+        "input_PSNR_ge30": {
+          "samples": 69,
+          "sources": 2,
+          "input_psnr": 39.093405765035875,
+          "psnr_delta": -2.6382065372190615,
+          "top1_delta": 0.0
+        }
+      },
+      "unreal": {
+        "input_PSNR_lt20": {
+          "samples": 119,
+          "sources": 5,
+          "input_psnr": 18.477813279929283,
+          "psnr_delta": 0.7110349350616711,
+          "top1_delta": 0.0
+        },
+        "input_PSNR_20to30": {
+          "samples": 364,
+          "sources": 5,
+          "input_psnr": 24.54730169589703,
+          "psnr_delta": 0.6774122007600554,
+          "top1_delta": 0.01098901098901099
+        },
+        "input_PSNR_ge30": {
+          "samples": 118,
+          "sources": 5,
+          "input_psnr": 32.26024176710743,
+          "psnr_delta": 0.503242379527981,
+          "top1_delta": 0.0
+        }
+      }
+    },
+    "r0_fixed_1": {
+      "real": {
+        "input_PSNR_lt20": {
+          "samples": 55,
+          "sources": 3,
+          "input_psnr": 16.755722791498357,
+          "psnr_delta": 0.4685542540116744,
+          "top1_delta": 0.05454545454545454
+        },
+        "input_PSNR_20to30": {
+          "samples": 71,
+          "sources": 3,
+          "input_psnr": 24.114627488901917,
+          "psnr_delta": 0.09650740824954611,
+          "top1_delta": 0.0
+        },
+        "input_PSNR_ge30": {
+          "samples": 69,
+          "sources": 2,
+          "input_psnr": 39.093405765035875,
+          "psnr_delta": -5.819822339044101,
+          "top1_delta": 0.0
+        }
+      },
+      "unreal": {
+        "input_PSNR_lt20": {
+          "samples": 119,
+          "sources": 5,
+          "input_psnr": 18.477813279929283,
+          "psnr_delta": 1.1534012465917765,
+          "top1_delta": 0.01680672268907563
+        },
+        "input_PSNR_20to30": {
+          "samples": 364,
+          "sources": 5,
+          "input_psnr": 24.54730169589703,
+          "psnr_delta": 1.032328731411106,
+          "top1_delta": 0.016483516483516484
+        },
+        "input_PSNR_ge30": {
+          "samples": 118,
+          "sources": 5,
+          "input_psnr": 32.26024176710743,
+          "psnr_delta": 0.3360044834977489,
+          "top1_delta": 0.0
+        }
+      }
+    },
+    "r0_adaptive": {
+      "real": {
+        "input_PSNR_lt20": {
+          "samples": 55,
+          "sources": 3,
+          "input_psnr": 16.755722791498357,
+          "psnr_delta": 0.42892478596080436,
+          "top1_delta": 0.05454545454545454
+        },
+        "input_PSNR_20to30": {
+          "samples": 71,
+          "sources": 3,
+          "input_psnr": 24.114627488901917,
+          "psnr_delta": 0.16688371040451694,
+          "top1_delta": -0.014084507042253521
+        },
+        "input_PSNR_ge30": {
+          "samples": 69,
+          "sources": 2,
+          "input_psnr": 39.093405765035875,
+          "psnr_delta": -4.109869832577913,
+          "top1_delta": 0.0
+        }
+      },
+      "unreal": {
+        "input_PSNR_lt20": {
+          "samples": 119,
+          "sources": 5,
+          "input_psnr": 18.477813279929283,
+          "psnr_delta": 1.1036055108078389,
+          "top1_delta": 0.0
+        },
+        "input_PSNR_20to30": {
+          "samples": 364,
+          "sources": 5,
+          "input_psnr": 24.54730169589703,
+          "psnr_delta": 0.97193206011594,
+          "top1_delta": 0.013736263736263736
+        },
+        "input_PSNR_ge30": {
+          "samples": 118,
+          "sources": 5,
+          "input_psnr": 32.26024176710743,
+          "psnr_delta": 0.48982448901160286,
+          "top1_delta": 0.0
+        }
+      }
+    },
+    "guided_fixed_1": {
+      "real": {
+        "input_PSNR_lt20": {
+          "samples": 55,
+          "sources": 3,
+          "input_psnr": 16.755722791498357,
+          "psnr_delta": 0.4670442581176758,
+          "top1_delta": 0.05454545454545454
+        },
+        "input_PSNR_20to30": {
+          "samples": 71,
+          "sources": 3,
+          "input_psnr": 24.114627488901917,
+          "psnr_delta": -0.24862015415245378,
+          "top1_delta": -0.014084507042253521
+        },
+        "input_PSNR_ge30": {
+          "samples": 69,
+          "sources": 2,
+          "input_psnr": 39.093405765035875,
+          "psnr_delta": -9.569348819013955,
+          "top1_delta": 0.0
+        }
+      },
+      "unreal": {
+        "input_PSNR_lt20": {
+          "samples": 119,
+          "sources": 5,
+          "input_psnr": 18.477813279929283,
+          "psnr_delta": 1.1575560289270737,
+          "top1_delta": 0.01680672268907563
+        },
+        "input_PSNR_20to30": {
+          "samples": 364,
+          "sources": 5,
+          "input_psnr": 24.54730169589703,
+          "psnr_delta": 0.9962937176882566,
+          "top1_delta": 0.013736263736263736
+        },
+        "input_PSNR_ge30": {
+          "samples": 118,
+          "sources": 5,
+          "input_psnr": 32.26024176710743,
+          "psnr_delta": -0.06818043983588784,
+          "top1_delta": 0.00847457627118644
+        }
+      }
+    },
+    "guided_adaptive": {
+      "real": {
+        "input_PSNR_lt20": {
+          "samples": 55,
+          "sources": 3,
+          "input_psnr": 16.755722791498357,
+          "psnr_delta": 0.44615736874667083,
+          "top1_delta": 0.03636363636363636
+        },
+        "input_PSNR_20to30": {
+          "samples": 71,
+          "sources": 3,
+          "input_psnr": 24.114627488901917,
+          "psnr_delta": -0.009783167234608824,
+          "top1_delta": -0.014084507042253521
+        },
+        "input_PSNR_ge30": {
+          "samples": 69,
+          "sources": 2,
+          "input_psnr": 39.093405765035875,
+          "psnr_delta": -7.191308532935985,
+          "top1_delta": 0.0
+        }
+      },
+      "unreal": {
+        "input_PSNR_lt20": {
+          "samples": 119,
+          "sources": 5,
+          "input_psnr": 18.477813279929283,
+          "psnr_delta": 1.099096755019757,
+          "top1_delta": 0.008403361344537815
+        },
+        "input_PSNR_20to30": {
+          "samples": 364,
+          "sources": 5,
+          "input_psnr": 24.54730169589703,
+          "psnr_delta": 0.9634965487888881,
+          "top1_delta": 0.01098901098901099
+        },
+        "input_PSNR_ge30": {
+          "samples": 118,
+          "sources": 5,
+          "input_psnr": 32.26024176710743,
+          "psnr_delta": 0.3449794963254767,
+          "top1_delta": 0.0
+        }
+      }
+    }
+  }
+}

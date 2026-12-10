@@ -1,0 +1,9 @@
+{
+  "csv_epoch_uniquely_matching_selected_metrics": 21,
+  "selected_metrics_verified": true,
+  "sha256": "adff13cc3a3b9f705ac677ab97e9f231935efc1fc1af652134444cb90c937633",
+  "classes": 14,
+  "finite_forward": true,
+  "cached_validation_sources": 8,
+  "test_read": false
+}

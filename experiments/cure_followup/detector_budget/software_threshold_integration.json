@@ -1,0 +1,8 @@
+{
+  "threshold": 0.05,
+  "nms_iou": 0.5,
+  "decoded_output_frames": 12,
+  "logged_frames": 12,
+  "mean_candidate_count": 1.75,
+  "scope": "Software integration only; not performance measurement or recognition gain"
+}

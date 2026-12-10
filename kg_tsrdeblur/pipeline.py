@@ -102,7 +102,9 @@ def main():
     os.environ.setdefault('YOLO_CONFIG_DIR', str(cache/'ultralytics-settings'))
     os.environ.setdefault('MPLCONFIGDIR', str(cache/'matplotlib'))
     from ultralytics import YOLO
-    cfg = TrackerConfig(**json.loads(Path(a.tracker_config).read_text())) if a.tracker_config else None
+    cfg = TrackerConfig(**json.loads(Path(a.tracker_config).read_text())) if a.tracker_config else TrackerConfig()
+    if not 0 <= cfg.min_confidence <= 1 or not 0 <= cfg.nms_iou <= 1:
+        p.error('Tracker confidence and NMS thresholds must be in [0,1]')
     pipe = PerceptionPipeline(load_restorer(a.restorer, a.device)[0], load_classifier(a.classifier, a.device),
                               cfg, fixed_reliability=a.fixed_reliability, zero_reliability=a.zero_reliability)
     detector = YOLO(a.detector)
@@ -139,7 +141,7 @@ def main():
                 if frame_index in gaps:
                     detections = np.empty((0, 5))
                 else:
-                    prediction = detector.predict(bgr, imgsz=640, conf=0.25, iou=0.5, agnostic_nms=True,
+                    prediction = detector.predict(bgr, imgsz=640, conf=cfg.min_confidence, iou=cfg.nms_iou, agnostic_nms=True,
                                                   device=a.device, verbose=False)[0]
                     boxes = prediction.boxes
                     detections = np.c_[boxes.xyxy.cpu().numpy(), boxes.conf.cpu().numpy()]

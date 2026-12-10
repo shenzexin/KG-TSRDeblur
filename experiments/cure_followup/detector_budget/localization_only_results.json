@@ -1,0 +1,97 @@
+{
+  "scope": "Validation native proposals, all classes collapsed; localization diagnostic, not traffic-sign recognition metric; conf>=.25, max8, every10th frame",
+  "methods": {
+    "epochs10": {
+      "real": {
+        "ap50": 0.009900990099009901,
+        "ap50_95": 0.0029702970297029703,
+        "precision_at_025": 0.5,
+        "recall_at_025": 0.010101010101010102,
+        "f1_at_025": 0.019801980198019802,
+        "tp": 1,
+        "fp": 1,
+        "fn": 98,
+        "gt": 99,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 99,
+            "tp": 1,
+            "fp": 1,
+            "fn": 98,
+            "ap50": 0.009900990099009901
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.251314020290918,
+        "ap50_95": 0.14542066439863807,
+        "precision_at_025": 0.9753086419753086,
+        "recall_at_025": 0.2564935064935065,
+        "f1_at_025": 0.40616966580976865,
+        "tp": 79,
+        "fp": 2,
+        "fn": 229,
+        "gt": 308,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 308,
+            "tp": 79,
+            "fp": 2,
+            "fn": 229,
+            "ap50": 0.251314020290918
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    },
+    "epochs30": {
+      "real": {
+        "ap50": 0.0297029702970297,
+        "ap50_95": 0.011386138613861386,
+        "precision_at_025": 0.42857142857142855,
+        "recall_at_025": 0.030303030303030304,
+        "f1_at_025": 0.05660377358490566,
+        "tp": 3,
+        "fp": 4,
+        "fn": 96,
+        "gt": 99,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 99,
+            "tp": 3,
+            "fp": 4,
+            "fn": 96,
+            "ap50": 0.0297029702970297
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      },
+      "unreal": {
+        "ap50": 0.29267920069389985,
+        "ap50_95": 0.17300500288963777,
+        "precision_at_025": 0.9484536082474226,
+        "recall_at_025": 0.2987012987012987,
+        "f1_at_025": 0.454320987654321,
+        "tp": 92,
+        "fp": 5,
+        "fn": 216,
+        "gt": 308,
+        "per_class": [
+          {
+            "label": 0,
+            "gt": 308,
+            "tp": 92,
+            "fp": 5,
+            "fn": 216,
+            "ap50": 0.29267920069389985
+          }
+        ],
+        "policy": "101 recall points, mean over GT-present classes; fixed top8 tracker candidates from detector conf>=0.25; classification score=detector confidence*class probability; no COCO area/ignore/maxDet conventions claimed"
+      }
+    }
+  }
+}

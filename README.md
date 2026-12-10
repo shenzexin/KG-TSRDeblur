@@ -35,6 +35,8 @@ See [protocol and commands](docs/CURE_EXTENSION.md), [measured results](experime
 
 That command accepts a source video; the reported synthetic benchmark requires the degradation/preparation protocol in the extension instructions. An official GoPro model is a different-training transfer reference, not a matched-training SOTA comparison. Raw CURE-TSD videos are obtained separately under the dataset authors' terms.
 
+The later [validation-only follow-up](experiments/cure_followup/README.md) adds identity-preservation training, train-source-fitted restoration strength, fixed-strength controls, degradation stratification and a content-only padding audit. The learned strength gates fail the preset two-domain validation rule; only no restoration passes. These negative findings and the HTTP403 blocker for four new independent sources are retained. Default weights remain unchanged.
+
 ## Included
 
 - Eight-state constant-velocity Kalman filter, IoU/Hungarian association, innovation gating, three-hit confirmation and five-frame propagation.

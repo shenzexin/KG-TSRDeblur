@@ -1,0 +1,102 @@
+{
+  "scope": "Validation localization-only proposals, threshold-specific native top8, IoU.5; not class recognition or restoration performance; GT misses/false proposals included",
+  "confidence025_consistency_verified": true,
+  "metrics": {
+    "0.01": {
+      "real": {
+        "tp": 21,
+        "fp": 149,
+        "fn": 78,
+        "roi_samples": 195,
+        "positive_prior": 11,
+        "localization_precision": 0.12352941176470589,
+        "localization_recall": 0.21212121212121213,
+        "localization_f1": 0.15613382899628253,
+        "prior_fraction": 0.05641025641025641
+      },
+      "unreal": {
+        "tp": 262,
+        "fp": 143,
+        "fn": 46,
+        "roi_samples": 601,
+        "positive_prior": 185,
+        "localization_precision": 0.6469135802469136,
+        "localization_recall": 0.8506493506493507,
+        "localization_f1": 0.7349228611500701,
+        "prior_fraction": 0.30782029950083195
+      }
+    },
+    "0.05": {
+      "real": {
+        "tp": 13,
+        "fp": 28,
+        "fn": 86,
+        "roi_samples": 195,
+        "positive_prior": 11,
+        "localization_precision": 0.3170731707317073,
+        "localization_recall": 0.13131313131313133,
+        "localization_f1": 0.18571428571428572,
+        "prior_fraction": 0.05641025641025641
+      },
+      "unreal": {
+        "tp": 216,
+        "fp": 46,
+        "fn": 92,
+        "roi_samples": 601,
+        "positive_prior": 185,
+        "localization_precision": 0.8244274809160306,
+        "localization_recall": 0.7012987012987013,
+        "localization_f1": 0.7578947368421053,
+        "prior_fraction": 0.30782029950083195
+      }
+    },
+    "0.1": {
+      "real": {
+        "tp": 7,
+        "fp": 9,
+        "fn": 92,
+        "roi_samples": 195,
+        "positive_prior": 11,
+        "localization_precision": 0.4375,
+        "localization_recall": 0.0707070707070707,
+        "localization_f1": 0.12173913043478261,
+        "prior_fraction": 0.05641025641025641
+      },
+      "unreal": {
+        "tp": 175,
+        "fp": 24,
+        "fn": 133,
+        "roi_samples": 601,
+        "positive_prior": 185,
+        "localization_precision": 0.8793969849246231,
+        "localization_recall": 0.5681818181818182,
+        "localization_f1": 0.6903353057199211,
+        "prior_fraction": 0.30782029950083195
+      }
+    },
+    "0.25": {
+      "real": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 96,
+        "roi_samples": 195,
+        "positive_prior": 11,
+        "localization_precision": 0.42857142857142855,
+        "localization_recall": 0.030303030303030304,
+        "localization_f1": 0.05660377358490566,
+        "prior_fraction": 0.05641025641025641
+      },
+      "unreal": {
+        "tp": 92,
+        "fp": 5,
+        "fn": 216,
+        "roi_samples": 601,
+        "positive_prior": 185,
+        "localization_precision": 0.9484536082474226,
+        "localization_recall": 0.2987012987012987,
+        "localization_f1": 0.454320987654321,
+        "prior_fraction": 0.30782029950083195
+      }
+    }
+  }
+}

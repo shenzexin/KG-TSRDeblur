@@ -1,0 +1,133 @@
+{
+  "scope": "Validation-only class-agnostic tracker-candidate localization and GT-ROI matched prior availability; not recognition or restored performance",
+  "metrics": {
+    "0.01": {
+      "real": {
+        "roi_samples": 195,
+        "nonzero": 52,
+        "above005": 26,
+        "reliability_sum": 6.334984529275791,
+        "candidate_tp": 26,
+        "candidate_fp": 202,
+        "candidate_fn": 73,
+        "prior_fraction": 0.26666666666666666,
+        "above005_fraction": 0.13333333333333333,
+        "mean_reliability": 0.03248710015013226,
+        "candidate_localization_precision": 0.11403508771929824,
+        "candidate_localization_recall": 0.26262626262626265,
+        "candidate_localization_f1": 0.15902140672782875
+      },
+      "unreal": {
+        "roi_samples": 601,
+        "nonzero": 493,
+        "above005": 378,
+        "reliability_sum": 117.73014681310195,
+        "candidate_tp": 262,
+        "candidate_fp": 203,
+        "candidate_fn": 46,
+        "prior_fraction": 0.8202995008319468,
+        "above005_fraction": 0.6289517470881864,
+        "mean_reliability": 0.19589042730965384,
+        "candidate_localization_precision": 0.5634408602150538,
+        "candidate_localization_recall": 0.8506493506493507,
+        "candidate_localization_f1": 0.6778783958602846
+      }
+    },
+    "0.05": {
+      "real": {
+        "roi_samples": 195,
+        "nonzero": 31,
+        "above005": 21,
+        "reliability_sum": 5.269585005091661,
+        "candidate_tp": 15,
+        "candidate_fp": 50,
+        "candidate_fn": 84,
+        "prior_fraction": 0.15897435897435896,
+        "above005_fraction": 0.1076923076923077,
+        "mean_reliability": 0.0270235128466239,
+        "candidate_localization_precision": 0.23076923076923078,
+        "candidate_localization_recall": 0.15151515151515152,
+        "candidate_localization_f1": 0.18292682926829268
+      },
+      "unreal": {
+        "roi_samples": 601,
+        "nonzero": 422,
+        "above005": 368,
+        "reliability_sum": 114.85722291053098,
+        "candidate_tp": 231,
+        "candidate_fp": 73,
+        "candidate_fn": 77,
+        "prior_fraction": 0.7021630615640599,
+        "above005_fraction": 0.6123128119800333,
+        "mean_reliability": 0.1911101878710998,
+        "candidate_localization_precision": 0.7598684210526315,
+        "candidate_localization_recall": 0.75,
+        "candidate_localization_f1": 0.7549019607843137
+      }
+    },
+    "0.1": {
+      "real": {
+        "roi_samples": 195,
+        "nonzero": 13,
+        "above005": 13,
+        "reliability_sum": 4.116161369857845,
+        "candidate_tp": 8,
+        "candidate_fp": 16,
+        "candidate_fn": 91,
+        "prior_fraction": 0.06666666666666667,
+        "above005_fraction": 0.06666666666666667,
+        "mean_reliability": 0.021108519845424844,
+        "candidate_localization_precision": 0.3333333333333333,
+        "candidate_localization_recall": 0.08080808080808081,
+        "candidate_localization_f1": 0.13008130081300814
+      },
+      "unreal": {
+        "roi_samples": 601,
+        "nonzero": 343,
+        "above005": 299,
+        "reliability_sum": 108.28383171924796,
+        "candidate_tp": 192,
+        "candidate_fp": 40,
+        "candidate_fn": 116,
+        "prior_fraction": 0.5707154742096506,
+        "above005_fraction": 0.49750415973377704,
+        "mean_reliability": 0.18017276492387346,
+        "candidate_localization_precision": 0.8275862068965517,
+        "candidate_localization_recall": 0.6233766233766234,
+        "candidate_localization_f1": 0.7111111111111111
+      }
+    },
+    "0.25": {
+      "real": {
+        "roi_samples": 195,
+        "nonzero": 11,
+        "above005": 11,
+        "reliability_sum": 4.0727538867634365,
+        "candidate_tp": 4,
+        "candidate_fp": 7,
+        "candidate_fn": 95,
+        "prior_fraction": 0.05641025641025641,
+        "above005_fraction": 0.05641025641025641,
+        "mean_reliability": 0.020885917368017624,
+        "candidate_localization_precision": 0.36363636363636365,
+        "candidate_localization_recall": 0.04040404040404041,
+        "candidate_localization_f1": 0.07272727272727272
+      },
+      "unreal": {
+        "roi_samples": 601,
+        "nonzero": 185,
+        "above005": 171,
+        "reliability_sum": 86.73133698102957,
+        "candidate_tp": 107,
+        "candidate_fp": 10,
+        "candidate_fn": 201,
+        "prior_fraction": 0.30782029950083195,
+        "above005_fraction": 0.28452579034941766,
+        "mean_reliability": 0.14431170878707084,
+        "candidate_localization_precision": 0.9145299145299145,
+        "candidate_localization_recall": 0.3474025974025974,
+        "candidate_localization_f1": 0.5035294117647059
+      }
+    }
+  }
+}
