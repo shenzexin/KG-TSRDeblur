@@ -1,0 +1,38 @@
+{
+  "0": {
+    "train": {
+      "samples": 3840,
+      "nonzero": 0,
+      "mean": 0.0
+    },
+    "val": {
+      "samples": 1440,
+      "nonzero": 0,
+      "mean": 0.0
+    }
+  },
+  "3": {
+    "train": {
+      "samples": 3840,
+      "nonzero": 0,
+      "mean": 0.0
+    },
+    "val": {
+      "samples": 1440,
+      "nonzero": 0,
+      "mean": 0.0
+    }
+  },
+  "5": {
+    "train": {
+      "samples": 3840,
+      "nonzero": 0,
+      "mean": 0.0
+    },
+    "val": {
+      "samples": 1440,
+      "nonzero": 0,
+      "mean": 0.0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "train": {
+    "sources": 160,
+    "sequences": 320,
+    "rois": 3840
+  },
+  "val": {
+    "sources": 60,
+    "sequences": 120,
+    "rois": 1440
+  },
+  "test": {
+    "sources": 60,
+    "sequences": 120,
+    "rois": 1440
+  }
+}

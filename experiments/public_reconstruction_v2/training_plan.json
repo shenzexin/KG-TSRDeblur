@@ -1,0 +1,61 @@
+{
+  "scope": "New public reconstruction: controlled synthetic20-class ROI sequences; not recovered9.1M/private-video experiment",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_seed": 42,
+  "arms": [
+    "zero",
+    "guided"
+  ],
+  "steps": 800,
+  "batch": 8,
+  "lr": 0.0001,
+  "validation_steps": [
+    0,
+    400,
+    800
+  ],
+  "loss": "Both arms L1+0.1SSIM+0.01complexFFT+0.1CE; same frozen20-class sharp classifier",
+  "initialization": "Same published static reconstruction backbone; final motion-correction projection zero-initialized in both arms; RGB head unchanged",
+  "selection": "Validation Top1, then PSNR, earliest tie; initialization included",
+  "classifier_sha256": "c2189d97eb31a129ecca67152031fa99b47622a7fcabe050791b47032af9fbaa",
+  "initial_sha256": "9f003bc7a384221c23b4833ae83693c2f392d6adf8a969d870d0b935a33e614a",
+  "source_manifest_sha256": "37c9ada543448f07bf8a09f1e66d214efe51b7403a0ba6d691a8b5dee5819332",
+  "classes_sha256": "2657f11020f53cd9f624ab3b8d4c0c531aae0bde6dc77aa8370da902e5f9c492",
+  "fit_prior_protocol": {
+    "detector_sha256": "80b664ec93a829aedbf92ef4978c71b1dc9a9c738472a018e640c8dbcfdfed61",
+    "confidence": 0.25,
+    "detector_size": 640,
+    "causal": true,
+    "gt_use": "Fixed ROI matching and evaluation only, never detector/tracker observations",
+    "gap_rule": "Withhold frames7..7+gap-1 after six preceding frames",
+    "proposal_recall_counts": {
+      "0": [
+        5128,
+        5280
+      ],
+      "3": [
+        4940,
+        5280
+      ],
+      "5": [
+        4514,
+        5280
+      ]
+    },
+    "scope": "Controlled synthetic selected-sign ROI benchmark, not captured driving or full-frame precision"
+  },
+  "test_status": "Source-image test partition was inspected in earlier static experiments; new motion protocol frozen before any test inference; exploratory, not untouched-source confirmation",
+  "success_rule": "Stable recognition: all three guided-minus-trained-zero Top1 deltas positive, primary42 paired source-bootstrap95 lower>0. Motion use: all three same-guided-checkpoint native-minus-zero deltas positive, primary42 lower>0. Gap/fixed/no-velocity controls are secondary; no test selection.",
+  "limitations": [
+    "Shared pretraining, not three independent complete training runs",
+    "Original JPEGs are reference proxies",
+    "GT primary ROIs; not whole-road detection performance",
+    "No original captured private data or original20-class mapping is claimed"
+  ],
+  "source_content_sha256": "157a08b8f56d3174db4d0ff7a5bed30513130483fe7bc560e239f1046d6d1ad6",
+  "controls": "Zero-trained and guided all3 seeds at gaps0/3/5; same-weight zero all3 at gap0 and primary42 at gaps3/5; fixed reliability primary42 all gaps; zero velocity primary42 gap0"
+}

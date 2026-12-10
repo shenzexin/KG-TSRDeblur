@@ -1,0 +1,8 @@
+{
+  "static_and_derived_synthetic": "local20.csv; exact inherited source category,20 classes",
+  "real_cure": "cure14.csv; independent14 classes",
+  "cross_dataset_shared20_claim": false,
+  "original_private_mapping_recovered": false,
+  "english_identifier": "Canonical source codes, not guessed semantic translations",
+  "source_selection": "Frozen previous training-only top20 mapping"
+}

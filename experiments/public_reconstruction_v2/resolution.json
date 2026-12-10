@@ -1,0 +1,13 @@
+{
+  "scope": "Public-data reconstruction supersedes unsupported original experiment claims",
+  "original_pdf": {
+    "name": "20261123-KG-TSRDeblur.pdf",
+    "sha256": "a69ee5b7510bbfa197eed974d73eda9aad5fb2ec363c24e9f4b88cb4a1043cc6",
+    "figure1_visually_rechecked": true
+  },
+  "original_network": "Not recovered; earliest public reference commit e887a36363c52a5d02039989a655209d6519f49f has width32/depth2-2/four blocks; no9.1M original checkpoint supplied",
+  "private_video": "Not available; replaced by openly sourced CURE supplement and explicitly synthetic20-class sequences, not relabelled as120 captured videos",
+  "classes": "New explicit20-class mapping shared only between static sources and derived synthetic frames; CURE14 separately mapped",
+  "figures": "No supplied per-frame inference logs establish the old figure curves; reconstructed figures will be generated from measured numeric records.",
+  "performance": "Determine from frozen comparisons; positive recognition/Kalman claims are conditional on the preregistered success rule, not guaranteed"
+}
