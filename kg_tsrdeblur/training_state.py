@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from PIL import Image
 
 
 class ConsumedBatchSampler:
@@ -106,6 +107,7 @@ def training_signature(train_manifest, val_manifest, classifier=None):
     """Hash manifest bytes AND referenced image bytes, not just mutable filenames."""
     result = {}
     cache = {}
+    pixel_cache = {}
     image_sets = {}
     for split, path in [("train", train_manifest), ("val", val_manifest)]:
         path = Path(path).resolve()
@@ -118,7 +120,13 @@ def training_signature(train_manifest, val_manifest, classifier=None):
                 if image not in cache:
                     cache[image] = hashlib.sha256(image.read_bytes()).hexdigest()
                 h.update(field.encode() + b"\0" + cache[image].encode() + b"\n")
-                image_sets[split].add(cache[image])
+                if cache[image] not in pixel_cache:
+                    with Image.open(image) as pixels:
+                        pixels = pixels.convert("RGB")
+                        pixel_cache[cache[image]] = hashlib.sha256(
+                            str(pixels.size).encode() + b"\0" + pixels.tobytes()
+                        ).hexdigest()
+                image_sets[split].add(pixel_cache[cache[image]])
         result[split] = dict(
             manifest=hashlib.sha256(path.read_bytes()).hexdigest(),
             images=h.hexdigest(),
@@ -129,7 +137,7 @@ def training_signature(train_manifest, val_manifest, classifier=None):
     )
     if image_sets["train"] & image_sets["val"]:
         raise ValueError(
-            "Training/validation image-content leakage: identical image bytes across splits"
+            "Training/validation image-content leakage: identical decoded RGB pixels across splits"
         )
     return result
 

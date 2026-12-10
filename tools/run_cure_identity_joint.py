@@ -18,6 +18,16 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def zero_mode_model_fingerprint(path):
+    """Only for forced-zero evaluation: ignore training metadata, retain every layer tensor."""
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    h = hashlib.sha256(json.dumps(checkpoint["model_config"], sort_keys=True).encode())
+    for name, tensor in sorted(checkpoint["model"].items()):
+        h.update(json.dumps([name, str(tensor.dtype), list(tensor.shape)]).encode())
+        h.update(tensor.detach().contiguous().reshape(-1).view(torch.uint8).numpy().tobytes())
+    return h.hexdigest()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--pairs", type=Path, required=True)
@@ -190,8 +200,8 @@ def main():
             return
     plan = json.loads((out / "plan.json").read_text())
     selections = json.loads((out / "SELECTION_FROZEN.json").read_text())
-    if sha(initial)!=plan['initial_sha256']:
-        raise ValueError('Initial baseline weights changed after protocol freeze')
+    if sha(initial) != plan["initial_sha256"]:
+        raise ValueError("Initial baseline weights changed after protocol freeze")
     if {s: sha(pairs / (s + ".jsonl")) for s in ["train", "val", "test"]} != plan[
         "manifest_sha256"
     ]:
@@ -217,6 +227,7 @@ def main():
     results = {}
     for split in ["previously_inspected", "reserved_01_04"]:
         results[split] = {}
+        measured = {}
         manifest = out / (split + ".jsonl")
         for name, path in [
             ("input", None),
@@ -225,9 +236,12 @@ def main():
         ]:
             if name in selections and sha(path) != selections[name]["sha256"]:
                 raise ValueError("Selected weight changed after freeze")
-            metrics, rs = ev.measure(
-                manifest, checkpoint=path, force_zero=True, all_classifiers=True
-            )
+            key = zero_mode_model_fingerprint(path) if path is not None else "input"
+            if key not in measured:
+                measured[key] = ev.measure(
+                    manifest, checkpoint=path, force_zero=True, all_classifiers=True
+                )
+            metrics, rs = measured[key]
             results[split][name] = metrics
             (out / f"{split}_{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rs))
             (out / "results.json").write_text(json.dumps(results, indent=2))

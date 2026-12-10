@@ -26,8 +26,12 @@ class PerceptionPipeline:
     ):
         if type(max_rois) is not int or max_rois <= 0:
             raise ValueError("max_rois must be a positive integer")
-        if fixed_reliability and zero_reliability:
-            raise ValueError("Fixed and zero reliability controls are mutually exclusive")
+        if fixed_reliability and (
+            zero_reliability or getattr(restorer, "inference_zero_reliability", False)
+        ):
+            raise ValueError(
+                "Fixed and zero reliability controls are mutually exclusive (including checkpoint policy)"
+            )
         self.restorer, self.classifier = restorer.eval(), classifier
         if classifier is not None:
             classifier.eval()

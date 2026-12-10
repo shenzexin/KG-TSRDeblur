@@ -106,6 +106,23 @@ def test_default_reference_not_parameter_fitted():
     assert sum(p.numel() for p in KGTSRDeblur().parameters()) == 848613
 
 
+def test_zero_mode_cache_keys_ignore_only_metadata(tmp_path):
+    from tools.run_cure_identity_joint import zero_mode_model_fingerprint
+
+    cfg = ModelConfig(width=4, transformer_blocks=0)
+    model = KGTSRDeblur(cfg)
+    a, b = tmp_path / "a.pt", tmp_path / "b.pt"
+    payload = dict(model_config=asdict(cfg), model=model.state_dict(), epoch=0)
+    torch.save(payload, a)
+    payload["epoch"] = 500
+    torch.save(payload, b)
+    assert a.read_bytes() != b.read_bytes()
+    assert zero_mode_model_fingerprint(a) == zero_mode_model_fingerprint(b)
+    payload["model"]["head.bias"] = payload["model"]["head.bias"] + 1
+    torch.save(payload, b)
+    assert zero_mode_model_fingerprint(a) != zero_mode_model_fingerprint(b)
+
+
 def test_pipeline_rejects_ambiguous_controls_and_invalid_budget():
     from kg_tsrdeblur.pipeline import PerceptionPipeline
 
@@ -114,6 +131,9 @@ def test_pipeline_rejects_ambiguous_controls_and_invalid_budget():
         PerceptionPipeline(model, max_rois=-1)
     with pytest.raises(ValueError, match="mutually exclusive"):
         PerceptionPipeline(model, fixed_reliability=True, zero_reliability=True)
+    model.inference_zero_reliability = True
+    with pytest.raises(ValueError, match="checkpoint policy"):
+        PerceptionPipeline(model, fixed_reliability=True)
 
 
 def fixture_manifests(root):
@@ -152,6 +172,15 @@ def test_signature_rejects_renamed_duplicate_images(tmp_path):
     train, val = fixture_manifests(tmp_path)
     (tmp_path / "val_0.png").write_bytes((tmp_path / "train_0.png").read_bytes())
     with pytest.raises(ValueError, match="image-content leakage"):
+        training_signature(train, val)
+
+
+def test_signature_rejects_reencoded_duplicate_pixels(tmp_path):
+    train, val = fixture_manifests(tmp_path)
+    with Image.open(tmp_path / "train_0.png") as image:
+        image.save(tmp_path / "val_0.png", compress_level=0)
+    assert (tmp_path / "train_0.png").read_bytes() != (tmp_path / "val_0.png").read_bytes()
+    with pytest.raises(ValueError, match="decoded RGB pixels"):
         training_signature(train, val)
 
 
@@ -232,3 +261,66 @@ def test_actual_training_resume_matches_uninterrupted(tmp_path, monkeypatch, bal
     assert a["scheduler"] == b["scheduler"]
     assert a["best_psnr"] == b["best_psnr"]
     assert (full / "validation.jsonl").read_text() == (part / "validation.jsonl").read_text()
+
+
+def test_nonfinite_gradient_does_not_overwrite_initial_checkpoint(tmp_path, monkeypatch):
+    import kg_tsrdeblur.train as trainer
+
+    train, val = fixture_manifests(tmp_path)
+    config = tmp_path / "config.json"
+    config.write_text(
+        json.dumps(
+            asdict(
+                ModelConfig(
+                    width=4,
+                    encoder_depths=(0, 0),
+                    decoder_depths=(0, 0),
+                    transformer_blocks=0,
+                    refinement_channels=2,
+                )
+            )
+        )
+    )
+
+    class BadDerivative(torch.autograd.Function):
+        @staticmethod
+        def forward(ctx, x):
+            ctx.save_for_backward(x)
+            return x.sum() * 0 + 1
+
+        @staticmethod
+        def backward(ctx, grad):
+            return torch.full_like(ctx.saved_tensors[0], float("nan"))
+
+    monkeypatch.setattr(
+        trainer, "restoration_loss", lambda pred, *args, **kwargs: (BadDerivative.apply(pred), {})
+    )
+    output = tmp_path / "output"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "train",
+            "--manifest",
+            str(train),
+            "--val-manifest",
+            str(val),
+            "--config",
+            str(config),
+            "--steps",
+            "1",
+            "--batch-size",
+            "2",
+            "--validate-every",
+            "1",
+            "--device",
+            "cpu",
+            "--output",
+            str(output),
+        ],
+    )
+    with pytest.raises(RuntimeError, match="non-finite"):
+        trainer.main()
+    saved = torch.load(output / "latest.pt", weights_only=True)
+    assert saved["step"] == 0
+    assert all(torch.isfinite(v).all() for v in saved["model"].values())

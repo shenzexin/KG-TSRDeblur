@@ -1,0 +1,69 @@
+{
+  "scope": "All12 choices fixed before any model inference on the test sets in this round",
+  "selections": {
+    "uniform": {
+      "reconstruction_42": {
+        "step": 0,
+        "sha256": "cccdd9cd1aa06e0394473440c1f8cc575a97bd643ff28e63a48f56b825f59bab",
+        "identity_fallback": true
+      },
+      "recognition_42": {
+        "step": 0,
+        "sha256": "ece1505110dcd2e5c38cc90babaf9095e1d39bad4780e8d91d6410284952d665",
+        "identity_fallback": true
+      },
+      "reconstruction_43": {
+        "step": 0,
+        "sha256": "f9f25e97168b1a0a388659555cde6da1899bbf5c12a80693e4cdb08d0de4b8a4",
+        "identity_fallback": true
+      },
+      "recognition_43": {
+        "step": 0,
+        "sha256": "cd172fa119662a0d88a9b1f3220d49884d7783367757f637e2f052bf961ea82c",
+        "identity_fallback": true
+      },
+      "reconstruction_44": {
+        "step": 0,
+        "sha256": "4241781ec98dc8c4f4a2ba1487a1cca2fcfb197067c2bc088f63f656acd73c54",
+        "identity_fallback": true
+      },
+      "recognition_44": {
+        "step": 0,
+        "sha256": "a0cf1aaaddaae9c67e864f561d7f4aa0cd8d4228ae6b2a3eb1df318336017120",
+        "identity_fallback": true
+      }
+    },
+    "balanced": {
+      "reconstruction_42": {
+        "step": 0,
+        "sha256": "cccdd9cd1aa06e0394473440c1f8cc575a97bd643ff28e63a48f56b825f59bab",
+        "identity_fallback": true
+      },
+      "recognition_42": {
+        "step": 0,
+        "sha256": "ece1505110dcd2e5c38cc90babaf9095e1d39bad4780e8d91d6410284952d665",
+        "identity_fallback": true
+      },
+      "reconstruction_43": {
+        "step": 0,
+        "sha256": "f9f25e97168b1a0a388659555cde6da1899bbf5c12a80693e4cdb08d0de4b8a4",
+        "identity_fallback": true
+      },
+      "recognition_43": {
+        "step": 0,
+        "sha256": "cd172fa119662a0d88a9b1f3220d49884d7783367757f637e2f052bf961ea82c",
+        "identity_fallback": true
+      },
+      "reconstruction_44": {
+        "step": 0,
+        "sha256": "4241781ec98dc8c4f4a2ba1487a1cca2fcfb197067c2bc088f63f656acd73c54",
+        "identity_fallback": true
+      },
+      "recognition_44": {
+        "step": 0,
+        "sha256": "a0cf1aaaddaae9c67e864f561d7f4aa0cd8d4228ae6b2a3eb1df318336017120",
+        "identity_fallback": true
+      }
+    }
+  }
+}

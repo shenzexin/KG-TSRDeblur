@@ -293,6 +293,12 @@ def main():
         opt.zero_grad(set_to_none=True)
         old_scale = scaler.get_scale()
         scaler.scale(loss).backward()
+        if not args.amp:
+            # No clipping at an infinite limit; fail before corrupting parameters
+            # when a finite forward loss nevertheless has non-finite derivatives.
+            torch.nn.utils.clip_grad_norm_(
+                model.parameters(), float("inf"), error_if_nonfinite=True
+            )
         scaler.step(opt)
         scaler.update()
         if scaler.get_scale() >= old_scale:
