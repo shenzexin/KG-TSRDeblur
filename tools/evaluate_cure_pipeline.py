@@ -12,6 +12,36 @@ from tools.import_cure_annotations import convert
 from tools.cure_detection_metrics import detection_metrics
 
 
+def paired_source_f1_bootstrap(source_confusions, pairs, sources):
+    """Paired source resampling, omitting domains absent from the supplied sources."""
+    if not sources:
+        raise ValueError("At least one source is required")
+    bootstrap = {}
+
+    def micro_f1(values):
+        return (
+            2 * values[..., 0] / np.maximum(2 * values[..., 0] + values[..., 1] + values[..., 2], 1)
+        )
+
+    for domain in ["real", "unreal"]:
+        domain_sources = [s for s in sources if s.startswith("01" if domain == "real" else "02")]
+        if not domain_sources:
+            continue
+        indices = np.random.default_rng(42).integers(
+            len(domain_sources), size=(2000, len(domain_sources))
+        )
+        bootstrap[domain] = {}
+        for name, (left, right) in pairs.items():
+            a = np.asarray([source_confusions[left][s] for s in domain_sources])
+            b = np.asarray([source_confusions[right][s] for s in domain_sources])
+            delta = micro_f1(a[indices].sum(1)) - micro_f1(b[indices].sum(1))
+            bootstrap[domain][name] = dict(
+                delta=float(micro_f1(a.sum(0)) - micro_f1(b.sum(0))),
+                cluster_95_ci=np.percentile(delta, [2.5, 97.5]).tolist(),
+            )
+    return bootstrap
+
+
 @torch.no_grad()
 def main():
     p = argparse.ArgumentParser()
@@ -131,7 +161,8 @@ def main():
         for domain in ["all", "real", "unreal"]:
             selected_p = [r for r in rows if domain == "all" or r["domain"] == domain]
             selected_g = [r for r in truth if domain == "all" or r["domain"] == domain]
-            report["methods"][name][domain] = detection_metrics(selected_p, selected_g)
+            if selected_p or selected_g:
+                report["methods"][name][domain] = detection_metrics(selected_p, selected_g)
     source_confusions = {}
     for name, rows in predictions.items():
         source_confusions[name] = {}
@@ -147,34 +178,14 @@ def main():
         guided_vs_same_weight_zero=("guided", "guided_same_weight_zero"),
         ce_vs_control=("recognition_ce", "recognition_control"),
     )
-    bootstrap = {}
-
-    def micro_f1(values):
-        return (
-            2 * values[..., 0] / np.maximum(2 * values[..., 0] + values[..., 1] + values[..., 2], 1)
-        )
-
-    for domain in ["real", "unreal"]:
-        domain_sources = [s for s in sources if s.startswith("01" if domain == "real" else "02")]
-        indices = np.random.default_rng(42).integers(
-            len(domain_sources), size=(2000, len(domain_sources))
-        )
-        bootstrap[domain] = {}
-        for name, (left, right) in pairs.items():
-            a = np.asarray([source_confusions[left][s] for s in domain_sources])
-            b = np.asarray([source_confusions[right][s] for s in domain_sources])
-            delta = micro_f1(a[indices].sum(1)) - micro_f1(b[indices].sum(1))
-            bootstrap[domain][name] = dict(
-                delta=float(micro_f1(a.sum(0)) - micro_f1(b.sum(0))),
-                cluster_95_ci=np.percentile(delta, [2.5, 97.5]).tolist(),
-            )
+    bootstrap = paired_source_f1_bootstrap(source_confusions, pairs, sources)
     report["source_confusions"] = source_confusions
     report["paired_f1_bootstrap"] = bootstrap
     report["bootstrap_policy"] = (
         "2000 paired source resamples, seed42; unadjusted exploratory F1 intervals, not AP intervals"
     )
     report["scope"] = (
-        "Previously inspected test sources, every10th frame; causal tracker updated every frame. Restoration comparisons use identical candidate boxes; false positives and GT misses retained. Native detector reference has different boxes and is not a restoration-only comparison."
+        "Sources in the supplied test manifest, every10th frame; causal tracker updated every frame. Restoration comparisons use identical candidate boxes; false positives and GT misses retained. Native detector reference has different boxes and is not a restoration-only comparison."
     )
     (out / "results.json").write_text(json.dumps(report, indent=2))
     print("DONE pipeline", flush=True)

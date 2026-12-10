@@ -37,6 +37,8 @@ That command accepts a source video; the reported synthetic benchmark requires t
 
 The later [validation-only follow-up](experiments/cure_followup/README.md) adds identity-preservation training, train-source-fitted restoration strength, fixed-strength controls, degradation stratification and a content-only padding audit. The learned strength gates fail the preset two-domain validation rule; only no restoration passes. These negative findings and the HTTP403 blocker for four new independent sources are retained. Default weights remain unchanged.
 
+The [four-source fresh evaluation](experiments/cure_fresh_holdout/README.md) subsequently resolved the download obstacle and tested frozen models on 181 ROIs from four previously unevaluated official real sequence IDs. R0 fine-tuning replicates yield 20.3453 ± 0.1056 dB versus 19.9704 dB input, but primary-classifier Top-1 averages 73.297 ± 1.595% versus 75.138% input; guided Top-1 is 72.376%. These results do not establish consistent recognition or guidance gains. Source hashes, a pre-inference protocol commit, all predictions and a hash-locked reproduction command are included.
+
 ## Included
 
 - Eight-state constant-velocity Kalman filter, IoU/Hungarian association, innovation gating, three-hit confirmation and five-frame propagation.
@@ -56,6 +58,8 @@ The later [validation-only follow-up](experiments/cure_followup/README.md) adds 
 
 **Public five-frame collection.**
 The [KGTSR Synthetic Motion Sequences](datasets/kgtsr_motion/README.md) subset provides 324 five-frame sequences with 1,620 blurred images, derived from 27 unique author-provided photographs. Original stills and clear reference targets are excluded. Download archives, sequence manifests and verification instructions are available in the dataset directory and [dataset release](https://github.com/shenzexin/KG-TSRDeblur/releases/tag/dataset-v1.0.0).
+
+The local [CURE-TSD challenge-free base acquisition](experiments/cure_base_acquisition/README.md) is now complete:98 videos and98 annotations,29,400 decoded frames (~4.41GB). Source02_40 retains decoder warnings and remains excluded by the existing integrity rule. Raw files are not redistributed. Existing trained-subset reports and the four-source frozen benchmark are separate from this expanded acquisition.
 
 ## Install
 

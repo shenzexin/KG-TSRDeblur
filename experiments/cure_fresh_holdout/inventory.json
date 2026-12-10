@@ -1,0 +1,46 @@
+[
+  {
+    "video": "01_05_00_00_00.mp4",
+    "sha256": "a2c524bb7f8aa8d6ca784447dd373bfdf26da4002b99a305b5c3b5e3181af9be",
+    "annotations_sha256": "d6bdd958a76621747607c87402c6c4f2996b2458e84f1494ca7979c479a31f25",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 35,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_06_00_00_00.mp4",
+    "sha256": "68da7d2cf4a69e73964fb18a801c25da7b84263dcf386a0904f209aaf9958680",
+    "annotations_sha256": "e15df1a555e10ecb868b90388d5ff39761a64694740d1c26dcf74a450269fba4",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 57,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_07_00_00_00.mp4",
+    "sha256": "1ee0b099ce1594835c8042270deb9bc28ee75fa67837030ce00352a47abfe9c8",
+    "annotations_sha256": "0ca47a8f5872e7f36326a074627a310282af26456ce0e6a3c87d16cc45a8f40a",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 38,
+    "width": 1628,
+    "height": 1236
+  },
+  {
+    "video": "01_08_00_00_00.mp4",
+    "sha256": "f0272cd0466003eee8804f0504dbf80eeaeee717282757ce61cc7ebf0506ac89",
+    "annotations_sha256": "b99f9095ac683673ca0911375baa044ab373a608deac5b9730b627efea3450dc",
+    "split": "test",
+    "frames": 300,
+    "fps": 10.0,
+    "samples": 51,
+    "width": 1628,
+    "height": 1236
+  }
+]

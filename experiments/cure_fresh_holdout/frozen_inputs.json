@@ -1,0 +1,9 @@
+{
+  "protocol_commit": "a8f36badee6d8550a564df72c482160589109288",
+  "secondary_detector_sha256": "adff13cc3a3b9f705ac677ab97e9f231935efc1fc1af652134444cb90c937633",
+  "preservation_sha256": {
+    "guided_identity.pt": "caf191e222a185bf5eab1141e1452d7110953327bbf1acd4ea828d1c2fe6bb49",
+    "zero_identity.pt": "767628ca7ec799c03b68c77005daa0e3017a0311e3a126312a7834cd6888f33a"
+  },
+  "no_fitting": true
+}

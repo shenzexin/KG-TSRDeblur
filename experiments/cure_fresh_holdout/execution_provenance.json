@@ -1,0 +1,10 @@
+{
+  "protocol_commit_before_first_inference": "a8f36badee6d8550a564df72c482160589109288",
+  "exact_executed_helpers_sha256": {
+    "evaluate_fresh_cure.py": "d93616b715ec26411685f68c7936171e978027d0fd519c22ba12cc83dd77fedb",
+    "finalize_fresh_cure.py": "ec190dde705e85cf999534e13e88d0c4e0f8a34ee1aba43fa4dd47c2d170d944"
+  },
+  "recovery": "Model predictions completed once; all-real empty-domain bootstrap fixed and metrics recomputed from identical saved records; failed logs retained locally",
+  "public_wrapper": "Same inference/scoring calculations, with explicit paths, pre-processing orchestration and archived source/checkpoint hash locks",
+  "full_workflow_replay": "After initial inference and aggregation repair, the public hash-locked workflow was rerun once with identical frozen choices; ROI/pipeline/bootstrap results matched exactly. No fitting or model/threshold selection occurred."
+}
