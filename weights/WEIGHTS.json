@@ -1,5 +1,5 @@
 {
-  "scope": "Static-image synthetic-blur experiments; not manuscript checkpoints or temporal evidence",
+  "scope": "Static-image synthetic-blur experiments",
   "classes_sha256": "a72a2c4b92e9c627ae72181f68d03a899616bc111eecedea37b401fb306fcf90",
   "weights": {
     "classifier": {
