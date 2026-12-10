@@ -1,0 +1,37 @@
+{
+  "scope": "Exploratory classifier adaptation sensitivity; previously inspected tests; not a new untouched confirmation or a replacement primary metric",
+  "arms": [
+    "sharp_control",
+    "mixed_blur"
+  ],
+  "adaptation_seeds": [
+    42,
+    43,
+    44
+  ],
+  "initialization": "same published sharp classifier42 for all six runs",
+  "initial_sha256": "64c1c6e83750a975b72b47b7b29a0465feb51edc172da966f8c14c9552490163",
+  "epochs": 3,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "optimizer": "Adam betas=(0.9,0.9), no schedule, no weight decay",
+  "mixture": "mixed_blur uses an independent Bernoulli(0.5) blur mask per sample; sharp_control uses sharp; same permutations and update budget per seed",
+  "selection": "highest macro mean of real/unreal x sharp/blur validation accuracy, including initialization; earliest tie; no test selection",
+  "inference": "input, center reference, fixed R0 seed42, fixed guided seed42; all heads applied identically",
+  "limitations": [
+    "Three adaptation seeds share pretraining and initial classifier",
+    "Restoration models unchanged",
+    "GT ROI exposure proxy, not end-to-end detection",
+    "Diagnostic is motivated by earlier test findings"
+  ],
+  "manifest_sha256": {
+    "train": "ed69195a6b73ec74feaf91d8871952578db9b6ddbbafe03dc7f6d4b7a564df75",
+    "val": "6d8c41f565d35df0611889aff1559ebead3a3a4b094acabbb89648c08bbbf698",
+    "test": "c8e5eaac5155311c69a8299f18f99c329876df9e97fa2e1389a21e9bc4502f92",
+    "fresh_test": "f2d3ea23094efd7673e52491283186d1447ae738f13295cd5941827070711dfc"
+  },
+  "restorer_sha256": {
+    "r0": "67d5ef1b482b2fcaffb880ddf81cd9cf053d05cf4e104bdfbba9ff092c97b0d6",
+    "guided": "d9d6ad80202de419a8ae71cb47f1633668e065bb64c8a5841a160c78956305c3"
+  }
+}

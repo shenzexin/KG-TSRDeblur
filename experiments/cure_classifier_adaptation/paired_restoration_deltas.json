@@ -1,0 +1,1042 @@
+{
+  "validation/all/input_mixed_vs_original": {
+    "delta_percentage_points": 1.7587939698492459,
+    "source_bootstrap95_percentage_points": [
+      0.22038567493112923,
+      3.068932955618508
+    ],
+    "sources": 8,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "validation/all/input_mixed_vs_sharp_control": {
+    "delta_percentage_points": 1.5494137353433834,
+    "source_bootstrap95_percentage_points": [
+      0.06003087893547228,
+      2.622505679512584
+    ],
+    "sources": 8,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "validation/all/r0/original": {
+    "delta_percentage_points": 1.3819095477386936,
+    "source_bootstrap95_percentage_points": [
+      0.5261787280701754,
+      2.112825256624492
+    ],
+    "sources": 8
+  },
+  "validation/all/r0/sharp_control_42": {
+    "delta_percentage_points": 1.3819095477386936,
+    "source_bootstrap95_percentage_points": [
+      0.5261787280701754,
+      2.112825256624492
+    ],
+    "sources": 8
+  },
+  "validation/all/r0/mixed_blur_42": {
+    "delta_percentage_points": 0.7537688442211055,
+    "source_bootstrap95_percentage_points": [
+      -0.20792190938328725,
+      2.208994204666767
+    ],
+    "sources": 8
+  },
+  "validation/all/r0/sharp_control_43": {
+    "delta_percentage_points": 1.3819095477386936,
+    "source_bootstrap95_percentage_points": [
+      0.5261787280701754,
+      2.112825256624492
+    ],
+    "sources": 8
+  },
+  "validation/all/r0/mixed_blur_43": {
+    "delta_percentage_points": 0.8793969849246231,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      2.412702429149795
+    ],
+    "sources": 8
+  },
+  "validation/all/r0/sharp_control_44": {
+    "delta_percentage_points": 1.1306532663316584,
+    "source_bootstrap95_percentage_points": [
+      0.663643717593856,
+      1.6899037093929556
+    ],
+    "sources": 8
+  },
+  "validation/all/r0/mixed_blur_44": {
+    "delta_percentage_points": 0.628140703517588,
+    "source_bootstrap95_percentage_points": [
+      -0.457888330942984,
+      1.9262189972098038
+    ],
+    "sources": 8
+  },
+  "validation/all/guided/original": {
+    "delta_percentage_points": 1.256281407035176,
+    "source_bootstrap95_percentage_points": [
+      0.31924153552458484,
+      2.0806317039620557
+    ],
+    "sources": 8
+  },
+  "validation/all/guided/sharp_control_42": {
+    "delta_percentage_points": 1.256281407035176,
+    "source_bootstrap95_percentage_points": [
+      0.31924153552458484,
+      2.0806317039620557
+    ],
+    "sources": 8
+  },
+  "validation/all/guided/mixed_blur_42": {
+    "delta_percentage_points": 0.37688442211055273,
+    "source_bootstrap95_percentage_points": [
+      -0.2557544757033248,
+      1.2605373379635765
+    ],
+    "sources": 8
+  },
+  "validation/all/guided/sharp_control_43": {
+    "delta_percentage_points": 1.256281407035176,
+    "source_bootstrap95_percentage_points": [
+      0.31924153552458484,
+      2.0806317039620557
+    ],
+    "sources": 8
+  },
+  "validation/all/guided/mixed_blur_43": {
+    "delta_percentage_points": 0.7537688442211055,
+    "source_bootstrap95_percentage_points": [
+      -0.3222689177868388,
+      2.087667224080264
+    ],
+    "sources": 8
+  },
+  "validation/all/guided/sharp_control_44": {
+    "delta_percentage_points": 1.256281407035176,
+    "source_bootstrap95_percentage_points": [
+      0.7352671244709337,
+      1.6760742597213323
+    ],
+    "sources": 8
+  },
+  "validation/all/guided/mixed_blur_44": {
+    "delta_percentage_points": 0.5025125628140703,
+    "source_bootstrap95_percentage_points": [
+      -0.7275274872620006,
+      1.5954863511906374
+    ],
+    "sources": 8
+  },
+  "validation/real/input_mixed_vs_original": {
+    "delta_percentage_points": 3.2478632478632474,
+    "source_bootstrap95_percentage_points": [
+      -6.0606060606060606,
+      6.666666666666667
+    ],
+    "sources": 3,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "validation/real/input_mixed_vs_sharp_control": {
+    "delta_percentage_points": 2.564102564102564,
+    "source_bootstrap95_percentage_points": [
+      -6.0606060606060606,
+      5.238095238095238
+    ],
+    "sources": 3,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "validation/real/r0/original": {
+    "delta_percentage_points": 1.5384615384615385,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      1.9417475728155338
+    ],
+    "sources": 3
+  },
+  "validation/real/r0/sharp_control_42": {
+    "delta_percentage_points": 1.5384615384615385,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      1.9417475728155338
+    ],
+    "sources": 3
+  },
+  "validation/real/r0/mixed_blur_42": {
+    "delta_percentage_points": 1.5384615384615385,
+    "source_bootstrap95_percentage_points": [
+      -0.9708737864077669,
+      4.545454545454546
+    ],
+    "sources": 3
+  },
+  "validation/real/r0/sharp_control_43": {
+    "delta_percentage_points": 1.5384615384615385,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      1.9417475728155338
+    ],
+    "sources": 3
+  },
+  "validation/real/r0/mixed_blur_43": {
+    "delta_percentage_points": 2.051282051282051,
+    "source_bootstrap95_percentage_points": [
+      -0.9708737864077669,
+      9.090909090909092
+    ],
+    "sources": 3
+  },
+  "validation/real/r0/sharp_control_44": {
+    "delta_percentage_points": 1.5384615384615385,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      2.857142857142857
+    ],
+    "sources": 3
+  },
+  "validation/real/r0/mixed_blur_44": {
+    "delta_percentage_points": 2.051282051282051,
+    "source_bootstrap95_percentage_points": [
+      -4.545454545454546,
+      5.714285714285714
+    ],
+    "sources": 3
+  },
+  "validation/real/guided/original": {
+    "delta_percentage_points": 1.0256410256410255,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      1.9417475728155338
+    ],
+    "sources": 3
+  },
+  "validation/real/guided/sharp_control_42": {
+    "delta_percentage_points": 1.0256410256410255,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      1.9417475728155338
+    ],
+    "sources": 3
+  },
+  "validation/real/guided/mixed_blur_42": {
+    "delta_percentage_points": 0.5128205128205128,
+    "source_bootstrap95_percentage_points": [
+      -0.9708737864077669,
+      4.545454545454546
+    ],
+    "sources": 3
+  },
+  "validation/real/guided/sharp_control_43": {
+    "delta_percentage_points": 1.0256410256410255,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      1.9417475728155338
+    ],
+    "sources": 3
+  },
+  "validation/real/guided/mixed_blur_43": {
+    "delta_percentage_points": 1.0256410256410255,
+    "source_bootstrap95_percentage_points": [
+      -1.9417475728155338,
+      9.090909090909092
+    ],
+    "sources": 3
+  },
+  "validation/real/guided/sharp_control_44": {
+    "delta_percentage_points": 1.0256410256410255,
+    "source_bootstrap95_percentage_points": [
+      0.0,
+      1.4285714285714286
+    ],
+    "sources": 3
+  },
+  "validation/real/guided/mixed_blur_44": {
+    "delta_percentage_points": 0.5128205128205128,
+    "source_bootstrap95_percentage_points": [
+      -9.090909090909092,
+      4.285714285714286
+    ],
+    "sources": 3
+  },
+  "validation/unreal/input_mixed_vs_original": {
+    "delta_percentage_points": 1.2756516916250693,
+    "source_bootstrap95_percentage_points": [
+      -0.1980198019801982,
+      2.250351617440225
+    ],
+    "sources": 5,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "validation/unreal/input_mixed_vs_sharp_control": {
+    "delta_percentage_points": 1.2201885745978924,
+    "source_bootstrap95_percentage_points": [
+      -0.40080160320641306,
+      2.092050209205021
+    ],
+    "sources": 5,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "validation/unreal/r0/original": {
+    "delta_percentage_points": 1.3311148086522462,
+    "source_bootstrap95_percentage_points": [
+      0.19342359767891684,
+      2.425373134328358
+    ],
+    "sources": 5
+  },
+  "validation/unreal/r0/sharp_control_42": {
+    "delta_percentage_points": 1.3311148086522462,
+    "source_bootstrap95_percentage_points": [
+      0.19342359767891684,
+      2.425373134328358
+    ],
+    "sources": 5
+  },
+  "validation/unreal/r0/mixed_blur_42": {
+    "delta_percentage_points": 0.49916805324459235,
+    "source_bootstrap95_percentage_points": [
+      -0.36363636363636365,
+      1.8036072144288577
+    ],
+    "sources": 5
+  },
+  "validation/unreal/r0/sharp_control_43": {
+    "delta_percentage_points": 1.3311148086522462,
+    "source_bootstrap95_percentage_points": [
+      0.19342359767891684,
+      2.425373134328358
+    ],
+    "sources": 5
+  },
+  "validation/unreal/r0/mixed_blur_43": {
+    "delta_percentage_points": 0.49916805324459235,
+    "source_bootstrap95_percentage_points": [
+      -0.33726812816188867,
+      1.402805611222445
+    ],
+    "sources": 5
+  },
+  "validation/unreal/r0/sharp_control_44": {
+    "delta_percentage_points": 0.9983361064891847,
+    "source_bootstrap95_percentage_points": [
+      0.49124812794180583,
+      1.5817832222589567
+    ],
+    "sources": 5
+  },
+  "validation/unreal/r0/mixed_blur_44": {
+    "delta_percentage_points": 0.16638935108153077,
+    "source_bootstrap95_percentage_points": [
+      -0.8431703204047217,
+      0.825082508250825
+    ],
+    "sources": 5
+  },
+  "validation/unreal/guided/original": {
+    "delta_percentage_points": 1.3311148086522462,
+    "source_bootstrap95_percentage_points": [
+      0.1798561151079137,
+      2.460456942003515
+    ],
+    "sources": 5
+  },
+  "validation/unreal/guided/sharp_control_42": {
+    "delta_percentage_points": 1.3311148086522462,
+    "source_bootstrap95_percentage_points": [
+      0.1798561151079137,
+      2.460456942003515
+    ],
+    "sources": 5
+  },
+  "validation/unreal/guided/mixed_blur_42": {
+    "delta_percentage_points": 0.33277870216306155,
+    "source_bootstrap95_percentage_points": [
+      -0.36363636363636365,
+      1.2302284710017575
+    ],
+    "sources": 5
+  },
+  "validation/unreal/guided/sharp_control_43": {
+    "delta_percentage_points": 1.3311148086522462,
+    "source_bootstrap95_percentage_points": [
+      0.1798561151079137,
+      2.460456942003515
+    ],
+    "sources": 5
+  },
+  "validation/unreal/guided/mixed_blur_43": {
+    "delta_percentage_points": 0.6655574043261231,
+    "source_bootstrap95_percentage_points": [
+      -0.19569471624266144,
+      1.4925373134328357
+    ],
+    "sources": 5
+  },
+  "validation/unreal/guided/sharp_control_44": {
+    "delta_percentage_points": 1.3311148086522462,
+    "source_bootstrap95_percentage_points": [
+      0.6024096385542169,
+      1.8450184501845017
+    ],
+    "sources": 5
+  },
+  "validation/unreal/guided/mixed_blur_44": {
+    "delta_percentage_points": 0.49916805324459235,
+    "source_bootstrap95_percentage_points": [
+      -0.6389776357827476,
+      1.4925373134328357
+    ],
+    "sources": 5
+  },
+  "old_test/all/input_mixed_vs_original": {
+    "delta_percentage_points": 1.8300653594771237,
+    "source_bootstrap95_percentage_points": [
+      0.28501305848335007,
+      3.4275377011033195
+    ],
+    "sources": 25,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "old_test/all/input_mixed_vs_sharp_control": {
+    "delta_percentage_points": 1.8954248366013071,
+    "source_bootstrap95_percentage_points": [
+      0.3586415752333441,
+      3.4901691576860214
+    ],
+    "sources": 25,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "old_test/all/r0/original": {
+    "delta_percentage_points": 0.14705882352941177,
+    "source_bootstrap95_percentage_points": [
+      -0.7834756318445887,
+      0.8845317562131721
+    ],
+    "sources": 25
+  },
+  "old_test/all/r0/sharp_control_42": {
+    "delta_percentage_points": 0.14705882352941177,
+    "source_bootstrap95_percentage_points": [
+      -0.7834756318445887,
+      0.8845317562131721
+    ],
+    "sources": 25
+  },
+  "old_test/all/r0/mixed_blur_42": {
+    "delta_percentage_points": -0.19607843137254902,
+    "source_bootstrap95_percentage_points": [
+      -0.9444553805774278,
+      0.5308690392938815
+    ],
+    "sources": 25
+  },
+  "old_test/all/r0/sharp_control_43": {
+    "delta_percentage_points": 0.14705882352941177,
+    "source_bootstrap95_percentage_points": [
+      -0.7834756318445887,
+      0.8845317562131721
+    ],
+    "sources": 25
+  },
+  "old_test/all/r0/mixed_blur_43": {
+    "delta_percentage_points": 0.5882352941176471,
+    "source_bootstrap95_percentage_points": [
+      -0.4855784417147931,
+      1.538501026694045
+    ],
+    "sources": 25
+  },
+  "old_test/all/r0/sharp_control_44": {
+    "delta_percentage_points": 0.24509803921568626,
+    "source_bootstrap95_percentage_points": [
+      -0.6584795737656752,
+      0.9686850276396852
+    ],
+    "sources": 25
+  },
+  "old_test/all/r0/mixed_blur_44": {
+    "delta_percentage_points": 0.0,
+    "source_bootstrap95_percentage_points": [
+      -0.9651627527086223,
+      0.776000880733552
+    ],
+    "sources": 25
+  },
+  "old_test/all/guided/original": {
+    "delta_percentage_points": 0.14705882352941177,
+    "source_bootstrap95_percentage_points": [
+      -0.7366720472635392,
+      0.935900303152886
+    ],
+    "sources": 25
+  },
+  "old_test/all/guided/sharp_control_42": {
+    "delta_percentage_points": 0.14705882352941177,
+    "source_bootstrap95_percentage_points": [
+      -0.7366720472635392,
+      0.935900303152886
+    ],
+    "sources": 25
+  },
+  "old_test/all/guided/mixed_blur_42": {
+    "delta_percentage_points": -0.049019607843137254,
+    "source_bootstrap95_percentage_points": [
+      -0.7100283883911093,
+      0.5947783196242286
+    ],
+    "sources": 25
+  },
+  "old_test/all/guided/sharp_control_43": {
+    "delta_percentage_points": 0.14705882352941177,
+    "source_bootstrap95_percentage_points": [
+      -0.7366720472635392,
+      0.935900303152886
+    ],
+    "sources": 25
+  },
+  "old_test/all/guided/mixed_blur_43": {
+    "delta_percentage_points": 0.4411764705882353,
+    "source_bootstrap95_percentage_points": [
+      -0.7201333078299081,
+      1.4824616469455139
+    ],
+    "sources": 25
+  },
+  "old_test/all/guided/sharp_control_44": {
+    "delta_percentage_points": 0.6372549019607843,
+    "source_bootstrap95_percentage_points": [
+      -0.30327519196132335,
+      1.4331298557158698
+    ],
+    "sources": 25
+  },
+  "old_test/all/guided/mixed_blur_44": {
+    "delta_percentage_points": -0.049019607843137254,
+    "source_bootstrap95_percentage_points": [
+      -1.2462926503928329,
+      0.9950251776910021
+    ],
+    "sources": 25
+  },
+  "old_test/real/input_mixed_vs_original": {
+    "delta_percentage_points": 3.7777777777777772,
+    "source_bootstrap95_percentage_points": [
+      -2.09243094631206,
+      6.768857591180261
+    ],
+    "sources": 10,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "old_test/real/input_mixed_vs_sharp_control": {
+    "delta_percentage_points": 4.222222222222222,
+    "source_bootstrap95_percentage_points": [
+      -1.0807132682132685,
+      7.024631198317341
+    ],
+    "sources": 10,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "old_test/real/r0/original": {
+    "delta_percentage_points": -0.2222222222222222,
+    "source_bootstrap95_percentage_points": [
+      -5.0463070491232145,
+      1.843360484296087
+    ],
+    "sources": 10
+  },
+  "old_test/real/r0/sharp_control_42": {
+    "delta_percentage_points": -0.2222222222222222,
+    "source_bootstrap95_percentage_points": [
+      -5.0463070491232145,
+      1.843360484296087
+    ],
+    "sources": 10
+  },
+  "old_test/real/r0/mixed_blur_42": {
+    "delta_percentage_points": -2.0,
+    "source_bootstrap95_percentage_points": [
+      -3.9572514174091187,
+      -0.46077664566862586
+    ],
+    "sources": 10
+  },
+  "old_test/real/r0/sharp_control_43": {
+    "delta_percentage_points": -0.2222222222222222,
+    "source_bootstrap95_percentage_points": [
+      -5.0463070491232145,
+      1.843360484296087
+    ],
+    "sources": 10
+  },
+  "old_test/real/r0/mixed_blur_43": {
+    "delta_percentage_points": -0.4444444444444444,
+    "source_bootstrap95_percentage_points": [
+      -4.046301280101098,
+      1.331657956336459
+    ],
+    "sources": 10
+  },
+  "old_test/real/r0/sharp_control_44": {
+    "delta_percentage_points": -0.8888888888888888,
+    "source_bootstrap95_percentage_points": [
+      -3.1647113306576102,
+      0.2531967661931908
+    ],
+    "sources": 10
+  },
+  "old_test/real/r0/mixed_blur_44": {
+    "delta_percentage_points": -1.7777777777777777,
+    "source_bootstrap95_percentage_points": [
+      -5.063827504827291,
+      -0.3433296920871185
+    ],
+    "sources": 10
+  },
+  "old_test/real/guided/original": {
+    "delta_percentage_points": -0.4444444444444444,
+    "source_bootstrap95_percentage_points": [
+      -3.7566090549606788,
+      1.1525730787043331
+    ],
+    "sources": 10
+  },
+  "old_test/real/guided/sharp_control_42": {
+    "delta_percentage_points": -0.4444444444444444,
+    "source_bootstrap95_percentage_points": [
+      -3.7566090549606788,
+      1.1525730787043331
+    ],
+    "sources": 10
+  },
+  "old_test/real/guided/mixed_blur_42": {
+    "delta_percentage_points": -1.7777777777777777,
+    "source_bootstrap95_percentage_points": [
+      -3.2864621942179397,
+      -0.7904878302475558
+    ],
+    "sources": 10
+  },
+  "old_test/real/guided/sharp_control_43": {
+    "delta_percentage_points": -0.4444444444444444,
+    "source_bootstrap95_percentage_points": [
+      -3.7566090549606788,
+      1.1525730787043331
+    ],
+    "sources": 10
+  },
+  "old_test/real/guided/mixed_blur_43": {
+    "delta_percentage_points": -1.5555555555555556,
+    "source_bootstrap95_percentage_points": [
+      -6.073143886331799,
+      0.19548019255050414
+    ],
+    "sources": 10
+  },
+  "old_test/real/guided/sharp_control_44": {
+    "delta_percentage_points": -1.3333333333333335,
+    "source_bootstrap95_percentage_points": [
+      -4.058370914675923,
+      0.0
+    ],
+    "sources": 10
+  },
+  "old_test/real/guided/mixed_blur_44": {
+    "delta_percentage_points": -2.888888888888889,
+    "source_bootstrap95_percentage_points": [
+      -8.0,
+      0.0
+    ],
+    "sources": 10
+  },
+  "old_test/unreal/input_mixed_vs_original": {
+    "delta_percentage_points": 1.2788259958071277,
+    "source_bootstrap95_percentage_points": [
+      -0.201502827484701,
+      2.661425882536901
+    ],
+    "sources": 15,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "old_test/unreal/input_mixed_vs_sharp_control": {
+    "delta_percentage_points": 1.2368972746331235,
+    "source_bootstrap95_percentage_points": [
+      -0.19609289143386008,
+      2.619579269968001
+    ],
+    "sources": 15,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "old_test/unreal/r0/original": {
+    "delta_percentage_points": 0.25157232704402516,
+    "source_bootstrap95_percentage_points": [
+      -0.3769861210815984,
+      0.8948079849382534
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/r0/sharp_control_42": {
+    "delta_percentage_points": 0.25157232704402516,
+    "source_bootstrap95_percentage_points": [
+      -0.3769861210815984,
+      0.8948079849382534
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/r0/mixed_blur_42": {
+    "delta_percentage_points": 0.3144654088050315,
+    "source_bootstrap95_percentage_points": [
+      -0.3713333087040047,
+      1.0204806766367716
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/r0/sharp_control_43": {
+    "delta_percentage_points": 0.25157232704402516,
+    "source_bootstrap95_percentage_points": [
+      -0.3769861210815984,
+      0.8948079849382534
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/r0/mixed_blur_43": {
+    "delta_percentage_points": 0.8805031446540881,
+    "source_bootstrap95_percentage_points": [
+      -0.22711639457026866,
+      2.1079433750803243
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/r0/sharp_control_44": {
+    "delta_percentage_points": 0.5660377358490566,
+    "source_bootstrap95_percentage_points": [
+      -0.458768162443994,
+      1.4409351714827219
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/r0/mixed_blur_44": {
+    "delta_percentage_points": 0.5031446540880503,
+    "source_bootstrap95_percentage_points": [
+      -0.4132925209545209,
+      1.402531570855596
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/guided/original": {
+    "delta_percentage_points": 0.3144654088050315,
+    "source_bootstrap95_percentage_points": [
+      -0.6475153295861013,
+      1.2156279213285275
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/guided/sharp_control_42": {
+    "delta_percentage_points": 0.3144654088050315,
+    "source_bootstrap95_percentage_points": [
+      -0.6475153295861013,
+      1.2156279213285275
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/guided/mixed_blur_42": {
+    "delta_percentage_points": 0.44025157232704404,
+    "source_bootstrap95_percentage_points": [
+      -0.1909856064391667,
+      1.090520530264828
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/guided/sharp_control_43": {
+    "delta_percentage_points": 0.3144654088050315,
+    "source_bootstrap95_percentage_points": [
+      -0.6475153295861013,
+      1.2156279213285275
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/guided/mixed_blur_43": {
+    "delta_percentage_points": 1.0062893081761006,
+    "source_bootstrap95_percentage_points": [
+      -0.12200363731276678,
+      2.2890797985926703
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/guided/sharp_control_44": {
+    "delta_percentage_points": 1.1949685534591197,
+    "source_bootstrap95_percentage_points": [
+      0.2755643915521388,
+      2.0380457114884374
+    ],
+    "sources": 15
+  },
+  "old_test/unreal/guided/mixed_blur_44": {
+    "delta_percentage_points": 0.7547169811320755,
+    "source_bootstrap95_percentage_points": [
+      -0.12390759101775288,
+      1.6164196851511412
+    ],
+    "sources": 15
+  },
+  "four_source_test/all/input_mixed_vs_original": {
+    "delta_percentage_points": 1.841620626151012,
+    "source_bootstrap95_percentage_points": [
+      -2.268760907504364,
+      4.561403508771929
+    ],
+    "sources": 4,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "four_source_test/all/input_mixed_vs_sharp_control": {
+    "delta_percentage_points": 1.6574585635359105,
+    "source_bootstrap95_percentage_points": [
+      -2.7923211169284476,
+      4.561403508771929
+    ],
+    "sources": 4,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "four_source_test/all/r0/original": {
+    "delta_percentage_points": 0.0,
+    "source_bootstrap95_percentage_points": [
+      -1.5706806282722512,
+      1.4354066985645932
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/r0/sharp_control_42": {
+    "delta_percentage_points": 0.0,
+    "source_bootstrap95_percentage_points": [
+      -1.5706806282722512,
+      1.4354066985645932
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/r0/mixed_blur_42": {
+    "delta_percentage_points": 0.5524861878453038,
+    "source_bootstrap95_percentage_points": [
+      -7.329842931937172,
+      7.281553398058252
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/r0/sharp_control_43": {
+    "delta_percentage_points": 0.0,
+    "source_bootstrap95_percentage_points": [
+      -1.5706806282722512,
+      1.4354066985645932
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/r0/mixed_blur_43": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.741573033707865,
+      1.0869565217391304
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/r0/sharp_control_44": {
+    "delta_percentage_points": -0.5524861878453038,
+    "source_bootstrap95_percentage_points": [
+      -2.247191011235955,
+      1.0869565217391304
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/r0/mixed_blur_44": {
+    "delta_percentage_points": -2.209944751381215,
+    "source_bootstrap95_percentage_points": [
+      -9.574468085106384,
+      3.827751196172249
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/guided/original": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.806282722513089,
+      0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/guided/sharp_control_42": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.806282722513089,
+      0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/guided/mixed_blur_42": {
+    "delta_percentage_points": 0.5524861878453038,
+    "source_bootstrap95_percentage_points": [
+      -7.329842931937172,
+      8.25242718446602
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/guided/sharp_control_43": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.806282722513089,
+      0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/guided/mixed_blur_43": {
+    "delta_percentage_points": -5.524861878453039,
+    "source_bootstrap95_percentage_points": [
+      -11.702127659574469,
+      -0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/guided/sharp_control_44": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.806282722513089,
+      0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/all/guided/mixed_blur_44": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -11.518324607329843,
+      5.263157894736842
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/input_mixed_vs_original": {
+    "delta_percentage_points": 1.841620626151012,
+    "source_bootstrap95_percentage_points": [
+      -2.268760907504364,
+      4.561403508771929
+    ],
+    "sources": 4,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "four_source_test/real/input_mixed_vs_sharp_control": {
+    "delta_percentage_points": 1.6574585635359105,
+    "source_bootstrap95_percentage_points": [
+      -2.7923211169284476,
+      4.561403508771929
+    ],
+    "sources": 4,
+    "scope": "Mean correctness across three shared-initialization adaptation seeds; conditional on frozen selected heads"
+  },
+  "four_source_test/real/r0/original": {
+    "delta_percentage_points": 0.0,
+    "source_bootstrap95_percentage_points": [
+      -1.5706806282722512,
+      1.4354066985645932
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/r0/sharp_control_42": {
+    "delta_percentage_points": 0.0,
+    "source_bootstrap95_percentage_points": [
+      -1.5706806282722512,
+      1.4354066985645932
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/r0/mixed_blur_42": {
+    "delta_percentage_points": 0.5524861878453038,
+    "source_bootstrap95_percentage_points": [
+      -7.329842931937172,
+      7.281553398058252
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/r0/sharp_control_43": {
+    "delta_percentage_points": 0.0,
+    "source_bootstrap95_percentage_points": [
+      -1.5706806282722512,
+      1.4354066985645932
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/r0/mixed_blur_43": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.741573033707865,
+      1.0869565217391304
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/r0/sharp_control_44": {
+    "delta_percentage_points": -0.5524861878453038,
+    "source_bootstrap95_percentage_points": [
+      -2.247191011235955,
+      1.0869565217391304
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/r0/mixed_blur_44": {
+    "delta_percentage_points": -2.209944751381215,
+    "source_bootstrap95_percentage_points": [
+      -9.574468085106384,
+      3.827751196172249
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/guided/original": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.806282722513089,
+      0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/guided/sharp_control_42": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.806282722513089,
+      0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/guided/mixed_blur_42": {
+    "delta_percentage_points": 0.5524861878453038,
+    "source_bootstrap95_percentage_points": [
+      -7.329842931937172,
+      8.25242718446602
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/guided/sharp_control_43": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.806282722513089,
+      0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/guided/mixed_blur_43": {
+    "delta_percentage_points": -5.524861878453039,
+    "source_bootstrap95_percentage_points": [
+      -11.702127659574469,
+      -0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/guided/sharp_control_44": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -6.806282722513089,
+      0.9569377990430622
+    ],
+    "sources": 4
+  },
+  "four_source_test/real/guided/mixed_blur_44": {
+    "delta_percentage_points": -2.7624309392265194,
+    "source_bootstrap95_percentage_points": [
+      -11.518324607329843,
+      5.263157894736842
+    ],
+    "sources": 4
+  }
+}

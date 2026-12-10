@@ -1,0 +1,43 @@
+{
+  "sharp_control_42": {
+    "checkpoint_sha_verified": true,
+    "reloaded_input_predictions_match": true,
+    "selected_epoch": 0,
+    "updates": 147
+  },
+  "mixed_blur_42": {
+    "checkpoint_sha_verified": true,
+    "reloaded_input_predictions_match": true,
+    "selected_epoch": 2,
+    "updates": 147
+  },
+  "sharp_control_43": {
+    "checkpoint_sha_verified": true,
+    "reloaded_input_predictions_match": true,
+    "selected_epoch": 0,
+    "updates": 147
+  },
+  "mixed_blur_43": {
+    "checkpoint_sha_verified": true,
+    "reloaded_input_predictions_match": true,
+    "selected_epoch": 3,
+    "updates": 147
+  },
+  "sharp_control_44": {
+    "checkpoint_sha_verified": true,
+    "reloaded_input_predictions_match": true,
+    "selected_epoch": 2,
+    "updates": 147
+  },
+  "mixed_blur_44": {
+    "checkpoint_sha_verified": true,
+    "reloaded_input_predictions_match": true,
+    "selected_epoch": 2,
+    "updates": 147
+  },
+  "original_head_reproduces_archived_all181_predictions": true,
+  "matched_updates_all_pairs": true,
+  "repository_tests": 61,
+  "validation_selection_before_test": true,
+  "no_restoration_training": true
+}
